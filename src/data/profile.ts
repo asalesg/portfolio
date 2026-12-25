@@ -45,7 +45,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/asalesg/',
   github: 'https://github.com/asalesg',
   instagram: 'https://www.instagram.com/asalesg/',
-  resumePdf: '/download/andresalesnl2025PR.pdf',
+  resumePdf: '/download/andre-sales-curriculo.pdf',
   portrait: '/imagens/about.png',
   lukeAnakinSprite: '/imagens/pixel-cats-luke-anakin-v2.png',
   lukeAnakinSleeping: '/imagens/pixel-cats-sleeping-luke-anakin.png',
