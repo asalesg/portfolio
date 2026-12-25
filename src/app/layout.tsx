@@ -29,7 +29,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: 'André Sales | Software Engineer Full Stack & Especialista em IA',
   description:
-    'Portfólio de André Sales — Software Engineer Full Stack e Especialista em Agentes de IA, MCP e Arquitetura (WeVets · XP Inc.).',
+    'Portfólio de André Sales, Software Engineer Full Stack e Especialista em Agentes de IA, MCP e Arquitetura (WeVets e XP Inc.).',
 };
 
 export default function RootLayout({

@@ -46,7 +46,7 @@ export default function HomePage() {
 
               <p className="max-w-xl text-base leading-7 text-[var(--color-muted)] sm:text-lg">
                 Sou André Sales. Depois de aprofundar arquitetura e criar o catálogo de agentes de
-                IA num time de especialistas na XP Inc., hoje sou referência em IA na WeVets —
+                IA em um time de especialistas na XP Inc., hoje sou referência em IA na WeVets,
                 implementando agentes em paralelo e servidores MCP em projetos de dados e
                 full-stack.
               </p>
@@ -88,27 +88,8 @@ export default function HomePage() {
                 alt="Luke e Anakin Skywalker em pixel art ao lado de um notebook"
                 width={112}
                 height={85}
-                className="pixel-art pixel-hover pointer-events-auto absolute -right-4 -bottom-6 hidden h-[85px] w-[112px] object-contain sm:block"
+                className="pixel-art pixel-hover pointer-events-auto absolute -right-2 -bottom-4 h-[70px] w-[92px] object-contain sm:-right-4 sm:-bottom-6 sm:h-[85px] sm:w-[112px]"
               />
-            </div>
-
-            {/* Mobile compact Luke & Anakin strip */}
-            <div className="flex items-center gap-3.5 border-t border-[var(--color-border)] pt-4 sm:hidden">
-              <img
-                src={PROFILE.lukeAnakinSprite}
-                alt="Luke e Anakin Skywalker em pixel art"
-                width={72}
-                height={54}
-                className="pixel-art h-[54px] w-[72px] shrink-0 object-contain"
-              />
-              <div className="flex flex-col gap-0.5">
-                <span className="font-display text-sm font-semibold text-[var(--color-text)]">
-                  Luke &amp; Anakin 🐱 · 🎧 · ☕
-                </span>
-                <span className="text-xs leading-4 text-[var(--color-muted)]">
-                  Código, música conforme o dia e revisão supervisionada pelos gatos.
-                </span>
-              </div>
             </div>
           </div>
         </section>
@@ -120,7 +101,7 @@ export default function HomePage() {
               {METRICS.map((item) => (
                 <div key={item.label} className="flex flex-col gap-1">
                   <span
-                    className={`font-serif-editorial text-4xl leading-tight ${
+                    className={`font-display text-3xl font-semibold tracking-tight leading-tight ${
                       item.accent ? 'text-[var(--color-accent)]' : 'text-[var(--color-text)]'
                     }`}
                   >
@@ -172,7 +153,7 @@ export default function HomePage() {
               </aside>
             </div>
 
-            {/* Fora do Código — Editorial strip with custom cozy pixel arts */}
+            {/* Fora do Código: editorial strip with custom cozy pixel arts */}
             <div className="mt-12 border-t border-[var(--color-border)] pt-9">
               <div className="flex items-center justify-between pb-6">
                 <span className="font-mono-label text-xs tracking-widest text-[var(--color-accent)]">
@@ -394,7 +375,7 @@ export default function HomePage() {
 
                   <div className="flex items-baseline justify-between gap-2 border-t border-[var(--color-border)] pt-4">
                     <span
-                      className={`font-serif-editorial text-3xl ${
+                      className={`font-display text-2xl font-semibold tracking-tight ${
                         item.accentMetric
                           ? 'text-[var(--color-accent)]'
                           : 'text-[var(--color-text)]'

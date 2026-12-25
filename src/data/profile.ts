@@ -93,7 +93,7 @@ export const LIFE_HIGHLIGHTS: LifeHighlightItem[] = [
   {
     title: 'Luke & Anakin Skywalker 🐱',
     description:
-      'Meus dois gatos e revisores oficiais de código — sempre por perto do notebook.',
+      'Meus dois gatos e revisores oficiais de código, sempre por perto do notebook.',
     image: `${BASE_PATH}/imagens/pixel-cats-luke-anakin-v2.png`,
     alt: 'Pixel art dos gatos Luke (laranja escuro) e Anakin (laranja claro), ambos de olhos verdes, sentados atrás de um notebook',
     width: 88,
@@ -102,7 +102,7 @@ export const LIFE_HIGHLIGHTS: LifeHighlightItem[] = [
   {
     title: 'Música conforme o dia 🎧',
     description:
-      'Escuto de tudo — a trilha muda no humor do dia, mas o fone está sempre ligado.',
+      'Escuto de tudo. A trilha muda conforme o humor do dia, mas o fone está sempre ligado.',
     image: `${BASE_PATH}/imagens/pixel-music-headphones.png`,
     alt: 'Pixel art de um fone de ouvido retrô com disco de vinil e notas musicais',
     width: 76,
@@ -150,7 +150,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: '05/2025 – 11/2025',
     company: 'idwall',
     location: 'São Paulo, Brasil',
-    role: 'Xpert — Technical Support Analyst PL',
+    role: 'Xpert - Technical Support Analyst PL',
     summary:
       'Aplicações internas em TypeScript, Node.js, Express, Prisma (PostgreSQL/MongoDB), React + Tailwind; integrações mobile (Android/iOS, React Native, Flutter), Datadog e GCP.',
   },
