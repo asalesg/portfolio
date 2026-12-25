@@ -36,6 +36,8 @@ export interface LifeHighlightItem {
   height: number;
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export const PROFILE = {
   name: 'André Sales',
   role: 'Software Engineer Full Stack & Especialista em IA',
@@ -45,10 +47,10 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/asalesg/',
   github: 'https://github.com/asalesg',
   instagram: 'https://www.instagram.com/asalesg/',
-  resumePdf: '/download/andre-sales-curriculo.pdf',
-  portrait: '/imagens/about.png',
-  lukeAnakinSprite: '/imagens/pixel-cats-luke-anakin-v2.png',
-  lukeAnakinSleeping: '/imagens/pixel-cats-sleeping-luke-anakin.png',
+  resumePdf: `${BASE_PATH}/download/andre-sales-curriculo.pdf`,
+  portrait: `${BASE_PATH}/imagens/about.png`,
+  lukeAnakinSprite: `${BASE_PATH}/imagens/pixel-cats-luke-anakin-v2.png`,
+  lukeAnakinSleeping: `${BASE_PATH}/imagens/pixel-cats-sleeping-luke-anakin.png`,
 };
 
 export const METRICS = [
@@ -92,7 +94,7 @@ export const LIFE_HIGHLIGHTS: LifeHighlightItem[] = [
     title: 'Luke & Anakin Skywalker 🐱',
     description:
       'Meus dois gatos e revisores oficiais de código — sempre por perto do notebook.',
-    image: '/imagens/pixel-cats-luke-anakin-v2.png',
+    image: `${BASE_PATH}/imagens/pixel-cats-luke-anakin-v2.png`,
     alt: 'Pixel art dos gatos Luke (laranja escuro) e Anakin (laranja claro), ambos de olhos verdes, sentados atrás de um notebook',
     width: 88,
     height: 67,
@@ -101,7 +103,7 @@ export const LIFE_HIGHLIGHTS: LifeHighlightItem[] = [
     title: 'Música conforme o dia 🎧',
     description:
       'Escuto de tudo — a trilha muda no humor do dia, mas o fone está sempre ligado.',
-    image: '/imagens/pixel-music-headphones.png',
+    image: `${BASE_PATH}/imagens/pixel-music-headphones.png`,
     alt: 'Pixel art de um fone de ouvido retrô com disco de vinil e notas musicais',
     width: 76,
     height: 80,
@@ -110,7 +112,7 @@ export const LIFE_HIGHLIGHTS: LifeHighlightItem[] = [
     title: 'Café, psicologia & bike ☕🧠',
     description:
       'Café logo cedo, boas histórias em séries e games, e trilhas de bike pra recarregar.',
-    image: '/imagens/pixel-psi-coffee.png',
+    image: `${BASE_PATH}/imagens/pixel-psi-coffee.png`,
     alt: 'Pixel art de uma xícara de café quente ao lado de um caderno aberto e uma lâmpada',
     width: 76,
     height: 74,
