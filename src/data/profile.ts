@@ -19,12 +19,13 @@ export interface CaseStudyItem {
   index: string;
   category: string;
   title: string;
-  diagramNodes: [string, string, string];
+  diagramNodes: { label: string; detail: string }[];
   diagramCaption: string;
   description: string;
   metricValue: string;
   metricLabel: string;
   accentMetric?: boolean;
+  featured?: boolean;
 }
 
 export interface LifeHighlightItem {
@@ -43,10 +44,10 @@ export const PROFILE = {
   role: 'Software Engineer Full Stack & Especialista em IA',
   company: 'WeVets',
   location: 'São Paulo, SP',
+  locationShort: 'SP',
   email: 'asalesg@gmail.com',
   linkedin: 'https://www.linkedin.com/in/asalesg/',
   github: 'https://github.com/asalesg',
-  instagram: 'https://www.instagram.com/asalesg/',
   resumePdf: `${BASE_PATH}/download/andre-sales-curriculo.pdf`,
   portrait: `${BASE_PATH}/imagens/about.png`,
   lukeAnakinSprite: `${BASE_PATH}/imagens/pixel-cats-luke-anakin-v2.png`,
@@ -204,19 +205,57 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     index: 'WeVets · Atual',
     category: 'MCP & Dados',
     title: 'Servidores MCP & Acesso Inteligente a Dados',
-    diagramNodes: ['Usuário / IA', 'MCP OAuth', 'Fabric Gold'],
-    diagramCaption: 'FastAPI · Redis versionado por ETL · SQL menor privilégio',
+    diagramNodes: [
+      {
+        label: 'Usuário / IA',
+        detail:
+          'Equipes de Operações, Comercial e Financeiro consultam métricas e forecasts diretamente via assistentes de IA ou interface React.',
+      },
+      {
+        label: 'MCP OAuth',
+        detail:
+          '22 rotas em produção com autenticação OAuth e login SQL de menor privilégio, garantindo governança sem abrir acesso direto ao banco.',
+      },
+      {
+        label: 'FastAPI + Redis',
+        detail:
+          'API assíncrona em FastAPI com cache Redis versionado por execução de ETL, entregando respostas rápidas e sempre consistentes.',
+      },
+      {
+        label: 'Fabric Gold',
+        detail:
+          'Notebooks PySpark e tabelas Delta Lake na camada Gold, com redução de 83% no espaço de histórico (27,6 para 4,8 GiB).',
+      },
+    ],
+    diagramCaption: 'Clique em uma etapa para inspecionar a camada',
     description:
-      'Implementação de servidores MCP nos projetos para que usuários de negócio e assistentes de IA consultem dashboards e informações da empresa com facilidade e segurança.',
+      'Implementação de servidores MCP nos projetos para que usuários de negócio e assistentes de IA consultem dashboards e informações da empresa com segurança e autonomia, reduzindo fricção operacional e evitando gargalos no banco.',
     metricValue: '22 rotas',
     metricLabel: 'Em produção · -83% storage',
     accentMetric: true,
+    featured: true,
   },
   {
     index: 'WeVets · Atual',
     category: 'GenAI & DevEx',
     title: 'Agentes em Paralelo & Produtividade em Escala',
-    diagramNodes: ['Boards', 'Agentes IA', 'CI 80%'],
+    diagramNodes: [
+      {
+        label: 'Boards',
+        detail:
+          'Demandas no Azure Boards conectadas diretamente ao fluxo de planejamento, revisão técnica e entrega assistida.',
+      },
+      {
+        label: 'Agentes IA',
+        detail:
+          'Agentes especializados e skills customizadas rodando em paralelo no Claude Code, multiplicando a vazão nos projetos.',
+      },
+      {
+        label: 'CI 80%',
+        detail:
+          'Cobertura de testes front-end elevada de 64% para 80,8% com gate automático de 80% nos serviços de CI/CD.',
+      },
+    ],
     diagramCaption: 'Claude Code · Agentes paralelos · n8n + Teams + Cosmos DB',
     description:
       'Referência em IA na empresa: estruturo agentes especializados trabalhando em paralelo em todos os projetos, elevando velocidade de entrega e qualidade técnica do time.',
@@ -228,7 +267,23 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     index: 'XP Inc. · 2025–2026',
     category: 'Arquitetura',
     title: 'Catálogo Corporativo de Agentes & Governança',
-    diagramNodes: ['Squads XP', 'xp.dev IA', 'ADX / KQL'],
+    diagramNodes: [
+      {
+        label: 'Squads XP',
+        detail:
+          'Padronização arquitetural entre múltiplas squads de engenharia em um time de especialistas de plataforma.',
+      },
+      {
+        label: 'xp.dev IA',
+        detail:
+          'Criação e governança do catálogo corporativo de agentes de IA integrado ao Developer Portal interno (xp.dev).',
+      },
+      {
+        label: 'ADX / KQL',
+        detail:
+          'Análise de dados operacionais e telemetria com Azure Data Explorer (KQL), back-end C# .NET e front-end React.',
+      },
+    ],
     diagramCaption: 'C# .NET · React · Developer Portal · Governança de IA',
     description:
       'Em um time de especialistas em arquitetura, liderei a criação e governança do catálogo corporativo de agentes de IA e a evolução do Developer Portal (xp.dev).',

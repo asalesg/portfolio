@@ -5,24 +5,85 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 
 const NAV_ITEMS = [
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Experiência', href: '#experiencia' },
-  { label: 'Cases de IA', href: '#cases' },
+  { id: 'sobre', label: 'Sobre', href: '#sobre' },
+  { id: 'cases', label: 'Cases de IA', href: '#cases' },
+  { id: 'experiencia', label: 'Experiência', href: '#experiencia' },
 ];
+
+type DocumentWithVT = Document & {
+  startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+};
 
 export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [dark, setDark] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>('');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const themeButtonRef = useRef<HTMLButtonElement>(null);
+  const navRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
 
   useEffect(() => {
-    const saved = localStorage.getItem('portfolio-theme');
-    if (saved === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      setDark(true);
-    }
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    setDark(isDark);
   }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = NAV_ITEMS.map((item) => item.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!activeSection) {
+      setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+      return;
+    }
+    const target = navRefs.current[activeSection];
+    if (!target) return;
+    setPillStyle({
+      left: target.offsetLeft,
+      width: target.offsetWidth,
+      opacity: 1,
+    });
+  }, [activeSection]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -49,23 +110,74 @@ export function Header() {
     menuButtonRef.current?.focus();
   };
 
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    if (next) {
+  const applyTheme = (nextDark: boolean) => {
+    setDark(nextDark);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (nextDark) {
       document.documentElement.setAttribute('data-theme', 'dark');
       localStorage.setItem('portfolio-theme', 'dark');
+      metaTheme?.setAttribute('content', '#111314');
     } else {
       document.documentElement.removeAttribute('data-theme');
       localStorage.setItem('portfolio-theme', 'light');
+      metaTheme?.setAttribute('content', '#F5F3EE');
     }
+  };
+
+  const toggleTheme = () => {
+    const nextDark = !dark;
+    const doc = document as DocumentWithVT;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!doc.startViewTransition || prefersReduced || !themeButtonRef.current) {
+      applyTheme(nextDark);
+      return;
+    }
+
+    const rect = themeButtonRef.current.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = doc.startViewTransition(() => {
+      applyTheme(nextDark);
+    });
+
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`],
+        },
+        {
+          duration: 560,
+          easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    });
   };
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-md">
+      <header
+        className={`site-header sticky top-0 z-40 w-full border-b bg-[var(--color-bg)]/85 backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-200 ${
+          scrolled
+            ? 'border-[var(--color-border)] shadow-[0_1px_12px_rgba(23,25,26,0.05)]'
+            : 'border-transparent'
+        }`}
+      >
+        {/* Reading Progress Bar (compositor scaleX) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 h-[2px] w-full origin-left bg-[var(--color-accent)]"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6 lg:px-20">
-          <a href="#topo" className="inline-flex items-center gap-2.5">
+          <a href="#topo" className="pressable inline-flex items-center gap-2.5 rounded-md py-1">
             <span
               translate="no"
               className="font-mono-label text-[13px] font-medium tracking-wider text-[var(--color-accent)]"
@@ -77,19 +189,43 @@ export function Header() {
             </span>
           </a>
 
-          <nav aria-label="Navegação principal" className="hidden items-center gap-8 md:flex">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav
+            aria-label="Navegação principal"
+            className="relative hidden items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/75 p-1 md:flex"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1 bottom-1 rounded-full bg-[var(--color-accent-soft)] transition-[transform,width,opacity] duration-200"
+              style={{
+                transform: `translateX(${pillStyle.left - 4}px)`,
+                width: pillStyle.width,
+                opacity: pillStyle.opacity,
+                transitionTimingFunction: 'var(--ease-out)',
+              }}
+            />
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  ref={(el) => {
+                    navRefs.current[item.id] = el;
+                  }}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                    isActive
+                      ? 'text-[var(--color-accent)]'
+                      : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-3">
             <a
               href={PROFILE.linkedin}
               target="_blank"
@@ -108,10 +244,11 @@ export function Header() {
             </a>
 
             <button
+              ref={themeButtonRef}
               type="button"
               onClick={toggleTheme}
               aria-label={dark ? 'Ativar tema claro' : 'Ativar tema escuro'}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)]"
+              className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-accent)]"
             >
               {dark ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
@@ -122,7 +259,7 @@ export function Header() {
 
             <a
               href="#contato"
-              className="hidden rounded-full bg-[var(--color-text)] px-4 py-2 text-xs font-medium text-[var(--color-surface)] transition-opacity hover:opacity-90 sm:inline-flex"
+              className="pressable hidden rounded-full bg-[var(--color-text)] px-4 py-2 text-xs font-medium text-[var(--color-surface)] hover:opacity-90 sm:inline-flex"
             >
               Contato
             </a>
@@ -134,7 +271,7 @@ export function Header() {
               aria-label="Abrir menu"
               aria-expanded={drawerOpen}
               aria-controls="mobile-menu"
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)] md:hidden"
+              className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-accent)] md:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -142,73 +279,81 @@ export function Header() {
         </div>
       </header>
 
-      {drawerOpen && (
-        <div
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu de navegação"
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto overscroll-contain bg-[var(--color-bg)] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden"
-        >
-          <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
-            <span className="font-display text-lg font-bold">{PROFILE.name}</span>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={closeDrawer}
-              aria-label="Fechar menu"
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] transition-colors hover:border-[var(--color-accent)]"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <nav aria-label="Navegação móvel" className="flex flex-col gap-2">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={closeDrawer}
-                className="border-b border-[var(--color-border)] py-3.5 font-display text-xl font-semibold transition-colors hover:text-[var(--color-accent)]"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#contato"
-              onClick={closeDrawer}
-              className="py-3.5 font-display text-xl font-semibold text-[var(--color-accent)] transition-opacity hover:opacity-80"
-            >
-              Contato
-            </a>
-          </nav>
-
-          <div className="flex gap-5 pt-4 text-sm font-medium text-[var(--color-accent)]">
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-opacity hover:opacity-80"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-opacity hover:opacity-80"
-            >
-              GitHub
-            </a>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="transition-opacity hover:opacity-80"
-            >
-              E-mail
-            </a>
-          </div>
+      {/* Mobile Drawer */}
+      <div
+        aria-hidden={!drawerOpen}
+        onClick={closeDrawer}
+        data-open={drawerOpen}
+        className="drawer-scrim fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px] md:hidden"
+      />
+      <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu de navegação"
+        aria-hidden={!drawerOpen}
+        data-open={drawerOpen}
+        inert={!drawerOpen ? true : undefined}
+        className="drawer-panel fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col justify-between overflow-y-auto overscroll-contain border-l border-[var(--color-border)] bg-[var(--color-bg)] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] shadow-2xl md:hidden"
+      >
+        <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
+          <span className="font-display text-lg font-bold">{PROFILE.name}</span>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={closeDrawer}
+            aria-label="Fechar menu"
+            className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)]"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
-      )}
+
+        <nav aria-label="Navegação móvel" className="flex flex-col gap-1">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={closeDrawer}
+              className="border-b border-[var(--color-border)] py-3.5 font-display text-xl font-semibold transition-colors hover:text-[var(--color-accent)]"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="#contato"
+            onClick={closeDrawer}
+            className="py-3.5 font-display text-xl font-semibold text-[var(--color-accent)] transition-opacity hover:opacity-80"
+          >
+            Contato
+          </a>
+        </nav>
+
+        <div className="flex gap-5 pt-4 text-sm font-medium text-[var(--color-accent)]">
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-opacity hover:opacity-80"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-opacity hover:opacity-80"
+          >
+            GitHub
+          </a>
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="transition-opacity hover:opacity-80"
+          >
+            E-mail
+          </a>
+        </div>
+      </div>
     </>
   );
 }

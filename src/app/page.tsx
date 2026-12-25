@@ -1,4 +1,10 @@
+import { ArrowUpRight, Download, Mail } from 'lucide-react';
+import { CopyEmailButton } from '@/components/CopyEmailButton';
 import { Header } from '@/components/Header';
+import { HeroPortrait3D } from '@/components/HeroPortrait3D';
+import { InteractiveCases } from '@/components/InteractiveCases';
+import { KineticMarquee } from '@/components/KineticMarquee';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import {
   CASE_STUDIES,
   EDUCATION,
@@ -10,6 +16,9 @@ import {
 } from '@/data/profile';
 
 export default function HomePage() {
+  const featuredCase = CASE_STUDIES.find((c) => c.featured) ?? CASE_STUDIES[0];
+  const secondaryCases = CASE_STUDIES.filter((c) => c !== featuredCase);
+
   return (
     <div id="topo" className="min-h-screen">
       <a
@@ -22,402 +31,347 @@ export default function HomePage() {
       <Header />
 
       <main id="conteudo" tabIndex={-1}>
-        {/* Hero */}
-        <section className="mx-auto max-w-7xl px-6 pt-12 pb-14 lg:px-20 lg:pt-[72px] lg:pb-16">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_0.9fr] lg:gap-16">
+        {/* Hero — Choreographed one-shot entrance + 3D Spring Tilt Portrait */}
+        <section className="mx-auto max-w-7xl px-6 pt-12 pb-16 lg:px-20 lg:pt-20 lg:pb-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_0.85fr] lg:gap-20">
             <div className="flex min-w-0 flex-col gap-6">
-              <div className="inline-flex items-center gap-2.5">
+              <div className="hero-pill inline-flex w-fit items-center gap-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/80 px-3.5 py-1.5 shadow-[var(--shadow-card)]">
                 <span
                   className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent)]"
                   aria-hidden="true"
                 />
-                <span className="text-sm font-medium text-[var(--color-accent)]">
-                  Software Engineer Full Stack &amp; Especialista em IA, WeVets (SP)
+                <span className="text-xs font-medium text-[var(--color-text)] sm:text-[13px]">
+                  {PROFILE.role} · <span className="text-[var(--color-accent)]">{PROFILE.company}</span> ({PROFILE.locationShort})
                 </span>
               </div>
 
-              <h1 className="font-display text-4xl leading-[1.06] font-semibold tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-[64px]">
-                Engenharia, arquitetura e agentes de IA com visão humana.
-              </h1>
+              <div className="hero-lead flex flex-col gap-5">
+                <h1 className="font-display text-[clamp(2.35rem,5vw,4.15rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-[var(--color-text)]">
+                  Engenharia, arquitetura e agentes de IA com visão humana.
+                </h1>
 
-              <p className="max-w-xl text-base leading-7 text-[var(--color-muted)] sm:text-lg">
-                Sou André Sales. Depois de aprofundar arquitetura e criar o catálogo de agentes de
-                IA em um time de especialistas na XP Inc., hoje sou referência em IA na WeVets,
-                implementando agentes em paralelo e servidores MCP em projetos de dados e
-                full-stack.
-              </p>
+                <p className="max-w-xl text-base leading-7 text-[var(--color-muted)] sm:text-[17px] sm:leading-[1.7]">
+                  Sou {PROFILE.name}. Depois de aprofundar arquitetura e criar o catálogo de agentes
+                  de IA em um time de especialistas na XP Inc., hoje sou referência em IA na{' '}
+                  {PROFILE.company}, implementando agentes em paralelo e servidores MCP em projetos
+                  de dados e full-stack.
+                </p>
+              </div>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <div className="hero-cta flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#cases"
-                  className="rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+                  className="pressable inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-white hover:bg-[var(--color-accent-hover)]"
                 >
-                  Ver cases de IA
+                  <span>Ver cases de IA</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href={PROFILE.resumePdf}
                   download="Andre-Sales-Curriculo.pdf"
-                  className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-3.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)]"
+                  className="pressable inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-3.5 text-sm font-medium text-[var(--color-text)] hover:border-[var(--color-accent)]"
                 >
-                  Baixar Currículo (PDF)
+                  <Download className="h-4 w-4 opacity-75" aria-hidden="true" />
+                  <span>Baixar Currículo (PDF)</span>
                 </a>
               </div>
             </div>
 
-            {/* Portrait + Luke & Anakin corner sprite */}
-            <div className="relative mx-auto w-full max-w-[380px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
-              <img
-                src={PROFILE.portrait}
-                alt="Foto de perfil de André Sales segurando uma xícara de café"
-                width={380}
-                height={420}
-                fetchPriority="high"
-                className="aspect-[354/400] w-full rounded-xl object-cover"
-              />
-              <div className="flex items-center justify-between px-1 pt-3 pb-1">
-                <span className="text-xs text-[var(--color-muted)]">
-                  André Sales · IA &amp; Full-Stack · SP
-                </span>
-              </div>
-              <img
-                src={PROFILE.lukeAnakinSprite}
-                alt="Luke e Anakin Skywalker em pixel art ao lado de um notebook"
-                width={112}
-                height={85}
-                className="pixel-art pixel-hover pointer-events-auto absolute -right-2 -bottom-4 h-[70px] w-[92px] object-contain sm:-right-4 sm:-bottom-6 sm:h-[85px] sm:w-[112px]"
-              />
-            </div>
+            <HeroPortrait3D
+              portraitSrc={PROFILE.portrait}
+              catsSrc={PROFILE.lukeAnakinSprite}
+              caption={`${PROFILE.name} · IA & Full-Stack · ${PROFILE.locationShort}`}
+            />
           </div>
         </section>
 
-        {/* Metrics, Sobre & Fora do Código */}
-        <section id="sobre" className="border-t border-[var(--color-border)]">
-          <div className="mx-auto max-w-7xl px-6 py-14 lg:px-20 lg:py-16">
-            <div className="grid gap-8 border-b border-[var(--color-border)] pb-10 sm:grid-cols-3">
-              {METRICS.map((item) => (
-                <div key={item.label} className="flex min-w-0 flex-col gap-1.5">
-                  <span
-                    className={`font-display text-3xl leading-tight font-semibold tracking-tight tabular-nums ${
-                      item.accent ? 'text-[var(--color-accent)]' : 'text-[var(--color-text)]'
-                    }`}
-                  >
-                    {item.value}
-                  </span>
-                  <span className="text-sm leading-5 text-[var(--color-muted)]">
-                    {item.label}
+        {/* Kinetic Editorial Marquee */}
+        <KineticMarquee />
+
+        {/* Metrics Rail + Sobre & Fora do Código */}
+        <section id="sobre" className="bg-[var(--color-bg-subtle)]/55">
+          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-20 lg:py-24">
+            <ScrollReveal>
+              <div className="editorial-card grid divide-y divide-[var(--color-border)] rounded-2xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {METRICS.map((item) => (
+                  <div key={item.label} className="flex min-w-0 flex-col gap-1.5 p-6 lg:p-8">
+                    <span
+                      className={`font-display text-3xl leading-tight font-semibold tracking-[-0.02em] tabular-nums ${
+                        item.accent ? 'text-[var(--color-accent)]' : 'text-[var(--color-text)]'
+                      }`}
+                    >
+                      {item.value}
+                    </span>
+                    <span className="text-sm leading-5 text-[var(--color-muted)]">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delayMs={60}>
+              <div className="grid gap-12 pt-16 lg:grid-cols-[1.25fr_0.85fr] lg:gap-16">
+                <div className="flex min-w-0 flex-col gap-5">
+                  <h2 className="font-display text-3xl leading-[1.15] font-semibold tracking-[-0.02em] text-[var(--color-text)] sm:text-4xl">
+                    Da psicologia à arquitetura e agentes de IA.
+                  </h2>
+                  <p className="text-base leading-7 text-[var(--color-muted)]">
+                    Comecei minha trajetória na Psicologia (Mackenzie) e Análise do Comportamento
+                    (USP) antes de migrar para Engenharia de Software (FIAP e Pós em Front-End). Na
+                    XP Inc., aprendi arquitetura na prática em um time de especialistas liderando o
+                    catálogo corporativo de agentes de IA; hoje, na WeVets, levo agentes em paralelo
+                    e MCP para os projetos para multiplicar a produtividade do time e dos usuários.
+                  </p>
+                  <p className="text-base leading-7 text-[var(--color-muted)]">
+                    Essa mistura faz eu olhar para código, arquitetura e IA sempre pelo mesmo
+                    filtro: resolver problemas reais e deixar a rotina das pessoas mais leve. ✨
+                  </p>
+                </div>
+
+                <aside className="flex min-w-0 flex-col gap-5 border-t border-[var(--color-border)] pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+                  <h3 className="font-display text-sm font-semibold tracking-tight text-[var(--color-text)]">
+                    Formação acadêmica
+                  </h3>
+                  {EDUCATION.map((edu) => (
+                    <div key={edu.title} className="flex flex-col gap-1">
+                      <span className="font-mono-label text-[11px] text-[var(--color-accent)]">
+                        {edu.period}
+                      </span>
+                      <span className="text-[15px] font-semibold text-[var(--color-text)]">
+                        {edu.title}
+                      </span>
+                      <span className="text-sm text-[var(--color-muted)]">{edu.institution}</span>
+                    </div>
+                  ))}
+                </aside>
+              </div>
+            </ScrollReveal>
+
+            {/* Fora do Código */}
+            <ScrollReveal delayMs={90}>
+              <div className="mt-16 border-t border-[var(--color-border)] pt-10">
+                <div className="flex items-center justify-between pb-7">
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-[var(--color-text)]">
+                    Fora do código
+                  </h3>
+                  <span className="text-sm text-[var(--color-muted)]" aria-hidden="true">
+                    🐱 🎧 ☕ 🧠
                   </span>
                 </div>
-              ))}
-            </div>
 
-            <div className="grid gap-12 pt-12 lg:grid-cols-[1.2fr_0.85fr] lg:gap-16">
-              <div className="flex min-w-0 flex-col gap-4">
-                <h2 className="font-display text-3xl leading-tight font-semibold tracking-tight text-[var(--color-text)]">
-                  Da psicologia à arquitetura e agentes de IA.
-                </h2>
-                <p className="text-base leading-7 text-[var(--color-muted)]">
-                  Comecei minha trajetória na Psicologia (Mackenzie) e Análise do Comportamento
-                  (USP) antes de migrar para Engenharia de Software (FIAP e Pós em Front-End). Na XP
-                  Inc., aprendi arquitetura na prática em um time de especialistas liderando o
-                  catálogo corporativo de agentes de IA; hoje, na WeVets, levo agentes em paralelo e
-                  MCP para os projetos para multiplicar a produtividade do time e dos usuários.
-                </p>
-                <p className="text-base leading-7 text-[var(--color-muted)]">
-                  Essa mistura faz eu olhar para código, arquitetura e IA sempre pelo mesmo filtro:
-                  resolver problemas reais e deixar a rotina das pessoas mais leve. ✨
-                </p>
-              </div>
-
-              <aside className="flex min-w-0 flex-col gap-5 border-t border-[var(--color-border)] pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-                <h3 className="font-display text-sm font-semibold text-[var(--color-text)]">
-                  Formação acadêmica
-                </h3>
-                {EDUCATION.map((edu) => (
-                  <div key={edu.title} className="flex flex-col gap-1">
-                    <span className="font-mono-label text-[11px] text-[var(--color-accent)]">
-                      {edu.period}
-                    </span>
-                    <span className="text-[15px] font-semibold text-[var(--color-text)]">
-                      {edu.title}
-                    </span>
-                    <span className="text-sm text-[var(--color-muted)]">{edu.institution}</span>
-                  </div>
-                ))}
-              </aside>
-            </div>
-
-            {/* Fora do Código: editorial strip with custom cozy pixel arts */}
-            <div className="mt-12 border-t border-[var(--color-border)] pt-9">
-              <div className="flex items-center justify-between pb-6">
-                <h3 className="font-display text-lg font-semibold tracking-tight text-[var(--color-text)]">
-                  Fora do código
-                </h3>
-                <span className="text-sm text-[var(--color-muted)]" aria-hidden="true">
-                  🐱 🎧 ☕ 🧠
-                </span>
-              </div>
-
-              <div className="grid gap-8 md:grid-cols-3 md:gap-9">
-                {LIFE_HIGHLIGHTS.map((item, idx) => (
-                  <div
-                    key={item.title}
-                    className={`flex items-center gap-5 ${
-                      idx > 0 ? 'md:border-l md:border-[var(--color-border)] md:pl-7' : ''
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                      className="pixel-art pixel-hover shrink-0 object-contain"
-                      style={{ width: item.width, height: item.height }}
-                    />
-                    <div className="flex min-w-0 flex-col gap-1">
-                      <h4 className="font-display text-base font-semibold text-[var(--color-text)]">
-                        {item.title}
-                      </h4>
-                      <p className="text-sm leading-5 text-[var(--color-muted)]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Experiência & Stack */}
-        <section id="experiencia" className="border-t border-[var(--color-border)]">
-          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-20">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-border)] pb-8">
-              <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                Experiência em produção.
-              </h2>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                translate="no"
-                className="font-mono-label text-xs text-[var(--color-muted)] underline underline-offset-4 transition-colors hover:text-[var(--color-accent)]"
-              >
-                linkedin.com/in/asalesg
-              </a>
-            </div>
-
-            <ol className="divide-y divide-[var(--color-border)]">
-              {EXPERIENCES.map((exp) => (
-                <li
-                  key={`${exp.company}-${exp.period}`}
-                  className="grid gap-6 py-8 lg:grid-cols-[18rem_1fr] lg:gap-14"
-                >
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <span
-                      className={`font-mono-label text-xs font-medium ${
-                        exp.current ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
+                <div className="grid gap-8 md:grid-cols-3 md:gap-9">
+                  {LIFE_HIGHLIGHTS.map((item, idx) => (
+                    <div
+                      key={item.title}
+                      className={`flex items-center gap-5 ${
+                        idx > 0 ? 'md:border-l md:border-[var(--color-border)] md:pl-7' : ''
                       }`}
                     >
-                      {exp.period}
-                    </span>
-                    <span className="font-display text-xl font-semibold text-[var(--color-text)]">
-                      {exp.company}
-                    </span>
-                    <span className="text-sm text-[var(--color-muted)]">{exp.location}</span>
-                  </div>
-
-                  <div className="flex min-w-0 flex-col gap-3">
-                    <h3 className="font-display text-2xl font-semibold text-[var(--color-text)]">
-                      {exp.role}
-                    </h3>
-                    <p className="text-[15px] leading-6 text-[var(--color-muted)]">{exp.summary}</p>
-                    {exp.highlights && (
-                      <ul className="flex flex-col gap-2 pt-1 text-sm leading-6 text-[var(--color-text)]">
-                        {exp.highlights.map((bullet) => (
-                          <li key={bullet}>• {bullet}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            {/* Stack Técnica */}
-            <div className="pt-12">
-              <div className="pb-6">
-                <h3 className="font-display text-3xl font-semibold tracking-tight">
-                  Stack técnica &amp; domínio
-                </h3>
-              </div>
-
-              <div className="border-t border-[var(--color-border)]">
-                {STACK_ROWS.map((row) => (
-                  <div
-                    key={row.area}
-                    className="grid items-center gap-2 border-b border-[var(--color-border)] py-4 md:grid-cols-[15rem_1fr_8rem] md:gap-8"
-                  >
-                    <span className="font-display text-base font-semibold text-[var(--color-text)]">
-                      {row.area}
-                    </span>
-                    <span className="text-[15px] text-[var(--color-muted)]">{row.tools}</span>
-                    <span
-                      className={`text-xs font-medium md:text-right ${
-                        row.highlight ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
-                      }`}
-                    >
-                      {row.level}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Cases de IA & Arquitetura */}
-        <section id="cases" className="border-t border-[var(--color-border)]">
-          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-20">
-            <div className="flex flex-wrap items-end justify-between gap-4 pb-10">
-              <div className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-[var(--color-accent)]">
-                  Cases de IA e arquitetura
-                </span>
-                <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Impacto real em produção.
-                </h2>
-              </div>
-              <span className="text-xs font-medium text-[var(--color-muted)]">
-                WeVets · XP Inc.
-              </span>
-            </div>
-
-            <div className="grid gap-6 lg:grid-cols-3">
-              {CASE_STUDIES.map((item) => (
-                <article
-                  key={item.title}
-                  className="flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
-                >
-                  <div className="flex min-w-0 flex-col gap-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`font-mono-label text-[11px] font-medium ${
-                          item.accentMetric
-                            ? 'text-[var(--color-accent)]'
-                            : 'text-[var(--color-muted)]'
-                        }`}
-                      >
-                        {item.index}
-                      </span>
-                      <span className="text-xs text-[var(--color-muted)]">{item.category}</span>
-                    </div>
-
-                    <h3 className="font-display text-[21px] leading-7 font-semibold text-[var(--color-text)]">
-                      {item.title}
-                    </h3>
-
-                    {/* Minimal Architecture Flow Diagram */}
-                    <div className="flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3">
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span
-                          translate="no"
-                          className="whitespace-nowrap rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-1 font-mono-label text-[10px] text-[var(--color-text)]"
-                        >
-                          {item.diagramNodes[0]}
-                        </span>
-                        <span
-                          className="font-mono-label text-[10px] text-[var(--color-accent)]"
-                          aria-hidden="true"
-                        >
-                          →
-                        </span>
-                        <span
-                          translate="no"
-                          className="whitespace-nowrap rounded-md border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-1.5 py-1 font-mono-label text-[10px] font-medium text-[var(--color-accent)]"
-                        >
-                          {item.diagramNodes[1]}
-                        </span>
-                        <span
-                          className="font-mono-label text-[10px] text-[var(--color-accent)]"
-                          aria-hidden="true"
-                        >
-                          →
-                        </span>
-                        <span
-                          translate="no"
-                          className="whitespace-nowrap rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-1 font-mono-label text-[10px] text-[var(--color-text)]"
-                        >
-                          {item.diagramNodes[2]}
-                        </span>
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        width={item.width}
+                        height={item.height}
+                        loading="lazy"
+                        className="pixel-art pixel-sprite shrink-0 object-contain"
+                        style={{ width: item.width, height: item.height }}
+                      />
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <h4 className="font-display text-base font-semibold text-[var(--color-text)]">
+                          {item.title}
+                        </h4>
+                        <p className="text-sm leading-5 text-[var(--color-muted)]">
+                          {item.description}
+                        </p>
                       </div>
-                      <span className="font-mono-label text-[10px] leading-4 text-[var(--color-muted)]">
-                        {item.diagramCaption}
-                      </span>
                     </div>
-
-                    <p className="text-sm leading-6 text-[var(--color-muted)]">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="flex items-baseline justify-between gap-2 border-t border-[var(--color-border)] pt-4">
-                    <span
-                      className={`font-display text-2xl font-semibold tracking-tight tabular-nums ${
-                        item.accentMetric
-                          ? 'text-[var(--color-accent)]'
-                          : 'text-[var(--color-text)]'
-                      }`}
-                    >
-                      {item.metricValue}
-                    </span>
-                    <span className="text-right text-xs text-[var(--color-muted)]">
-                      {item.metricLabel}
-                    </span>
-                  </div>
-                </article>
-              ))}
-            </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
           </div>
         </section>
 
-        {/* Contato */}
-        <section id="contato" className="border-t border-[var(--color-border)]">
-          <div className="mx-auto max-w-7xl px-6 pt-16 pb-10 lg:px-20">
-            <div className="flex flex-col justify-between gap-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 lg:flex-row lg:items-center lg:p-12">
-              <div className="flex min-w-0 max-w-2xl flex-col gap-3">
-                <h2 className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-                  Tem um desafio de IA, projeto ou oportunidade? Vamos conversar.
-                </h2>
-                <p className="text-base text-[var(--color-muted)]">
-                  Aberto a conversas sobre arquitetura, agentes de IA, MCP, engenharia full-stack e
-                  novos projetos.
-                </p>
+        {/* Cases de IA & Arquitetura — Interactive Spotlight Bento */}
+        <section id="cases" className="border-t border-[var(--color-border)]">
+          <div className="mx-auto max-w-7xl px-6 py-20 lg:px-20 lg:py-28">
+            <ScrollReveal>
+              <div className="flex flex-wrap items-end justify-between gap-4 pb-12">
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-sm font-medium text-[var(--color-accent)]">
+                    Cases de IA e arquitetura
+                  </span>
+                  <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
+                    Impacto real em produção.
+                  </h2>
+                </div>
+                <span className="font-mono-label text-xs text-[var(--color-muted)]">
+                  WeVets · XP Inc.
+                </span>
               </div>
 
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
-                >
-                  {PROFILE.email}
-                </a>
+              <InteractiveCases featuredCase={featuredCase} secondaryCases={secondaryCases} />
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* Experiência & Stack — Swiss Sticky Editorial Grid */}
+        <section
+          id="experiencia"
+          className="border-t border-[var(--color-border)] bg-[var(--color-bg-subtle)]/55"
+        >
+          <div className="mx-auto max-w-7xl px-6 py-20 lg:px-20 lg:py-28">
+            <div className="grid gap-12 lg:grid-cols-[19rem_1fr] lg:gap-16">
+              <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
+                <h2 className="font-display text-3xl leading-[1.12] font-semibold tracking-[-0.02em] sm:text-4xl">
+                  Experiência em produção.
+                </h2>
+                <p className="text-sm leading-6 text-[var(--color-muted)]">
+                  Evolução de engenharia full-stack até arquitetura de IA, plataformas de dados e
+                  agentes em escala corporativa.
+                </p>
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-6 py-3.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)]"
+                  translate="no"
+                  className="inline-flex w-fit items-center gap-1.5 font-mono-label text-xs text-[var(--color-accent)] underline underline-offset-4 transition-opacity hover:opacity-80"
                 >
-                  LinkedIn
+                  <span>linkedin.com/in/asalesg</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
+
+              <ol className="relative flex flex-col divide-y divide-[var(--color-border)] border-t border-[var(--color-border)] lg:border-t-0">
+                {EXPERIENCES.map((exp, idx) => (
+                  <li
+                    key={`${exp.company}-${exp.period}`}
+                    className={`flex min-w-0 flex-col gap-3 ${idx === 0 ? 'pt-8 pb-9 lg:pt-0' : 'py-9'}`}
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        {exp.current && (
+                          <span
+                            className="h-2 w-2 rounded-full bg-[var(--color-accent)]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="font-display text-xl font-semibold text-[var(--color-text)]">
+                          {exp.company}
+                        </span>
+                        <span className="text-sm text-[var(--color-muted)]">· {exp.location}</span>
+                      </div>
+                      <span
+                        className={`font-mono-label text-xs font-medium ${
+                          exp.current ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
+                        }`}
+                      >
+                        {exp.period}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-lg font-medium text-[var(--color-text)]">
+                      {exp.role}
+                    </h3>
+
+                    <p className="text-[15px] leading-6 text-[var(--color-muted)]">{exp.summary}</p>
+
+                    {exp.highlights && (
+                      <ul className="flex flex-col gap-2 pt-1 text-sm leading-6 text-[var(--color-text)]">
+                        {exp.highlights.map((bullet) => (
+                          <li key={bullet} className="flex gap-2.5">
+                            <span
+                              className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[var(--color-accent)]"
+                              aria-hidden="true"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
             </div>
+
+            <ScrollReveal>
+              <div className="mt-16 border-t border-[var(--color-border)] pt-14">
+                <div className="pb-6">
+                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
+                    Stack técnica &amp; domínio
+                  </h3>
+                </div>
+
+                <div className="editorial-card overflow-hidden rounded-2xl">
+                  {STACK_ROWS.map((row, idx) => (
+                    <div
+                      key={row.area}
+                      className={`grid items-center gap-2 px-6 py-4 transition-colors duration-150 hover:bg-[var(--color-bg-subtle)]/60 md:grid-cols-[15rem_1fr_8rem] md:gap-8 ${
+                        idx > 0 ? 'border-t border-[var(--color-border)]' : ''
+                      }`}
+                    >
+                      <span className="font-display text-base font-semibold text-[var(--color-text)]">
+                        {row.area}
+                      </span>
+                      <span className="text-[15px] text-[var(--color-muted)]">{row.tools}</span>
+                      <span
+                        className={`text-xs font-medium md:text-right ${
+                          row.highlight ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
+                        }`}
+                      >
+                        {row.level}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* Contato — High-Contrast Sculptural Block */}
+        <section id="contato" className="border-t border-[var(--color-border)]">
+          <div className="mx-auto max-w-7xl px-6 pt-20 pb-12 lg:px-20 lg:pt-24">
+            <ScrollReveal>
+              <div className="flex flex-col justify-between gap-8 rounded-3xl border border-[var(--color-contrast-border)] bg-[var(--color-contrast-bg)] p-8 text-[var(--color-contrast-text)] shadow-[var(--shadow-portrait)] lg:flex-row lg:items-center lg:p-14">
+                <div className="flex min-w-0 max-w-xl flex-col gap-3.5">
+                  <h2 className="font-display text-3xl leading-[1.12] font-semibold tracking-[-0.02em] sm:text-4xl">
+                    Tem um desafio de IA, projeto ou oportunidade? Vamos conversar.
+                  </h2>
+                  <p className="text-base leading-7 text-[var(--color-contrast-muted)]">
+                    Aberto a conversas sobre arquitetura, agentes de IA, MCP, engenharia full-stack
+                    e novos projetos.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="pressable inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-medium text-white hover:bg-[var(--color-accent-hover)]"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>Enviar e-mail</span>
+                  </a>
+                  <CopyEmailButton email={PROFILE.email} variant="contrast" />
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pressable inline-flex items-center gap-1.5 rounded-full border border-[var(--color-contrast-border)] bg-transparent px-5 py-3 text-sm font-medium text-[var(--color-contrast-text)] hover:border-white/30"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="h-4 w-4 opacity-75" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </ScrollReveal>
           </div>
         </section>
       </main>
 
       {/* Footer with Luke & Anakin sleeping perched on the border */}
-      <footer className="mx-auto max-w-7xl px-6 pt-2 pb-10 lg:px-20">
+      <footer className="mx-auto max-w-7xl px-6 pt-2 pb-12 lg:px-20">
         <div className="flex justify-center">
           <img
             src={PROFILE.lukeAnakinSleeping}
