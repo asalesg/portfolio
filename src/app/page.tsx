@@ -25,23 +25,19 @@ export default function HomePage() {
         {/* Hero */}
         <section className="mx-auto max-w-7xl px-6 pt-12 pb-14 lg:px-20 lg:pt-[72px] lg:pb-16">
           <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_0.9fr] lg:gap-16">
-            <div className="flex flex-col gap-6">
+            <div className="flex min-w-0 flex-col gap-6">
               <div className="inline-flex items-center gap-2.5">
                 <span
-                  className="h-2 w-2 rounded-full bg-[var(--color-accent)]"
+                  className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent)]"
                   aria-hidden="true"
                 />
-                <span className="font-mono-label text-xs font-medium tracking-widest text-[var(--color-accent)]">
-                  SOFTWARE ENGINEER FULL STACK &amp; ESPECIALISTA EM IA · WEVETS · SP
+                <span className="text-sm font-medium text-[var(--color-accent)]">
+                  Software Engineer Full Stack &amp; Especialista em IA, WeVets (SP)
                 </span>
               </div>
 
               <h1 className="font-display text-4xl leading-[1.06] font-semibold tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-[64px]">
-                Engenharia, arquitetura e{' '}
-                <span className="font-serif-editorial font-normal italic text-[var(--color-accent)]">
-                  agentes de IA
-                </span>{' '}
-                com visão humana.
+                Engenharia, arquitetura e agentes de IA com visão humana.
               </h1>
 
               <p className="max-w-xl text-base leading-7 text-[var(--color-muted)] sm:text-lg">
@@ -79,8 +75,8 @@ export default function HomePage() {
                 className="aspect-[354/400] w-full rounded-xl object-cover"
               />
               <div className="flex items-center justify-between px-1 pt-3 pb-1">
-                <span className="font-mono-label text-[11px] text-[var(--color-muted)]">
-                  ANDRÉ SALES · IA &amp; FULL-STACK · SP
+                <span className="text-xs text-[var(--color-muted)]">
+                  André Sales · IA &amp; Full-Stack · SP
                 </span>
               </div>
               <img
@@ -99,15 +95,15 @@ export default function HomePage() {
           <div className="mx-auto max-w-7xl px-6 py-14 lg:px-20 lg:py-16">
             <div className="grid gap-8 border-b border-[var(--color-border)] pb-10 sm:grid-cols-3">
               {METRICS.map((item) => (
-                <div key={item.label} className="flex flex-col gap-1">
+                <div key={item.label} className="flex min-w-0 flex-col gap-1.5">
                   <span
-                    className={`font-display text-3xl font-semibold tracking-tight leading-tight ${
+                    className={`font-display text-3xl leading-tight font-semibold tracking-tight tabular-nums ${
                       item.accent ? 'text-[var(--color-accent)]' : 'text-[var(--color-text)]'
                     }`}
                   >
                     {item.value}
                   </span>
-                  <span className="font-mono-label text-xs text-[var(--color-muted)]">
+                  <span className="text-sm leading-5 text-[var(--color-muted)]">
                     {item.label}
                   </span>
                 </div>
@@ -115,10 +111,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-12 pt-12 lg:grid-cols-[1.2fr_0.85fr] lg:gap-16">
-              <div className="flex flex-col gap-4">
-                <span className="font-mono-label text-xs tracking-widest text-[var(--color-accent)]">
-                  01 · SOBRE MIM
-                </span>
+              <div className="flex min-w-0 flex-col gap-4">
                 <h2 className="font-display text-3xl leading-tight font-semibold tracking-tight text-[var(--color-text)]">
                   Da psicologia à arquitetura e agentes de IA.
                 </h2>
@@ -135,10 +128,10 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <aside className="flex flex-col gap-5 border-t border-[var(--color-border)] pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-                <span className="font-mono-label text-xs tracking-widest text-[var(--color-muted)]">
-                  FORMAÇÃO ACADÊMICA
-                </span>
+              <aside className="flex min-w-0 flex-col gap-5 border-t border-[var(--color-border)] pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                <h3 className="font-display text-sm font-semibold text-[var(--color-text)]">
+                  Formação acadêmica
+                </h3>
                 {EDUCATION.map((edu) => (
                   <div key={edu.title} className="flex flex-col gap-1">
                     <span className="font-mono-label text-[11px] text-[var(--color-accent)]">
@@ -156,10 +149,10 @@ export default function HomePage() {
             {/* Fora do Código: editorial strip with custom cozy pixel arts */}
             <div className="mt-12 border-t border-[var(--color-border)] pt-9">
               <div className="flex items-center justify-between pb-6">
-                <span className="font-mono-label text-xs tracking-widest text-[var(--color-accent)]">
-                  FORA DO CÓDIGO · UM POUCO DE MIM
-                </span>
-                <span className="font-mono-label text-xs text-[var(--color-muted)]" aria-hidden="true">
+                <h3 className="font-display text-lg font-semibold tracking-tight text-[var(--color-text)]">
+                  Fora do código
+                </h3>
+                <span className="text-sm text-[var(--color-muted)]" aria-hidden="true">
                   🐱 🎧 ☕ 🧠
                 </span>
               </div>
@@ -181,10 +174,10 @@ export default function HomePage() {
                       className="pixel-art pixel-hover shrink-0 object-contain"
                       style={{ width: item.width, height: item.height }}
                     />
-                    <div className="flex flex-col gap-1">
-                      <h3 className="font-display text-base font-semibold text-[var(--color-text)]">
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <h4 className="font-display text-base font-semibold text-[var(--color-text)]">
                         {item.title}
-                      </h3>
+                      </h4>
                       <p className="text-sm leading-5 text-[var(--color-muted)]">
                         {item.description}
                       </p>
@@ -200,22 +193,17 @@ export default function HomePage() {
         <section id="experiencia" className="border-t border-[var(--color-border)]">
           <div className="mx-auto max-w-7xl px-6 py-16 lg:px-20">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-border)] pb-8">
-              <div className="flex flex-col gap-2">
-                <span className="font-mono-label text-xs tracking-widest text-[var(--color-accent)]">
-                  02 · TRAJETÓRIA PROFISSIONAL
-                </span>
-                <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Experiência em{' '}
-                  <span className="font-serif-editorial font-normal italic">produção</span>.
-                </h2>
-              </div>
+              <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                Experiência em produção.
+              </h2>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-label text-xs text-[var(--color-muted)] underline underline-offset-4 hover:text-[var(--color-accent)]"
+                translate="no"
+                className="font-mono-label text-xs text-[var(--color-muted)] underline underline-offset-4 transition-colors hover:text-[var(--color-accent)]"
               >
-                LINKEDIN.COM/IN/ASALESG
+                linkedin.com/in/asalesg
               </a>
             </div>
 
@@ -225,7 +213,7 @@ export default function HomePage() {
                   key={`${exp.company}-${exp.period}`}
                   className="grid gap-6 py-8 lg:grid-cols-[18rem_1fr] lg:gap-14"
                 >
-                  <div className="flex flex-col gap-1">
+                  <div className="flex min-w-0 flex-col gap-1">
                     <span
                       className={`font-mono-label text-xs font-medium ${
                         exp.current ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
@@ -239,7 +227,7 @@ export default function HomePage() {
                     <span className="text-sm text-[var(--color-muted)]">{exp.location}</span>
                   </div>
 
-                  <div className="flex flex-col gap-3">
+                  <div className="flex min-w-0 flex-col gap-3">
                     <h3 className="font-display text-2xl font-semibold text-[var(--color-text)]">
                       {exp.role}
                     </h3>
@@ -258,12 +246,9 @@ export default function HomePage() {
 
             {/* Stack Técnica */}
             <div className="pt-12">
-              <div className="flex flex-col gap-2 pb-6">
-                <span className="font-mono-label text-xs tracking-widest text-[var(--color-accent)]">
-                  03 · STACK TÉCNICA
-                </span>
+              <div className="pb-6">
                 <h3 className="font-display text-3xl font-semibold tracking-tight">
-                  Ferramentas &amp; Domínio
+                  Stack técnica &amp; domínio
                 </h3>
               </div>
 
@@ -278,7 +263,7 @@ export default function HomePage() {
                     </span>
                     <span className="text-[15px] text-[var(--color-muted)]">{row.tools}</span>
                     <span
-                      className={`font-mono-label text-xs md:text-right ${
+                      className={`text-xs font-medium md:text-right ${
                         row.highlight ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
                       }`}
                     >
@@ -295,20 +280,16 @@ export default function HomePage() {
         <section id="cases" className="border-t border-[var(--color-border)]">
           <div className="mx-auto max-w-7xl px-6 py-16 lg:px-20">
             <div className="flex flex-wrap items-end justify-between gap-4 pb-10">
-              <div className="flex flex-col gap-2">
-                <span className="font-mono-label text-xs tracking-widest text-[var(--color-accent)]">
-                  04 · CASES DE IA &amp; ARQUITETURA
+              <div className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-[var(--color-accent)]">
+                  Cases de IA e arquitetura
                 </span>
                 <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Impacto real em{' '}
-                  <span className="font-serif-editorial font-normal italic text-[var(--color-accent)]">
-                    produção
-                  </span>
-                  .
+                  Impacto real em produção.
                 </h2>
               </div>
-              <span className="font-mono-label text-xs text-[var(--color-muted)]">
-                WEVETS · XP INC.
+              <span className="text-xs font-medium text-[var(--color-muted)]">
+                WeVets · XP Inc.
               </span>
             </div>
 
@@ -316,12 +297,12 @@ export default function HomePage() {
               {CASE_STUDIES.map((item) => (
                 <article
                   key={item.title}
-                  className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
+                  className="flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
                 >
-                  <div className="flex flex-col gap-4">
+                  <div className="flex min-w-0 flex-col gap-4">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`font-mono-label text-[11px] font-medium tracking-wider ${
+                        className={`font-mono-label text-[11px] font-medium ${
                           item.accentMetric
                             ? 'text-[var(--color-accent)]'
                             : 'text-[var(--color-muted)]'
@@ -329,9 +310,7 @@ export default function HomePage() {
                       >
                         {item.index}
                       </span>
-                      <span className="font-mono-label text-[11px] text-[var(--color-muted)]">
-                        {item.category}
-                      </span>
+                      <span className="text-xs text-[var(--color-muted)]">{item.category}</span>
                     </div>
 
                     <h3 className="font-display text-[21px] leading-7 font-semibold text-[var(--color-text)]">
@@ -341,7 +320,10 @@ export default function HomePage() {
                     {/* Minimal Architecture Flow Diagram */}
                     <div className="flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3">
                       <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span className="whitespace-nowrap rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-1 font-mono-label text-[10px] text-[var(--color-text)]">
+                        <span
+                          translate="no"
+                          className="whitespace-nowrap rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-1 font-mono-label text-[10px] text-[var(--color-text)]"
+                        >
                           {item.diagramNodes[0]}
                         </span>
                         <span
@@ -350,7 +332,10 @@ export default function HomePage() {
                         >
                           →
                         </span>
-                        <span className="whitespace-nowrap rounded-md border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-1.5 py-1 font-mono-label text-[10px] font-medium text-[var(--color-accent)]">
+                        <span
+                          translate="no"
+                          className="whitespace-nowrap rounded-md border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-1.5 py-1 font-mono-label text-[10px] font-medium text-[var(--color-accent)]"
+                        >
                           {item.diagramNodes[1]}
                         </span>
                         <span
@@ -359,7 +344,10 @@ export default function HomePage() {
                         >
                           →
                         </span>
-                        <span className="whitespace-nowrap rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-1 font-mono-label text-[10px] text-[var(--color-text)]">
+                        <span
+                          translate="no"
+                          className="whitespace-nowrap rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-1 font-mono-label text-[10px] text-[var(--color-text)]"
+                        >
                           {item.diagramNodes[2]}
                         </span>
                       </div>
@@ -375,7 +363,7 @@ export default function HomePage() {
 
                   <div className="flex items-baseline justify-between gap-2 border-t border-[var(--color-border)] pt-4">
                     <span
-                      className={`font-display text-2xl font-semibold tracking-tight ${
+                      className={`font-display text-2xl font-semibold tracking-tight tabular-nums ${
                         item.accentMetric
                           ? 'text-[var(--color-accent)]'
                           : 'text-[var(--color-text)]'
@@ -383,7 +371,7 @@ export default function HomePage() {
                     >
                       {item.metricValue}
                     </span>
-                    <span className="font-mono-label text-right text-[11px] text-[var(--color-muted)]">
+                    <span className="text-right text-xs text-[var(--color-muted)]">
                       {item.metricLabel}
                     </span>
                   </div>
@@ -397,15 +385,9 @@ export default function HomePage() {
         <section id="contato" className="border-t border-[var(--color-border)]">
           <div className="mx-auto max-w-7xl px-6 pt-16 pb-10 lg:px-20">
             <div className="flex flex-col justify-between gap-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 lg:flex-row lg:items-center lg:p-12">
-              <div className="flex max-w-2xl flex-col gap-3">
-                <span className="font-mono-label text-xs tracking-widest text-[var(--color-accent)]">
-                  05 · CONTATO
-                </span>
+              <div className="flex min-w-0 max-w-2xl flex-col gap-3">
                 <h2 className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-                  Tem um desafio de IA, projeto ou oportunidade?{' '}
-                  <span className="font-serif-editorial font-normal italic text-[var(--color-accent)]">
-                    Vamos conversar.
-                  </span>
+                  Tem um desafio de IA, projeto ou oportunidade? Vamos conversar.
                 </h2>
                 <p className="text-base text-[var(--color-muted)]">
                   Aberto a conversas sobre arquitetura, agentes de IA, MCP, engenharia full-stack e
@@ -447,22 +429,22 @@ export default function HomePage() {
           />
         </div>
         <div className="flex flex-col items-center justify-between gap-4 border-t border-[var(--color-border)] pt-6 text-center md:flex-row md:text-left">
-          <span className="font-mono-label text-xs text-[var(--color-muted)]">
-            © {new Date().getFullYear()} ANDRÉ SALES · {PROFILE.location.toUpperCase()}
+          <span className="text-xs text-[var(--color-muted)]">
+            © 2026 {PROFILE.name} · {PROFILE.location}
           </span>
 
           <span className="text-[13px] text-[var(--color-muted)]">
             Código, café ☕, fone 🎧 e a supervisão de Luke &amp; Anakin 🐱
           </span>
 
-          <div className="flex flex-wrap justify-center gap-5 font-mono-label text-xs">
+          <div className="flex flex-wrap justify-center gap-5 text-xs font-medium">
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
             >
-              LINKEDIN
+              LinkedIn
             </a>
             <a
               href={PROFILE.github}
@@ -470,20 +452,20 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
             >
-              GITHUB
+              GitHub
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
               className="text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
             >
-              E-MAIL
+              E-mail
             </a>
             <a
               href={PROFILE.resumePdf}
               download="Andre-Sales-Curriculo.pdf"
               className="text-[var(--color-accent)] transition-opacity hover:opacity-80"
             >
-              CURRÍCULO
+              Currículo
             </a>
           </div>
         </div>

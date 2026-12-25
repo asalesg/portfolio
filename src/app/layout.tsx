@@ -1,5 +1,5 @@
-import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Instrument_Serif, Inter, Space_Grotesk } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { IBM_Plex_Mono, Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -11,13 +11,6 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-space-grotesk',
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -32,6 +25,13 @@ export const metadata: Metadata = {
     'Portfólio de André Sales, Software Engineer Full Stack e Especialista em Agentes de IA, MCP e Arquitetura (WeVets e XP Inc.).',
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F5F3EE' },
+    { media: '(prefers-color-scheme: dark)', color: '#111314' },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
     >
       <body>{children}</body>
     </html>

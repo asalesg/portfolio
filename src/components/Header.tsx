@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 
@@ -13,6 +13,8 @@ const NAV_ITEMS = [
 export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [dark, setDark] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem('portfolio-theme');
@@ -23,12 +25,29 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (!drawerOpen) return;
+
+    closeButtonRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDrawerOpen(false);
+      if (e.key === 'Escape') {
+        setDrawerOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [drawerOpen]);
+
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    menuButtonRef.current?.focus();
+  };
 
   const toggleTheme = () => {
     const next = !dark;
@@ -47,7 +66,10 @@ export function Header() {
       <header className="sticky top-0 z-40 w-full border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6 lg:px-20">
           <a href="#topo" className="inline-flex items-center gap-2.5">
-            <span className="font-mono-label text-[13px] font-medium tracking-wider text-[var(--color-accent)]">
+            <span
+              translate="no"
+              className="font-mono-label text-[13px] font-medium tracking-wider text-[var(--color-accent)]"
+            >
               AS/
             </span>
             <span className="font-display text-lg font-bold tracking-tight text-[var(--color-text)]">
@@ -72,17 +94,17 @@ export function Header() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-label hidden text-xs text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)] sm:inline"
+              className="hidden text-xs font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)] sm:inline"
             >
-              LINKEDIN
+              LinkedIn
             </a>
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-label hidden text-xs text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)] sm:inline"
+              className="hidden text-xs font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)] sm:inline"
             >
-              GITHUB
+              GitHub
             </a>
 
             <button
@@ -106,11 +128,13 @@ export function Header() {
             </a>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Abrir menu"
               aria-expanded={drawerOpen}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] md:hidden"
+              aria-controls="mobile-menu"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)] md:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -120,18 +144,20 @@ export function Header() {
 
       {drawerOpen && (
         <div
+          id="mobile-menu"
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navegação"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--color-bg)] p-6 md:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto overscroll-contain bg-[var(--color-bg)] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden"
         >
           <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
             <span className="font-display text-lg font-bold">{PROFILE.name}</span>
             <button
+              ref={closeButtonRef}
               type="button"
-              onClick={() => setDrawerOpen(false)}
+              onClick={closeDrawer}
               aria-label="Fechar menu"
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] transition-colors hover:border-[var(--color-accent)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -142,29 +168,44 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setDrawerOpen(false)}
-                className="border-b border-[var(--color-border)] py-3.5 font-display text-xl font-semibold"
+                onClick={closeDrawer}
+                className="border-b border-[var(--color-border)] py-3.5 font-display text-xl font-semibold transition-colors hover:text-[var(--color-accent)]"
               >
                 {item.label}
               </a>
             ))}
             <a
               href="#contato"
-              onClick={() => setDrawerOpen(false)}
-              className="py-3.5 font-display text-xl font-semibold text-[var(--color-accent)]"
+              onClick={closeDrawer}
+              className="py-3.5 font-display text-xl font-semibold text-[var(--color-accent)] transition-opacity hover:opacity-80"
             >
               Contato
             </a>
           </nav>
 
-          <div className="flex gap-5 pt-4 font-mono-label text-xs text-[var(--color-accent)]">
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
-              LINKEDIN
+          <div className="flex gap-5 pt-4 text-sm font-medium text-[var(--color-accent)]">
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity hover:opacity-80"
+            >
+              LinkedIn
             </a>
-            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
-              GITHUB
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity hover:opacity-80"
+            >
+              GitHub
             </a>
-            <a href={`mailto:${PROFILE.email}`}>E-MAIL</a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="transition-opacity hover:opacity-80"
+            >
+              E-mail
+            </a>
           </div>
         </div>
       )}

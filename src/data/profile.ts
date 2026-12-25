@@ -56,34 +56,34 @@ export const PROFILE = {
 export const METRICS = [
   {
     value: 'XP · WeVets',
-    label: 'ARQUITETURA & REFERÊNCIA EM AGENTES DE IA',
+    label: 'Arquitetura e referência em agentes de IA',
     accent: false,
   },
   {
     value: 'MCP em escala',
-    label: '22+ ROTAS COM OAUTH & ACESSO INTELIGENTE A DADOS',
+    label: '22+ rotas com OAuth e acesso inteligente a dados',
     accent: true,
   },
   {
     value: '-83% storage',
-    label: 'ENGENHARIA FULL-STACK, FABRIC & PRODUTIVIDADE COM IA',
+    label: 'Engenharia full-stack, Fabric e produtividade com IA',
     accent: false,
   },
 ];
 
 export const EDUCATION = [
   {
-    period: '01/2025 – 10/2025 · PÓS-GRADUAÇÃO',
+    period: '01/2025 – 10/2025 · Pós-graduação',
     title: 'Desenvolvimento Front-End',
     institution: 'Anhanguera Educacional',
   },
   {
-    period: '01/2022 – 12/2023 · TECNÓLOGO',
+    period: '01/2022 – 12/2023 · Tecnólogo',
     title: 'Análise de Sistemas de Computação',
     institution: 'FIAP',
   },
   {
-    period: '2015 – 2022 · CARREIRA ANTERIOR',
+    period: '2015 – 2022 · Carreira anterior',
     title: 'Psicólogo Clínico (Mackenzie / USP)',
     institution: 'Interago, Psicoblue & Equipe AT',
   },
@@ -121,7 +121,7 @@ export const LIFE_HIGHLIGHTS: LifeHighlightItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    period: '06/2026 – ATUAL',
+    period: '06/2026 – Atual',
     company: 'WeVets',
     location: 'São Paulo, Brasil',
     role: 'Software Engineer Full Stack',
@@ -176,64 +176,64 @@ export const STACK_ROWS: StackRow[] = [
   {
     area: 'Full-Stack & APIs',
     tools: 'Python, FastAPI, React, TypeScript, Next.js, Node.js, C# .NET & Express',
-    level: 'AVANÇADO',
+    level: 'Avançado',
     highlight: true,
   },
   {
     area: 'Dados & Cloud',
     tools: 'Microsoft Fabric (PySpark, Delta Lake), SQL Server, Redis, PostgreSQL, Azure & Docker',
-    level: 'AVANÇADO',
+    level: 'Avançado',
     highlight: true,
   },
   {
     area: 'GenAI, MCP & Automação',
     tools: 'MCP Servers (OAuth), AI Agents, Claude Code, n8n, Power Automate & CI/CD',
-    level: 'AVANÇADO',
+    level: 'Avançado',
     highlight: true,
   },
   {
     area: 'Observabilidade & Fluxo',
     tools: 'Datadog, Azure Data Explorer (KQL), GCP, Azure Boards, Jira & Scrum',
-    level: 'SÓLIDO',
+    level: 'Sólido',
     highlight: false,
   },
 ];
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
-    index: '01 · WEVETS · ATUAL',
-    category: 'MCP & DADOS',
+    index: 'WeVets · Atual',
+    category: 'MCP & Dados',
     title: 'Servidores MCP & Acesso Inteligente a Dados',
     diagramNodes: ['Usuário / IA', 'MCP OAuth', 'Fabric Gold'],
     diagramCaption: 'FastAPI · Redis versionado por ETL · SQL menor privilégio',
     description:
       'Implementação de servidores MCP nos projetos para que usuários de negócio e assistentes de IA consultem dashboards e informações da empresa com facilidade e segurança.',
     metricValue: '22 rotas',
-    metricLabel: 'EM PRODUÇÃO · -83% STORAGE',
+    metricLabel: 'Em produção · -83% storage',
     accentMetric: true,
   },
   {
-    index: '02 · WEVETS · ATUAL',
-    category: 'GENAI & DEVEX',
+    index: 'WeVets · Atual',
+    category: 'GenAI & DevEx',
     title: 'Agentes em Paralelo & Produtividade em Escala',
     diagramNodes: ['Boards', 'Agentes IA', 'CI 80%'],
     diagramCaption: 'Claude Code · Agentes paralelos · n8n + Teams + Cosmos DB',
     description:
       'Referência em IA na empresa: estruturo agentes especializados trabalhando em paralelo em todos os projetos, elevando velocidade de entrega e qualidade técnica do time.',
     metricValue: '64% → 80,8%',
-    metricLabel: 'COBERTURA & GATE DE CI',
+    metricLabel: 'Cobertura e gate de CI',
     accentMetric: true,
   },
   {
-    index: '03 · XP INC. · 2025–2026',
-    category: 'ARQUITETURA',
+    index: 'XP Inc. · 2025–2026',
+    category: 'Arquitetura',
     title: 'Catálogo Corporativo de Agentes & Governança',
     diagramNodes: ['Squads XP', 'xp.dev IA', 'ADX / KQL'],
     diagramCaption: 'C# .NET · React · Developer Portal · Governança de IA',
     description:
       'Em um time de especialistas em arquitetura, liderei a criação e governança do catálogo corporativo de agentes de IA e a evolução do Developer Portal (xp.dev).',
     metricValue: 'Governança',
-    metricLabel: 'ESCALA ENTRE SQUADS',
+    metricLabel: 'Escala entre squads',
     accentMetric: false,
   },
 ];
