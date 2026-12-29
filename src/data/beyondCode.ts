@@ -289,8 +289,8 @@ export const CAT_PHOTOS: CatPhoto[] = [
     title: 'Princesa Léia',
     name: 'Princesa Léia (In Memoriam)',
     caption:
-      'Branquinha, rajado escuro e dois olhos azuis que paravam qualquer sala. Nossa princesa eterna — in memoriam.',
-    note: 'Nossa princesa eterna. Bastava um olhar daqueles olhos azuis para o dia inteiro ficar mais calmo. Sempre na memória e na pele.',
+      'Branquinha, rajado escuro e dois olhos azuis que paravam qualquer sala. Minha princesa eterna, in memoriam.',
+    note: 'Minha princesa eterna. Bastava olhar para aqueles olhos azuis para o dia inteiro ficar mais calmo. Sempre na memória e tatuada no meu braço.',
     cat: 'leia',
     cats: ['leia'],
     badge: 'Léia · In Memoriam',
@@ -390,7 +390,7 @@ export const CAT_PHOTOS: CatPhoto[] = [
     name: 'Episódio I: Pequeno Anakin',
     caption:
       'Quando o amarelinho ainda cabia na palma da mão e já tinha cara de quem ia dominar a casa inteira.',
-    note: 'Primeiros dias em casa — cara de inocente, mas já planejando dominar cada prateleira do apartamento.',
+    note: 'Primeiros dias em casa, com cara de inocente, mas já planejando dominar cada prateleira do apartamento.',
     cat: 'anakin',
     cats: ['anakin'],
     badge: 'Anakin · Filhote',
@@ -405,13 +405,13 @@ export const LEIA_MEMORIAL_SLIDES: LeiaSlide[] = [
     src: `${IMG}/leia-portrait.webp`,
     image: `${IMG}/leia-portrait.webp`,
     alt: 'Retrato da Léia com olhos azuis brilhando',
-    title: 'Princesa Léia · Olhos de Galáxia',
+    title: 'Princesa Léia',
     subtitle: 'In Memoriam',
     caption:
-      'Quem teve a sorte de ser escolhido por esses dois olhos azuis sabe como a casa inteira ficava em paz só de olhar pra ela.',
+      'Esses olhos azuis deixavam a casa inteira em paz. Sinto muita falta dela todos os dias.',
     transitionType: 'curtain',
-    transitionLabel: 'Retrato Eterno',
-    transitionName: 'Retrato Eterno',
+    transitionLabel: 'Retrato da Léia',
+    transitionName: 'Retrato da Léia',
     objectPosition: '50% 32%',
   },
   {
@@ -419,10 +419,10 @@ export const LEIA_MEMORIAL_SLIDES: LeiaSlide[] = [
     src: `${IMG}/leia-luke-hug.webp`,
     image: `${IMG}/leia-luke-hug.webp`,
     alt: 'Léia abraçada com o irmão Luke',
-    title: 'Léia & Luke · O Abraço Eterno',
-    subtitle: 'Para Sempre Juntos',
+    title: 'Léia & Luke',
+    subtitle: 'Soneca Juntos',
     caption:
-      'Dois corações enrolados num só cobertor. O Luke nunca esqueceu o peso macio da irmã do lado — e a gente leva os três na pele pra sempre.',
+      'Os dois dormindo abraçadinhos no cobertor, do jeito que sempre gostaram. Hoje levo ela, o Luke e o Anakin tatuados no meu braço.',
     transitionType: 'iris',
     transitionLabel: 'Abraço no Luke',
     transitionName: 'Abraço no Luke',
@@ -432,10 +432,10 @@ export const LEIA_MEMORIAL_SLIDES: LeiaSlide[] = [
 
 export const TATTOO_TRIBUTE: TattooTribute = {
   tattooPhoto: undefined as string | undefined,
-  title: 'Marcados na Pele & na Galáxia',
-  subtitle: 'Luke · Anakin · Léia — Star Wars encontra a arte Huichol do México',
+  title: 'Os Três no Meu Braço',
+  subtitle: 'Luke, Anakin e Léia (e os capacetes Huichol do México)',
   story:
-    'Meus três gatos herdaram os nomes da saga que cresceu comigo. No braço, a tatuagem com os nomes deles eterniza quem sempre me esperou na porta. Na estante, as peças mexicanas em arte Huichol do Darth Vader e do Boba Fett juntam minhas duas paixões: Star Wars e a riqueza artesanal do México.',
+    'Meus três gatos ganharam nomes de Star Wars. Fiz a tatuagem com os três no meu braço para carregar essa homenagem comigo para sempre. E no México encontrei essas esculturas em arte Huichol do Darth Vader e do Boba Fett, juntando a saga com o artesanato mexicano.',
   names: ['Luke', 'Anakin', 'Léia'],
   huicholPhotos: [
     {
@@ -547,7 +547,7 @@ export const TRAVEL_FOOD_ITEMS: TravelFoodItem[] = [
     title: 'Mirante de Vidro',
     location: 'Riviera Maya · Xcaret',
     stamp: 'MIRANTE',
-    caption: 'Selva verde de um lado, horizonte infinito do outro — pausa total para respirar.',
+    caption: 'Selva verde de um lado e o mar do Caribe do outro. Vista surreal para desacelerar.',
     withSister: false,
     src: `${IMG}/xcaret-glass-balcony.webp`,
     image: `${IMG}/xcaret-glass-balcony.webp`,
@@ -639,7 +639,7 @@ export const TRAVEL_FOOD_ITEMS: TravelFoodItem[] = [
     title: 'Capela Sistina Imersiva',
     location: 'Exposição Imersiva',
     stamp: 'ARTE',
-    caption: 'Arte renascentista em escala monumental — impossível não sair inspirado.',
+    caption: 'Arte renascentista em escala gigante. Impossível sair sem ficar impressionado.',
     withSister: false,
     src: `${IMG}/art-sistine-wings.webp`,
     image: `${IMG}/art-sistine-wings.webp`,
@@ -667,7 +667,7 @@ export const TRAVEL_FOOD_ITEMS: TravelFoodItem[] = [
     location: 'Instalação de Luz',
     stamp: 'LUZ',
     caption:
-      'Milhares de pontos de luz suspensos divididos com a minha irmã — parece cenário de anime.',
+      'Milhares de pontos de luz suspensos curtidos com a minha irmã. Parecia cenário de anime.',
     withSister: true,
     src: `${IMG}/art-led-lights-sister.webp`,
     image: `${IMG}/art-led-lights-sister.webp`,
@@ -720,7 +720,7 @@ export const TRAVEL_FOOD_ITEMS: TravelFoodItem[] = [
     title: 'Parada Oficial: Shake Shack',
     location: 'CDMX · Burger',
     stamp: 'COMFORT FOOD',
-    caption: 'Burger suculento e batata crinkle — ritual obrigatório em qualquer roteiro.',
+    caption: 'Burger suculento e batata crinkle: parada obrigatória em qualquer roteiro.',
     withSister: false,
     src: `${IMG}/food-shake-shack.webp`,
     image: `${IMG}/food-shake-shack.webp`,
@@ -733,7 +733,7 @@ export const TRAVEL_FOOD_ITEMS: TravelFoodItem[] = [
     title: 'Gelato em Flor · Amorino',
     location: 'Cidade do México',
     stamp: 'GELATO',
-    caption: 'Pétala por pétala de gelato na CDMX — sobremesa que também é design.',
+    caption: 'Gelato em formato de flor na Cidade do México. Bom demais.',
     withSister: false,
     src: `${IMG}/food-amorino-cdmx.webp`,
     image: `${IMG}/food-amorino-cdmx.webp`,
@@ -793,7 +793,7 @@ export const GAME_RELICS: GameRelic[] = [
     glowColor: 'rgba(234, 179, 8, 0.45)',
     tagline: 'Espada de prata, escolhas cinzentas e mais uma de Gwent.',
     story:
-      'Escrita adulta, consequências reais e um mundo vivo como poucos. Cada sidequest parece filme — e chegar em Toussaint ao pôr do sol é inesquecível.',
+      'Escrita adulta, consequências reais e um mundo vivo como poucos. Cada sidequest parece filme, e chegar em Toussaint ao pôr do sol é inesquecível.',
     easterEggHint: 'Clique no Medalhão do Lobo e lance os 5 Sinais (Igni, Quen, Aard, Yrden, Axii)!',
     effectClass: 'witcher-vibrate',
   },
@@ -835,7 +835,7 @@ export const ANIME_LIST: AnimeItem[] = [
     note: 'A obra que moldou minha régua de trilha sonora, sacrifício e redenção. O arco do Itachi mora de graça na minha cabeça.',
     easterEggImage: `${IMG}/anime-naruto-itachi.webp`,
     easterEggQuote:
-      '“Desculpe, Sasuke... fica para a próxima.” — A cena mais marcante de toda a obra.',
+      '“Você não tem que me perdoar... Não importa o que você decida fazer a partir de agora, eu sempre vou te amar.”',
   },
   {
     id: 'frieren',
@@ -867,7 +867,7 @@ export const ANIME_LIST: AnimeItem[] = [
     year: 2023,
     genres: ['Drama', 'Mistério'],
     vibe: 'Intelecto & Intriga',
-    note: 'Maomao resolvendo intrigas da corte com veneno, sarcasmo e rigor científico — viciante do começo ao fim.',
+    note: 'Maomao resolvendo intrigas da corte com veneno, sarcasmo e rigor científico. Viciante do começo ao fim.',
   },
   {
     id: 'solo-leveling',
@@ -998,7 +998,7 @@ export const ROMCOM_LIST: RomComItem[] = [
     tagline: 'Croissants, caos criativo e escapismo parisiense',
     vibe: 'Croissants & Escapismo',
     note: 'O contraste perfeito depois de um dia pesado de arquitetura de software: leve, colorido e zero estresse.',
-    quote: '“Paris é sempre uma boa ideia — principalmente sem reuniões de alinhamento.”',
+    quote: '“Paris é sempre uma boa ideia, principalmente sem reuniões de alinhamento.”',
     url: null,
   },
   {
@@ -1014,7 +1014,7 @@ export const ROMCOM_LIST: RomComItem[] = [
     secondaryAccent: '#EA580C',
     tagline: 'Química absurda, humor afiado e romance adulto',
     vibe: 'Química & Humor Afiado',
-    note: 'Diálogos rápidos, romance adulto bem escrito e zero enrolação — impossível parar no primeiro episódio.',
+    note: 'Diálogos rápidos, romance adulto bem escrito e zero enrolação. Impossível parar no primeiro episódio.',
     quote: '“Quando a química funciona, até os mundos opostos encontram ritmo.”',
     url: null,
   },
@@ -1048,7 +1048,7 @@ export const ROMCOM_LIST: RomComItem[] = [
     secondaryAccent: '#F59E0B',
     tagline: 'Histórias cruzadas em Londres sob luzes de Natal',
     vibe: 'Aconchego Londrino',
-    note: 'Histórias cruzadas em Londres sob luzes de Natal — coração aberto sem culpa nenhuma.',
+    note: 'Histórias cruzadas em Londres perto do Natal. Clássico reconfortante que sempre vale rever.',
     quote: '“Se você olhar com atenção, vai ver que o amor está em toda parte.”',
     url: null,
   },
@@ -1089,7 +1089,7 @@ export const YOUTUBE_CHANNELS: YouTubeChannel[] = [
     handle: '@MWInformatica',
     url: 'https://www.youtube.com/@MWInformatica',
     description: 'Montagens, garimpos de hardware, testes reais e papo reto de bancada.',
-    whyIWatch: 'Curiosidade técnica com humor leve — parece papo de oficina entre amigos.',
+    whyIWatch: 'Curiosidade técnica com humor leve, parecendo papo de oficina entre amigos.',
     accent: '#F59E0B',
   },
   {
@@ -1139,7 +1139,7 @@ export const VINYL_ALBUMS: VinylAlbum[] = [
     vibeTag: 'Indie Rock · 2013',
     note: 'A linha de guitarra que abre qualquer noite com estilo imediato.',
     story:
-      'A linha de guitarra que abre qualquer noite com estilo imediato — presença garantida na trilha de Lollapalooza.',
+      'A linha de guitarra que abre qualquer noite com estilo e tem presença garantida na minha trilha de Lollapalooza.',
     artwork: '/imagens/alem-do-codigo/posters/album-am.webp',
     previewUrl:
       'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/b8/e7/b1b8e7fe-98e2-0e2e-bc75-71054ffb1724/mzaf_17095925692603332202.plus.aac.p.m4a',
@@ -1170,9 +1170,9 @@ export const VINYL_ALBUMS: VinylAlbum[] = [
     year: '2018',
     mood: 'Intenso & Visceral',
     vibeTag: 'Rap & Blues BR · 2018',
-    note: 'Um disco inteiro para ouvir sem pular uma faixa — poesia, peso e identidade.',
+    note: 'Um disco inteiro para ouvir sem pular uma faixa, cheio de peso e identidade.',
     story:
-      'Um disco inteiro para ouvir sem pular uma faixa — poesia afiada, peso emocional e identidade pura.',
+      'Um disco inteiro para ouvir sem pular uma faixa, com letras afiadas, peso emocional e identidade pura.',
     artwork: '/imagens/alem-do-codigo/posters/album-bluesman.webp',
     previewUrl:
       'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/58/95/a05895f0-1d91-12f9-0bb3-552372aab18d/mzaf_6681004989244565243.plus.aac.p.m4a',
@@ -1236,8 +1236,8 @@ export const VINYL_ALBUMS: VinylAlbum[] = [
     year: '2019',
     mood: 'Vocal & Alto Astral',
     vibeTag: 'Pop & R&B · 2019',
-    note: 'Produção pop impecável e vocais absurdos — zero culpa, 100% repeat.',
-    story: 'Produção pop impecável e vocais absurdos — zero culpa, 100% repeat no fone.',
+    note: 'Produção pop impecável e vocais absurdos. Sem culpa, sempre no repeat.',
+    story: 'Produção pop impecável e vocais absurdos. Sem culpa nenhuma, sempre no repeat no fone.',
     artwork: '/imagens/alem-do-codigo/posters/album-ariana.webp',
     previewUrl:
       'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/96/16/8996169e-2309-a298-f6f0-e7c52fe8e176/mzaf_590631660224715451.plus.aac.p.m4a',
@@ -1295,7 +1295,7 @@ export const VINYL_ALBUMS: VinylAlbum[] = [
     collectionName: 'The Four Seasons',
     displayTitle: 'The Four Seasons',
     album: 'The Four Seasons',
-    trackName: 'Winter — Allegro non molto',
+    trackName: 'Winter (Allegro non molto)',
     genre: 'Clássica / Barroco',
     year: '1725',
     mood: 'Foco Profundo & Dramático',

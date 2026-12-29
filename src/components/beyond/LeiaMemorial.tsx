@@ -189,8 +189,8 @@ export function LeiaMemorial() {
           </h2>
 
           <p className="mt-3 text-sm leading-relaxed text-amber-100/80 sm:text-base">
-            Feito pra rir e não chorar — exatamente como o vídeo de despedida que fiz pra ela no
-            Instagram. Arraste a cortina dourada abaixo para revelar as duas fotos dela.
+            Faço isso pra rir e não chorar, igual ao vídeo de despedida que fiz pra ela no
+            Instagram. Arraste a cortina dourada abaixo para alternar entre as duas fotos dela.
           </p>
         </div>
 

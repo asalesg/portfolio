@@ -393,7 +393,7 @@ export function TravelFoodDeck() {
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-white/70 sm:text-[15px]">
             Memórias fora da tela: balão em Teotihuacán, parques em Cancún, exposições imersivas e
-            paradas gastronômicas — muitas delas divididas com a minha irmã mais velha.
+            paradas gastronômicas, muitas delas divididas com a minha irmã mais velha.
           </p>
         </div>
 
@@ -576,7 +576,7 @@ export function TravelFoodDeck() {
                 {activeItem.withSister && (
                   <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-amber-300/35 bg-gradient-to-r from-amber-500/20 to-rose-500/20 px-3.5 py-2 text-xs font-semibold text-amber-100">
                     <Sparkles className="h-4 w-4 text-amber-300" aria-hidden="true" />
-                    Com a irmã mais velha ✨ — companhia fixa nas melhores viagens
+                    Com a irmã mais velha ✨ Companhia fixa nas melhores viagens
                   </div>
                 )}
 

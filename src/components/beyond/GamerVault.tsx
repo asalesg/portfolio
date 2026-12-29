@@ -41,7 +41,7 @@ const WITCHER_SIGNS: WitcherSign[] = [
     name: 'Igni',
     color: '#F97316',
     glow: 'rgba(249, 115, 22, 0.42)',
-    effectText: 'Chama pirocinética lançada — armadura derretida.',
+    effectText: 'Chama pirocinética lançada. Armadura derretida.',
     path: 'M12 4 L20 19 L4 19 Z',
   },
   {
@@ -49,7 +49,7 @@ const WITCHER_SIGNS: WitcherSign[] = [
     name: 'Quen',
     color: '#FACC15',
     glow: 'rgba(250, 204, 21, 0.4)',
-    effectText: 'Escudo protetor ativo — próximo impacto absorvido.',
+    effectText: 'Escudo protetor ativo. Próximo impacto absorvido.',
     path: 'M4 5 L20 5 L12 20 Z',
   },
   {
@@ -57,7 +57,7 @@ const WITCHER_SIGNS: WitcherSign[] = [
     name: 'Aard',
     color: '#38BDF8',
     glow: 'rgba(56, 189, 248, 0.42)',
-    effectText: 'Onda telecinética disparada — inimigos desequilibrados.',
+    effectText: 'Onda telecinética disparada. Inimigos desequilibrados.',
     path: 'M12 4 L20 19 L14 19 L12 14 L10 19 L4 19 Z',
   },
   {
@@ -65,7 +65,7 @@ const WITCHER_SIGNS: WitcherSign[] = [
     name: 'Yrden',
     color: '#C084FC',
     glow: 'rgba(192, 132, 252, 0.42)',
-    effectText: 'Armadilha mágica selada no chão — espectros revelados.',
+    effectText: 'Armadilha mágica selada no chão. Espectros revelados.',
     path: 'M12 3 L19 12 L12 21 L5 12 Z',
   },
   {
@@ -73,7 +73,7 @@ const WITCHER_SIGNS: WitcherSign[] = [
     name: 'Axii',
     color: '#4ADE80',
     glow: 'rgba(74, 222, 128, 0.4)',
-    effectText: 'Sinal mental lançado — diálogo resolvido sem sacar a espada.',
+    effectText: 'Sinal mental lançado. Diálogo resolvido sem sacar a espada.',
     path: 'M4 6 L20 6 L12 20 L8 12 L16 12 Z',
   },
 ];
@@ -476,7 +476,7 @@ function DiabloEasterEgg({ reducedMotion }: { reducedMotion: boolean }) {
           ? 'Toque o Selo Rúnico para despertar o pulso infernal'
           : pulseCount >= 5
             ? 'O Senhor do Terror despertou nas brasas de Santuário.'
-            : 'Pulso infernal liberado — brasas intensificadas!'}
+            : 'Pulso infernal liberado! Brasas intensificadas.'}
       </p>
     </div>
   );
@@ -732,7 +732,7 @@ function CastlevaniaEasterEgg({ reducedMotion }: { reducedMotion: boolean }) {
           <p className="mt-1 text-xs text-rose-100/75">
             {slashCount === 0
               ? 'Quebre os candelabros com o chicote para coletar corações.'
-              : `Chicoteada #${slashCount} — +5 corações coletados sob a Lua de Sangue!`}
+              : `Chicoteada #${slashCount}: +5 corações coletados sob a Lua de Sangue!`}
           </p>
         </div>
 

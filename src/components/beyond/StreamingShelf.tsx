@@ -41,7 +41,7 @@ const TABS: TabConfig[] = [
     label: 'Crunchyroll',
     count: `${ANIME_LIST.length} animes`,
     accent: '#F47521',
-    tagline: 'Shounen, fantasia contemplativa e mistério — a fila que nunca acaba.',
+    tagline: 'Shounen, fantasia contemplativa e mistério: a fila que nunca acaba.',
   },
   {
     id: 'netflix',
@@ -55,7 +55,7 @@ const TABS: TabConfig[] = [
     label: 'YouTube',
     count: `${YOUTUBE_CHANNELS.length} canais`,
     accent: '#FF2D55',
-    tagline: 'Hardware, Linux, macroeconomia e valuation — o feed diário fora do IDE.',
+    tagline: 'Hardware, Linux, macroeconomia e valuation: o feed diário fora do IDE.',
   },
 ];
 
@@ -898,15 +898,15 @@ export function StreamingShelf() {
                   id="naruto-modal-title"
                   className="font-display text-2xl font-semibold tracking-tight text-white"
                 >
-                  Itachi & Sasuke — a cena que mora na memória
+                  Itachi & Sasuke: a cena que mora na memória
                 </h3>
                 <blockquote className="border-l-2 border-[#F47521] pl-4 text-base leading-7 text-white/85 italic">
                   {narutoItem?.easterEggQuote ??
-                    '“Não importa o que você decida fazer a partir de agora, eu sempre vou amar você.”'}
+                    '“Você não tem que me perdoar... Não importa o que você decida fazer a partir de agora, eu sempre vou te amar.”'}
                 </blockquote>
                 <p className="text-xs leading-5 text-white/55">
-                  Print guardado pelo próprio André — um dos momentos mais marcantes da história
-                  dos animes.
+                  Print guardado no meu celular há anos, de um dos momentos mais marcantes dos
+                  animes.
                 </p>
               </div>
             </motion.div>

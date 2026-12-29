@@ -235,7 +235,7 @@ export function VinylTurntable() {
               id="vinyl-heading"
               className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-white sm:text-4xl"
             >
-              A trilha sonora que dita o ritmo — do rap ao clássico, do indie ao funk.
+              A trilha sonora que dita o ritmo: do rap ao clássico, do indie ao funk.
             </h2>
             <p className="text-sm leading-6 text-white/70 sm:text-base sm:leading-7">
               Escolha um disco na caixa de vinis, coloque na vitrola e dê play para ouvir um trecho
