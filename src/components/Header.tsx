@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import Link from 'next/link';
+import { Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 
 const NAV_ITEMS = [
@@ -223,6 +224,13 @@ export function Header() {
                 </a>
               );
             })}
+            <Link
+              href="/alem-do-codigo"
+              className="relative z-10 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-150 hover:bg-[var(--color-accent-soft)]"
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Além do código</span>
+            </Link>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -320,10 +328,18 @@ export function Header() {
               {item.label}
             </a>
           ))}
+          <Link
+            href="/alem-do-codigo"
+            onClick={closeDrawer}
+            className="flex items-center gap-2 border-b border-[var(--color-border)] py-3.5 font-display text-xl font-semibold text-[var(--color-accent)] transition-opacity hover:opacity-80"
+          >
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <span>Além do código</span>
+          </Link>
           <a
             href="#contato"
             onClick={closeDrawer}
-            className="py-3.5 font-display text-xl font-semibold text-[var(--color-accent)] transition-opacity hover:opacity-80"
+            className="py-3.5 font-display text-xl font-semibold text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
           >
             Contato
           </a>

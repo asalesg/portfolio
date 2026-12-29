@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Inter, Space_Grotesk } from 'next/font/google';
+import { Cinzel, IBM_Plex_Mono, Inter, Space_Grotesk, Syne } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -9,7 +9,6 @@ const inter = Inter({
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   variable: '--font-space-grotesk',
 });
 
@@ -17,6 +16,16 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-ibm-plex-mono',
+});
+
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-syne',
+});
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  variable: '--font-cinzel',
 });
 
 export const metadata: Metadata = {
@@ -57,7 +66,7 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${syne.variable} ${cinzel.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

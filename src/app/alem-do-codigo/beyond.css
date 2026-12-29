@@ -1,0 +1,514 @@
+/* ==========================================================================
+   /alem-do-codigo — Scoped Editorial & Atmospheric Stylesheet
+   Tokens in OKLCH + transitions.dev motion scale + theatrical keyframes
+   ========================================================================== */
+
+.beyond-page {
+  /* transitions.dev Motion Scale */
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+  --duration-theatrical: 950ms;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-dramatic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-linear: linear;
+
+  --blur-subtle: 6px;
+  --blur-medium: 14px;
+  --blur-heavy: 28px;
+
+  /* Default Atmosphere: Sanctuary (Warm Editorial OKLCH) */
+  --beyond-bg: oklch(0.97 0.012 82);
+  --beyond-bg-elevated: oklch(0.945 0.016 78);
+  --beyond-surface: oklch(0.992 0.006 85);
+  --beyond-surface-2: oklch(0.96 0.014 80);
+  --beyond-border: oklch(0.86 0.02 78);
+  --beyond-border-strong: oklch(0.76 0.03 75);
+  --beyond-text: oklch(0.2 0.016 55);
+  --beyond-muted: oklch(0.46 0.02 62);
+  --beyond-accent: oklch(0.62 0.165 55);
+  --beyond-accent-2: oklch(0.52 0.12 182);
+  --beyond-accent-soft: oklch(0.92 0.055 70);
+  --beyond-glow: oklch(0.72 0.16 62 / 0.28);
+  --beyond-scan-dot: oklch(0.62 0.165 55 / 0.22);
+
+  background-color: var(--beyond-bg);
+  color: var(--beyond-text);
+  transition:
+    background-color var(--duration-slower) var(--ease-out),
+    color var(--duration-slow) var(--ease-out);
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* Atmosphere 1: Santuário (Explicit) */
+.beyond-page[data-atmosphere='sanctuary'] {
+  --beyond-bg: oklch(0.97 0.012 82);
+  --beyond-bg-elevated: oklch(0.942 0.018 78);
+  --beyond-surface: oklch(0.994 0.005 85);
+  --beyond-surface-2: oklch(0.958 0.015 80);
+  --beyond-border: oklch(0.865 0.02 78);
+  --beyond-border-strong: oklch(0.75 0.032 72);
+  --beyond-text: oklch(0.195 0.016 55);
+  --beyond-muted: oklch(0.45 0.02 62);
+  --beyond-accent: oklch(0.62 0.165 55);
+  --beyond-accent-2: oklch(0.51 0.115 182);
+  --beyond-accent-soft: oklch(0.92 0.055 70);
+  --beyond-glow: oklch(0.72 0.16 62 / 0.28);
+  --beyond-scan-dot: oklch(0.62 0.165 55 / 0.22);
+}
+
+/* Atmosphere 2: Madrugada Gamer (Obsidian + Cyan/Crimson Neon OKLCH) */
+.beyond-page[data-atmosphere='gamer'] {
+  --beyond-bg: oklch(0.145 0.018 265);
+  --beyond-bg-elevated: oklch(0.18 0.024 265);
+  --beyond-surface: oklch(0.205 0.026 266);
+  --beyond-surface-2: oklch(0.24 0.03 266);
+  --beyond-border: oklch(0.32 0.04 262);
+  --beyond-border-strong: oklch(0.45 0.08 230);
+  --beyond-text: oklch(0.955 0.012 250);
+  --beyond-muted: oklch(0.73 0.03 255);
+  --beyond-accent: oklch(0.79 0.155 202);
+  --beyond-accent-2: oklch(0.64 0.225 14);
+  --beyond-accent-soft: oklch(0.28 0.075 215);
+  --beyond-glow: oklch(0.78 0.17 202 / 0.34);
+  --beyond-scan-dot: oklch(0.79 0.155 202 / 0.25);
+}
+
+/* Atmosphere 3: Noite de Festival (Deep Plum + Electric Magenta/Gold OKLCH) */
+.beyond-page[data-atmosphere='festival'] {
+  --beyond-bg: oklch(0.155 0.035 322);
+  --beyond-bg-elevated: oklch(0.195 0.045 320);
+  --beyond-surface: oklch(0.22 0.048 322);
+  --beyond-surface-2: oklch(0.265 0.055 318);
+  --beyond-border: oklch(0.35 0.075 326);
+  --beyond-border-strong: oklch(0.55 0.16 340);
+  --beyond-text: oklch(0.965 0.012 30);
+  --beyond-muted: oklch(0.78 0.045 330);
+  --beyond-accent: oklch(0.68 0.24 352);
+  --beyond-accent-2: oklch(0.8 0.17 75);
+  --beyond-accent-soft: oklch(0.3 0.11 345);
+  --beyond-glow: oklch(0.68 0.24 352 / 0.36);
+  --beyond-scan-dot: oklch(0.8 0.17 75 / 0.24);
+}
+
+/* ==========================================================================
+   3D Card Flip Helpers
+   ========================================================================== */
+
+.beyond-page .perspective-1000 {
+  perspective: 1000px;
+}
+
+.beyond-page .preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.beyond-page .backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.beyond-page .rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* ==========================================================================
+   UI Generation / Scanline Reveal (transitions-ui-generation inspired)
+   ========================================================================== */
+
+@keyframes beyond-scan-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    filter: blur(var(--blur-subtle));
+    transform: translateY(10px);
+  }
+  45% {
+    opacity: 0.92;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes beyond-scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(500%);
+    opacity: 0;
+  }
+}
+
+.beyond-page .beyond-scan-reveal {
+  position: relative;
+  animation: beyond-scan-reveal var(--duration-slower) var(--ease-dramatic) both;
+}
+
+.beyond-page .beyond-scan-dots {
+  background-image: radial-gradient(var(--beyond-scan-dot) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* ==========================================================================
+   Shimmer, Vinyl Spin & Audio Equalizer Bars
+   ========================================================================== */
+
+@keyframes beyond-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.beyond-page .beyond-shimmer {
+  background-size: 200% 100%;
+  animation: beyond-shimmer 2.8s var(--ease-linear) infinite;
+}
+
+@keyframes beyond-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.beyond-page .beyond-vinyl-spin {
+  animation: beyond-vinyl-spin 6.5s var(--ease-linear) infinite;
+}
+
+.beyond-page .beyond-vinyl-spin-paused {
+  animation: beyond-vinyl-spin 6.5s var(--ease-linear) infinite;
+  animation-play-state: paused;
+}
+
+@keyframes beyond-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.22);
+  }
+  25% {
+    transform: scaleY(0.95);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+  75% {
+    transform: scaleY(1);
+  }
+}
+
+.beyond-page .beyond-eq-bar {
+  transform-origin: bottom center;
+  animation: beyond-eq-bar 0.85s var(--ease-in-out) infinite;
+}
+
+/* ==========================================================================
+   Leia's 7 Theatrical Memorial Transitions ("Brega com Orgulho")
+   ========================================================================== */
+
+@keyframes leia-trans-iris {
+  0% {
+    clip-path: circle(0% at 50% 45%);
+    filter: brightness(1.35) saturate(1.15);
+    transform: scale(1.08);
+  }
+  100% {
+    clip-path: circle(120% at 50% 45%);
+    filter: brightness(1) saturate(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes leia-trans-starburst {
+  0% {
+    clip-path: polygon(
+      50% 48%,
+      51% 49%,
+      53% 50%,
+      51% 51%,
+      50% 53%,
+      49% 51%,
+      47% 50%,
+      49% 49%
+    );
+    opacity: 0.4;
+    transform: scale(1.12) rotate(-8deg);
+  }
+  65% {
+    clip-path: polygon(
+      50% -25%,
+      68% 30%,
+      125% 50%,
+      68% 70%,
+      50% 125%,
+      32% 70%,
+      -25% 50%,
+      32% 30%
+    );
+    opacity: 1;
+  }
+  100% {
+    clip-path: polygon(
+      50% -100%,
+      150% -100%,
+      200% 50%,
+      150% 200%,
+      50% 200%,
+      -50% 200%,
+      -100% 50%,
+      -50% -100%
+    );
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes leia-trans-curtain {
+  0% {
+    clip-path: inset(0 50% 0 50%);
+    filter: brightness(1.18);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0%);
+    filter: brightness(1);
+  }
+}
+
+@keyframes leia-trans-diamond {
+  0% {
+    clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);
+    transform: scale(1.06);
+  }
+  100% {
+    clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%);
+    transform: scale(1);
+  }
+}
+
+@keyframes leia-trans-kenburns {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) translate(-2%, 1.5%);
+    filter: sepia(0.28) brightness(1.12);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.03) translate(1%, -1%);
+    filter: sepia(0.05) brightness(1);
+  }
+}
+
+@keyframes leia-trans-prism {
+  0% {
+    opacity: 0;
+    transform: scale(1.08) skewX(-5deg);
+    filter: hue-rotate(-32deg) saturate(1.6) blur(var(--blur-subtle));
+  }
+  55% {
+    opacity: 1;
+    filter: hue-rotate(12deg) saturate(1.25) blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) skewX(0deg);
+    filter: hue-rotate(0deg) saturate(1) blur(0);
+  }
+}
+
+@keyframes leia-trans-constellation {
+  0% {
+    opacity: 0;
+    clip-path: circle(8% at 50% 32%);
+    filter: brightness(1.5) contrast(1.15) blur(4px);
+    transform: scale(1.1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.2) contrast(1.06) blur(1px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(130% at 50% 32%);
+    filter: brightness(1) contrast(1) blur(0);
+    transform: scale(1);
+  }
+}
+
+.beyond-page .leia-trans-iris {
+  animation: leia-trans-iris var(--duration-theatrical) var(--ease-dramatic) both;
+}
+
+.beyond-page .leia-trans-starburst {
+  animation: leia-trans-starburst 1050ms var(--ease-dramatic) both;
+}
+
+.beyond-page .leia-trans-curtain {
+  animation: leia-trans-curtain 850ms var(--ease-in-out) both;
+}
+
+.beyond-page .leia-trans-diamond {
+  animation: leia-trans-diamond 900ms var(--ease-dramatic) both;
+}
+
+.beyond-page .leia-trans-kenburns {
+  animation: leia-trans-kenburns 4200ms var(--ease-out) both;
+}
+
+.beyond-page .leia-trans-prism {
+  animation: leia-trans-prism 900ms var(--ease-out) both;
+}
+
+.beyond-page .leia-trans-constellation {
+  animation: leia-trans-constellation 1100ms var(--ease-dramatic) both;
+}
+
+/* ==========================================================================
+   Game Relic Signature Micro-Effects
+   ========================================================================== */
+
+/* Sonic Speedlines */
+@keyframes sonic-speed {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.beyond-page .sonic-speedlines:hover,
+.beyond-page .sonic-speedlines[data-active='true'] {
+  background-image: repeating-linear-gradient(
+    -16deg,
+    rgba(37, 99, 235, 0.14) 0px,
+    rgba(37, 99, 235, 0.14) 3px,
+    transparent 3px,
+    transparent 14px,
+    rgba(250, 204, 21, 0.14) 14px,
+    rgba(250, 204, 21, 0.14) 16px,
+    transparent 16px,
+    transparent 28px
+  );
+  background-size: 200% 200%;
+  animation: sonic-speed 0.7s var(--ease-linear) infinite;
+}
+
+/* Witcher Medallion Vibrate */
+@keyframes witcher-medallion-vibrate {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-1.5px, 1px, 0) rotate(-0.6deg);
+  }
+  40% {
+    transform: translate3d(1.5px, -1px, 0) rotate(0.6deg);
+  }
+  60% {
+    transform: translate3d(-1px, -1px, 0) rotate(-0.4deg);
+  }
+  80% {
+    transform: translate3d(1px, 1px, 0) rotate(0.4deg);
+  }
+}
+
+.beyond-page .witcher-vibrate:hover,
+.beyond-page .witcher-vibrate[data-active='true'] {
+  animation: witcher-medallion-vibrate 0.28s var(--ease-linear) 2;
+}
+
+/* Castlevania Blood-Moon Glow */
+@keyframes bloodmoon-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(225, 29, 72, 0.35),
+      0 14px 36px -10px rgba(225, 29, 72, 0.38),
+      0 0 28px rgba(147, 51, 234, 0.24);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(225, 29, 72, 0.65),
+      0 18px 46px -8px rgba(225, 29, 72, 0.6),
+      0 0 42px rgba(147, 51, 234, 0.42);
+  }
+}
+
+.beyond-page .castlevania-bloodmoon:hover,
+.beyond-page .castlevania-bloodmoon[data-active='true'] {
+  animation: bloodmoon-pulse 2.2s var(--ease-in-out) infinite;
+}
+
+/* Diablo Hellfire Glow */
+@keyframes hellfire-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(220, 38, 38, 0.35),
+      0 12px 32px -10px rgba(249, 115, 22, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(249, 115, 22, 0.65),
+      0 16px 42px -8px rgba(220, 38, 38, 0.58);
+  }
+}
+
+.beyond-page .diablo-embers:hover,
+.beyond-page .diablo-embers[data-active='true'] {
+  animation: hellfire-glow 1.9s var(--ease-in-out) infinite;
+}
+
+/* ==========================================================================
+   Reduced Motion Guard
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .beyond-page,
+  .beyond-page *,
+  .beyond-page *::before,
+  .beyond-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .beyond-page .beyond-vinyl-spin,
+  .beyond-page .beyond-eq-bar,
+  .beyond-page .beyond-shimmer,
+  .beyond-page .sonic-speedlines:hover,
+  .beyond-page .witcher-vibrate:hover,
+  .beyond-page .castlevania-bloodmoon:hover,
+  .beyond-page .diablo-embers:hover {
+    animation: none !important;
+  }
+}

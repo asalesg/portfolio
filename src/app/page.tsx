@@ -1,4 +1,5 @@
-import { ArrowUpRight, Download, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, Download, Mail, Sparkles } from 'lucide-react';
 import { CopyEmailButton } from '@/components/CopyEmailButton';
 import { Header } from '@/components/Header';
 import { HeroPortrait3D } from '@/components/HeroPortrait3D';
@@ -151,13 +152,23 @@ export default function HomePage() {
             {/* Fora do Código */}
             <ScrollReveal delayMs={90}>
               <div className="mt-16 border-t border-[var(--color-border)] pt-10">
-                <div className="flex items-center justify-between pb-7">
-                  <h3 className="font-display text-lg font-semibold tracking-tight text-[var(--color-text)]">
-                    Fora do código
-                  </h3>
-                  <span className="text-sm text-[var(--color-muted)]" aria-hidden="true">
-                    🐱 🎧 ☕ 🧠
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-7">
+                  <div className="flex items-center gap-3">
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-[var(--color-text)]">
+                      Fora do código
+                    </h3>
+                    <span className="text-sm text-[var(--color-muted)]" aria-hidden="true">
+                      🐱 🎧 ☕ 🧠
+                    </span>
+                  </div>
+                  <Link
+                    href="/alem-do-codigo"
+                    className="pressable inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-4 py-2 text-xs font-semibold text-[var(--color-accent)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Explorar o André fora do terminal</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
 
                 <div className="grid gap-8 md:grid-cols-3 md:gap-9">

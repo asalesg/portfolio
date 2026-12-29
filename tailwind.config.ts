@@ -11,6 +11,8 @@ const config: Config = {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
         display: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-ibm-plex-mono)', 'ui-monospace', 'monospace'],
+        syne: ['var(--font-syne)', 'var(--font-space-grotesk)', 'sans-serif'],
+        cinzel: ['var(--font-cinzel)', 'serif'],
       },
     },
   },

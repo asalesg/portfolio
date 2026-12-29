@@ -1,0 +1,240 @@
+{
+  "albums": {
+    "racionais": {
+      "trackName": "Diário de um Detento",
+      "collectionName": "Sobrevivendo no Inferno",
+      "artistName": "Racionais MC's",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/54/5a/8d/545a8d92-9f62-c4f7-fdf3-7b073291144c/0.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/c5/d7/6dc5d7d5-d21e-a725-e5f8-350e0e6a65db/mzaf_12061586221025548849.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/br/album/di%C3%A1rio-de-um-detento/1198315004?i=1198315014&uo=4",
+      "localArtwork": "/imagens/alem-do-codigo/posters/album-racionais.webp"
+    },
+    "bluesman": {
+      "trackName": "Bluesman",
+      "collectionName": "Bluesman",
+      "artistName": "Baco Exu do Blues",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/5f/32/84/5f32842a-25e1-74fd-2383-fd8641c45d44/8429006313549.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/58/95/a05895f0-1d91-12f9-0bb3-552372aab18d/mzaf_6681004989244565243.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/br/album/bluesman/1442356085?i=1442356365&uo=4",
+      "localArtwork": "/imagens/alem-do-codigo/posters/album-bluesman.webp"
+    },
+    "am": {
+      "trackName": "Do I Wanna Know?",
+      "collectionName": "AM (Live EP Bonus Edition)",
+      "artistName": "Arctic Monkeys",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/29/f5/6f/29f56fb2-4735-947b-f63a-2801294719cb/am_am_itunes_bonus_v2.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/b8/e7/b1b8e7fe-98e2-0e2e-bc75-71054ffb1724/mzaf_17095925692603332202.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/br/album/do-i-wanna-know/775998173?i=776001036&uo=4",
+      "localArtwork": "/imagens/alem-do-codigo/posters/album-am.webp"
+    },
+    "badbunny": {
+      "trackName": "Ojitos Lindos",
+      "collectionName": "Un Verano Sin Ti",
+      "artistName": "Bad Bunny & Bomba Estéreo",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/04/eb/3e04ebf6-370f-f59d-ec84-2c2643db92f1/196626945068.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/ae/81/72ae81c2-4ef3-b998-40b6-563c0609509f/mzaf_12868850384306577273.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/br/album/ojitos-lindos/1622045624?i=1622045962&uo=4",
+      "localArtwork": "/imagens/alem-do-codigo/posters/album-badbunny.webp"
+    },
+    "ariana": {
+      "trackName": "thank u, next",
+      "collectionName": "thank u, next",
+      "artistName": "Ariana Grande",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/69/07/bb6907de-8ad4-970b-3311-121320e1bf9c/19UMGIM03691.rgb.jpg/600x600bb.jpg",
+      "localArtwork": "/imagens/alem-do-codigo/posters/album-ariana.webp",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/96/16/8996169e-2309-a298-f6f0-e7c52fe8e176/mzaf_590631660224715451.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/thank-u-next/1450333975?i=1450334169&uo=4"
+    },
+    "funk-rj": {
+      "trackName": "Evoluiu",
+      "collectionName": "Dentro Do Carro",
+      "artistName": "MC Kevin O Chris",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/7f/41/ca/7f41ca9d-aad7-37a5-83e5-4b1221252909/859797136405_cover.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ee/84/48/ee8448c3-f76f-959b-eb8e-9b110fb678c1/mzaf_6571859779542652132.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/br/album/evoluiu/1628942152?i=1628942158&uo=4",
+      "localArtwork": "/imagens/alem-do-codigo/posters/album-funk-rj.webp"
+    },
+    "vivaldi": {
+      "trackName": "Concerto No 4 In F Minor, Op. 8, RV 297, Winter - Allegro Non Molto",
+      "collectionName": "Vivaldi - The Four Seasons",
+      "artistName": "The Vivaldi Players",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d6/31/46/d6314670-3452-bdb1-4a88-9bf911737845/11FONIM01589.rgb.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/64/4e/67/644e67b3-0dcd-6587-4c30-b603bcd7a802/mzaf_10395733417719782768.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/br/album/concerto-no-4-in-f-minor-op-8-rv-297-winter-allegro-non-molto/6814585976?i=6814586266&uo=4",
+      "localArtwork": "/imagens/alem-do-codigo/posters/album-vivaldi.webp"
+    }
+  },
+  "animes": {
+    "naruto": {
+      "id": 1735,
+      "title": "Naruto: Shippuden",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1735-kGfVm0YqCPcu.png",
+      "color": "#e4865d",
+      "score": 83,
+      "year": 2007,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-naruto.webp"
+    },
+    "frieren": {
+      "id": 154587,
+      "title": "Frieren: Beyond Journey’s End",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+      "color": "#bbf1a1",
+      "score": 90,
+      "year": 2023,
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-frieren.webp"
+    },
+    "apotecaria": {
+      "id": 161645,
+      "title": "The Apothecary Diaries",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx161645-QLbzHXiYRgV2.jpg",
+      "color": "#f1865d",
+      "score": 87,
+      "year": 2023,
+      "genres": [
+        "Drama",
+        "Mystery"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-apotecaria.webp"
+    },
+    "solo-leveling": {
+      "id": 151807,
+      "title": "Solo Leveling",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
+      "color": "#35bbf1",
+      "score": 80,
+      "year": 2024,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-solo-leveling.webp"
+    },
+    "blue-box": {
+      "id": 170942,
+      "title": "Blue Box",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx170942-KKcLfQzV57nG.jpg",
+      "color": "#5daee4",
+      "score": 81,
+      "year": 2024,
+      "genres": [
+        "Romance",
+        "Slice of Life",
+        "Sports"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-blue-box.webp"
+    },
+    "black-clover": {
+      "id": 97940,
+      "title": "Black Clover",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97940-fyh8o7gNbha0.png",
+      "color": "#d6c96b",
+      "score": 79,
+      "year": 2017,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-black-clover.webp"
+    },
+    "hells-paradise": {
+      "id": 128893,
+      "title": "Hell’s Paradise",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128893-Gc2t8b8M0mVu.jpg",
+      "color": "#e4bb35",
+      "score": 80,
+      "year": 2023,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Mystery"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-hells-paradise.webp"
+    },
+    "dandadan": {
+      "id": 171018,
+      "title": "DAN DA DAN",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171018-60q1B6GK2Ghb.jpg",
+      "color": "#e47850",
+      "score": 83,
+      "year": 2024,
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-dandadan.webp"
+    },
+    "fumando-mercado": {
+      "id": 147149,
+      "title": "Smoking Behind the Supermarket with You",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx147149-9DQ4upJAV2kQ.jpg",
+      "color": "#f16b50",
+      "score": 81,
+      "year": null,
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-fumando-mercado.webp"
+    },
+    "demon-slayer": {
+      "id": 101922,
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+      "color": "#f1c9ae",
+      "score": 82,
+      "year": 2019,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "localCover": "/imagens/alem-do-codigo/posters/anime-demon-slayer.webp"
+    }
+  },
+  "romcoms": {
+    "emily-in-paris": {
+      "title": "Emily in Paris",
+      "localArtwork": "/imagens/alem-do-codigo/posters/romcom-emily-in-paris.webp",
+      "year": "2020",
+      "url": "https://www.netflix.com/title/81037371"
+    },
+    "10-things": {
+      "title": "10-things",
+      "localArtwork": "/imagens/alem-do-codigo/posters/romcom-10-things.webp",
+      "year": "1999",
+      "url": "https://en.wikipedia.org/wiki/10_Things_I_Hate_About_You"
+    },
+    "love-actually": {
+      "title": "love-actually",
+      "localArtwork": "/imagens/alem-do-codigo/posters/romcom-love-actually.webp",
+      "year": "2003",
+      "url": "https://en.wikipedia.org/wiki/Love_Actually"
+    },
+    "notting-hill": {
+      "title": "notting-hill",
+      "localArtwork": "/imagens/alem-do-codigo/posters/romcom-notting-hill.webp",
+      "year": "1999",
+      "url": "https://en.wikipedia.org/wiki/Notting_Hill_(film)"
+    },
+    "nobody-wants-this": {
+      "title": "Nobody Wants This",
+      "localArtwork": "/imagens/alem-do-codigo/posters/romcom-nobody-wants-this.webp",
+      "year": "2024",
+      "url": "https://www.netflix.com/title/81591296"
+    }
+  }
+}
