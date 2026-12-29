@@ -5,7 +5,7 @@ export function BeyondFooterBridge() {
   return (
     <section
       aria-labelledby="beyond-bridge-heading"
-      className="mx-auto max-w-7xl px-4 pt-6 pb-16 sm:px-6 lg:px-20 lg:pt-12 lg:pb-28"
+      className="mx-auto max-w-7xl px-4 pt-4 pb-12 sm:px-6 lg:px-20 lg:pt-6 lg:pb-16"
     >
       <div className="relative overflow-hidden rounded-3xl border border-[var(--beyond-border)] bg-[var(--beyond-surface)] p-6 shadow-xl sm:p-10 lg:p-16">
         {/* Subtle editorial top hairline accent */}

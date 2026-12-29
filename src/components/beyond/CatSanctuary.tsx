@@ -194,7 +194,7 @@ export function CatSanctuary() {
     <section
       id="santuario"
       aria-labelledby="sanctuary-heading"
-      className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-20 lg:py-24"
+      className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-20 lg:py-14"
     >
       {/* Clean Editorial Header */}
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">

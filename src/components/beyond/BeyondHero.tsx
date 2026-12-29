@@ -127,12 +127,12 @@ export function BeyondHero() {
     <section
       ref={sectionRef}
       aria-label="Apresentação Além do Código"
-      className="relative flex min-h-[100dvh] items-center overflow-hidden px-4 pb-16 pt-28 sm:px-8 lg:px-12 lg:pt-32"
+      className="relative flex items-center overflow-hidden px-4 pt-24 pb-10 sm:px-8 sm:pt-28 sm:pb-12 lg:px-12 lg:pt-28 lg:pb-12"
     >
-      {/* Ambient Atmospheric Glow */}
+      {/* Ambient Atmospheric Glow (pure radial-gradient, zero expensive blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[520px] w-[780px] -translate-x-1/2 rounded-full opacity-35 blur-[120px] transition-colors duration-700"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full opacity-25 transition-colors duration-500"
         style={{
           background:
             'radial-gradient(circle, var(--beyond-accent, #f59e0b) 0%, transparent 68%)',
@@ -206,8 +206,8 @@ export function BeyondHero() {
             href="#santuario"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: prefersReducedMotion ? 0 : 0.9, duration: 0.5 }}
-            className="mt-12 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--beyond-muted)] transition-colors hover:text-[var(--beyond-accent)]"
+            transition={{ delay: prefersReducedMotion ? 0 : 0.7, duration: 0.45 }}
+            className="mt-7 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--beyond-muted)] transition-colors hover:text-[var(--beyond-accent)]"
           >
             <ArrowDown
               className={`h-3.5 w-3.5 ${prefersReducedMotion ? '' : 'animate-bounce'}`}

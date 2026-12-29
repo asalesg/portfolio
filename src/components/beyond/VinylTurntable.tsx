@@ -180,7 +180,7 @@ export function VinylTurntable() {
     <section
       id="vitrola"
       aria-labelledby="vinyl-heading"
-      className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-20 lg:py-24"
+      className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-20 lg:py-12"
     >
       {/* Inline keyframes for smooth pausable vinyl spin & equalizer */}
       <style>{`

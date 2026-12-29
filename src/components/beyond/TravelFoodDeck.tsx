@@ -369,7 +369,7 @@ export function TravelFoodDeck() {
       aria-labelledby="travel-food-heading"
       onKeyDown={handleKeyDown}
       tabIndex={0}
-      className="mx-auto max-w-7xl px-4 py-14 outline-none sm:px-6 lg:px-20 lg:py-24"
+      className="mx-auto max-w-7xl px-4 py-10 outline-none sm:px-6 sm:py-12 lg:px-20 lg:py-12"
     >
       <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#121316] p-4 text-white shadow-2xl focus-within:ring-2 focus-within:ring-[var(--beyond-accent,#f59e0b)] sm:p-8 lg:p-10">
       {/* Header + Mode Switcher */}

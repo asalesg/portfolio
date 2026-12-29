@@ -161,7 +161,7 @@ export function LeiaMemorial() {
     <section
       id="memorial-leia"
       aria-labelledby="leia-memorial-heading"
-      className="relative overflow-hidden border-y border-amber-300/20 bg-gradient-to-b from-[#0b0a12] via-[#130e18] to-[#0a0910] px-4 py-16 text-amber-50 sm:px-8 lg:px-12 lg:py-24"
+      className="relative overflow-hidden border-y border-amber-300/20 bg-gradient-to-b from-[#0b0a12] via-[#130e18] to-[#0a0910] px-4 py-12 text-amber-50 sm:px-8 lg:px-12 lg:py-16"
     >
       {/* Pure CSS Radial Celestial Glow (zero canvas CPU cost, 60fps always) */}
       <div

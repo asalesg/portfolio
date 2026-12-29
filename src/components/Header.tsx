@@ -56,34 +56,70 @@ export function Header() {
 
     if (elements.length === 0) return;
 
+    const visibleSet = new Set<string>();
+
+    const updateActive = () => {
+      // Pick the lowest-down intersecting section or the one whose top is closest above the header
+      if (visibleSet.size > 0) {
+        const ordered = ids.filter((id) => visibleSet.has(id));
+        // Prefer the last visible section when scrolling near the bottom of the page
+        const nearBottom =
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 120;
+        setActiveSection(nearBottom ? ordered[ordered.length - 1] : ordered[0]);
+        return;
+      }
+
+      const headerOffset = 140;
+      let current = '';
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= headerOffset) {
+          current = el.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleSet.add(entry.target.id);
+          } else {
+            visibleSet.delete(entry.target.id);
+          }
         }
+        updateActive();
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
+      { rootMargin: '-18% 0px -52% 0px', threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', updateActive);
+    };
   }, []);
 
   useEffect(() => {
-    if (!activeSection) {
-      setPillStyle((prev) => ({ ...prev, opacity: 0 }));
-      return;
-    }
-    const target = navRefs.current[activeSection];
-    if (!target) return;
-    setPillStyle({
-      left: target.offsetLeft,
-      width: target.offsetWidth,
-      opacity: 1,
-    });
+    const updatePill = () => {
+      if (!activeSection) {
+        setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+        return;
+      }
+      const target = navRefs.current[activeSection];
+      if (!target) return;
+      setPillStyle({
+        left: target.offsetLeft,
+        width: target.offsetWidth,
+        opacity: 1,
+      });
+    };
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
   }, [activeSection]);
 
   useEffect(() => {
@@ -210,6 +246,7 @@ export function Header() {
                 <a
                   key={item.href}
                   href={item.href}
+                  onClick={() => setActiveSection(item.id)}
                   ref={(el) => {
                     navRefs.current[item.id] = el;
                   }}

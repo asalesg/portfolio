@@ -209,7 +209,7 @@ export function StreamingShelf() {
     <section
       id="estante"
       aria-labelledby="streaming-heading"
-      className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-20 lg:py-24"
+      className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-20 lg:py-14"
     >
       {/* Section Header */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
