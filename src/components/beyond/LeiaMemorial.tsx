@@ -395,15 +395,29 @@ export function LeiaMemorial() {
 
             {TATTOO_TRIBUTE.tattooPhoto && (
               <div className="mt-6">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-amber-300/35">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomedHelmet({
+                      image: TATTOO_TRIBUTE.tattooPhoto!,
+                      title: 'Luke, Anakin & Léia',
+                      caption: 'Tatuagem fine line no meu braço em homenagem aos meus três gatos.',
+                    })
+                  }
+                  aria-label="Ampliar foto da tatuagem dos três gatos no braço"
+                  className="group relative mx-auto block aspect-square w-full max-w-[320px] overflow-hidden rounded-2xl border border-amber-300/35 bg-black/30 shadow-lg transition-colors hover:border-amber-300/70 sm:max-w-[360px]"
+                >
                   <img
                     src={TATTOO_TRIBUTE.tattooPhoto}
-                    alt="Tatuagem no braço de André em homenagem a Luke, Anakin e Léia"
+                    alt="Tatuagem fine line no braço de André com os três gatos: Luke, Anakin e Léia"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                </div>
+                  <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-200/35 bg-black/65 text-amber-100">
+                    <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </button>
               </div>
             )}
           </div>

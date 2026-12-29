@@ -58,7 +58,7 @@ interface DraggablePolaroidProps {
   item: TravelFoodItem;
   isTop: boolean;
   stackDepth: number;
-  exitDirection: number;
+  direction: 1 | -1;
   reducedMotion: boolean;
   onThrow: (direction: 1 | -1) => void;
 }
@@ -67,23 +67,23 @@ function DraggablePolaroid({
   item,
   isTop,
   stackDepth,
-  exitDirection,
+  direction,
   reducedMotion,
   onThrow,
 }: DraggablePolaroidProps) {
   const x = useMotionValue(0);
-  const rotate = useTransform(
-    x,
-    [-220, 0, 220],
-    [item.rotation - 15, item.rotation, item.rotation + 15],
-  );
-  const cardOpacity = useTransform(x, [-280, -180, 0, 180, 280], [0.45, 0.94, 1, 0.94, 0.45]);
-  const nextStampOpacity = useTransform(x, [-140, -45, 0], [1, 0.45, 0]);
-  const prevStampOpacity = useTransform(x, [0, 45, 140], [0, 0.45, 1]);
+  const dragRotate = useTransform(x, [-220, 0, 120], [-14, 0, 5]);
+  const dragOpacity = useTransform(x, [-280, -170, 0, 120], [0.5, 0.96, 1, 1]);
+
+  useEffect(() => {
+    if (!isTop) {
+      x.set(0);
+    }
+  }, [isTop, x]);
 
   const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const offsetThreshold = 95;
-    const velocityThreshold = 420;
+    const offsetThreshold = 62;
+    const velocityThreshold = 320;
     if (info.offset.x < -offsetThreshold || info.velocity.x < -velocityThreshold) {
       onThrow(1);
     } else if (info.offset.x > offsetThreshold || info.velocity.x > velocityThreshold) {
@@ -102,51 +102,93 @@ function DraggablePolaroid({
       ? 0
       : item.rotation + (stackDepth % 2 === 0 ? 2.4 : -2.6);
 
+  const cardVariants = {
+    enter: (dir: 1 | -1) => {
+      if (reducedMotion) {
+        return { opacity: 0, x: isTop ? 0 : depthX, y: depthY, scale: depthScale };
+      }
+      if (isTop && dir === -1) {
+        return {
+          x: -310,
+          y: 12,
+          rotate: item.rotation - 14,
+          scale: 0.96,
+          opacity: 0,
+        };
+      }
+      return {
+        x: depthX,
+        y: depthY + 10,
+        rotate: baseRotate,
+        scale: Math.max(0.84, depthScale - 0.04),
+        opacity: 0,
+      };
+    },
+    center: {
+      x: isTop ? 0 : depthX,
+      y: depthY,
+      rotate: baseRotate,
+      scale: depthScale,
+      opacity: isTop ? 1 : Math.max(0.55, 1 - stackDepth * 0.2),
+    },
+    exit: (dir: 1 | -1) => {
+      if (reducedMotion) {
+        return { opacity: 0, transition: { duration: 0.14 } };
+      }
+      if (dir === 1) {
+        return {
+          x: -340,
+          y: 18,
+          rotate: item.rotation - 16,
+          scale: 0.94,
+          opacity: 0,
+          transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] as const },
+        };
+      }
+      return {
+        x: depthX,
+        y: depthY + 10,
+        scale: 0.84,
+        opacity: 0,
+        transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] as const },
+      };
+    },
+  };
+
   return (
     <motion.article
-      style={{
-        x: isTop ? x : depthX,
-        y: depthY,
-        scale: depthScale,
-        rotate: isTop && !reducedMotion ? rotate : baseRotate,
-        opacity: isTop ? cardOpacity : Math.max(0.55, 1 - stackDepth * 0.2),
-        zIndex: 30 - stackDepth,
-      }}
-      initial={false}
-      animate={{
-        scale: depthScale,
-        y: depthY,
-        x: isTop ? 0 : depthX,
-        opacity: isTop ? 1 : Math.max(0.55, 1 - stackDepth * 0.2),
-      }}
-      exit={
-        reducedMotion
-          ? { opacity: 0, transition: { duration: 0.12 } }
-          : {
-              x: exitDirection * -320,
-              y: 18,
-              rotate: exitDirection * -18,
-              opacity: 0,
-              scale: 0.92,
-              transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
-            }
-      }
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      drag={isTop ? 'x' : false}
-      dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.75}
-      onDragEnd={isTop ? handleDragEnd : undefined}
-      whileDrag={isTop && !reducedMotion ? { scale: 1.02, cursor: 'grabbing' } : undefined}
-      className={`absolute inset-0 flex flex-col rounded-[20px] border border-[#DDD7C9] bg-[#FAF8F2] p-2.5 pb-4 text-[#181A1B] shadow-[0_18px_36px_-18px_rgba(10,12,14,0.55)] will-change-transform sm:rounded-[22px] sm:p-4 sm:pb-6 ${
-        isTop ? 'cursor-grab touch-pan-y select-none' : 'pointer-events-none select-none'
-      }`}
+      custom={direction}
+      variants={cardVariants}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+      style={{ zIndex: 30 - stackDepth }}
+      className="absolute inset-0 will-change-transform"
       aria-hidden={!isTop}
     >
+      <motion.div
+        drag={isTop ? 'x' : false}
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={{ left: 0.85, right: 0.28 }}
+        onDragEnd={isTop ? handleDragEnd : undefined}
+        whileDrag={isTop && !reducedMotion ? { scale: 1.02, cursor: 'grabbing' } : undefined}
+        style={
+          isTop && !reducedMotion
+            ? { x, rotate: dragRotate, opacity: dragOpacity }
+            : isTop
+              ? { x }
+              : undefined
+        }
+        className={`flex h-full w-full flex-col rounded-[20px] border border-[#DDD7C9] bg-[#FAF8F2] p-2.5 pb-4 text-[#181A1B] shadow-[0_18px_36px_-18px_rgba(10,12,14,0.55)] will-change-transform sm:rounded-[22px] sm:p-4 sm:pb-6 ${
+          isTop ? 'cursor-grab touch-pan-y select-none' : 'pointer-events-none select-none'
+        }`}
+      >
       {/* Photo frame */}
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#E8E3D8] ring-1 ring-black/10 sm:rounded-[14px]">
         <img
           src={item.src || item.image}
-          alt={item.alt || `${item.title} — ${item.location}`}
+          alt={item.alt || `${item.title} · ${item.location}`}
           loading="eager"
           decoding="async"
           draggable={false}
@@ -172,26 +214,6 @@ function DraggablePolaroid({
             Com a irmã mais velha ✨
           </span>
         )}
-
-        {/* Drag feedback stamps */}
-        {isTop && !reducedMotion && (
-          <>
-            <motion.span
-              style={{ opacity: nextStampOpacity }}
-              className="font-mono-label pointer-events-none absolute right-3 top-3 rounded-lg border-2 border-emerald-300 bg-emerald-950/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-emerald-200 rotate-6"
-              aria-hidden="true"
-            >
-              PRÓXIMA →
-            </motion.span>
-            <motion.span
-              style={{ opacity: prevStampOpacity }}
-              className="font-mono-label pointer-events-none absolute right-3 top-3 rounded-lg border-2 border-amber-300 bg-amber-950/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-amber-200 -rotate-6"
-              aria-hidden="true"
-            >
-              ← ANTERIOR
-            </motion.span>
-          </>
-        )}
       </div>
 
       {/* Polaroid paper footer */}
@@ -215,6 +237,7 @@ function DraggablePolaroid({
           {item.caption}
         </p>
       </div>
+      </motion.div>
     </motion.article>
   );
 }
@@ -489,16 +512,16 @@ export function TravelFoodDeck() {
       </div>
 
       {/* Stage Area */}
-      <div className="mt-7" aria-live="polite">
+      <div className="mt-5 sm:mt-7" aria-live="polite">
           {mode === 'stack' ? (
             <div
               key="mode-stack"
-              className="grid w-full min-w-0 grid-cols-1 items-center gap-8 overflow-hidden lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-12"
+              className="grid w-full min-w-0 grid-cols-1 items-center gap-7 overflow-visible lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-12"
             >
               {/* Left: Draggable Polaroid Stack */}
               <div className="flex w-full min-w-0 flex-col items-center">
-                <div className="relative mx-auto h-[355px] w-full max-w-[262px] sm:h-[455px] sm:max-w-[400px]">
-                  <AnimatePresence initial={false}>
+                <div className="relative mx-auto h-[345px] w-full max-w-[270px] sm:h-[455px] sm:max-w-[400px]">
+                  <AnimatePresence initial={false} custom={exitDirection}>
                     {visibleStack
                       .slice()
                       .reverse()
@@ -508,7 +531,7 @@ export function TravelFoodDeck() {
                           item={item}
                           isTop={depth === 0}
                           stackDepth={depth}
-                          exitDirection={exitDirection}
+                          direction={exitDirection}
                           reducedMotion={reducedMotion}
                           onThrow={handleThrow}
                         />
@@ -590,7 +613,7 @@ export function TravelFoodDeck() {
                     <span className="font-mono-label uppercase tracking-wider">
                       Acesso rápido da pilha
                     </span>
-                    <span>Arraste para jogar ao fundo</span>
+                    <span>Arraste para a esquerda (próxima) ou direita (anterior)</span>
                   </div>
                   <div className="flex items-center gap-2 overflow-x-auto pb-1">
                     {deck.map((item, idx) => {
@@ -716,7 +739,7 @@ export function TravelFoodDeck() {
                         <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
                           <img
                             src={item.src || item.image}
-                            alt={item.alt || `${item.title} — ${item.location}`}
+                            alt={item.alt || `${item.title} · ${item.location}`}
                             loading="eager"
                             decoding="async"
                             draggable={false}

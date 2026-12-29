@@ -431,7 +431,7 @@ export const LEIA_MEMORIAL_SLIDES: LeiaSlide[] = [
 ];
 
 export const TATTOO_TRIBUTE: TattooTribute = {
-  tattooPhoto: undefined as string | undefined,
+  tattooPhoto: `${IMG}/tattoo-three-cats.webp`,
   title: 'Os Três no Meu Braço',
   subtitle: 'Luke, Anakin e Léia (e os capacetes Huichol do México)',
   story:
