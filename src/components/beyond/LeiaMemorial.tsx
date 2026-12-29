@@ -178,7 +178,7 @@ export function LeiaMemorial() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-200">
             <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-            <span>In Memoriam · Princesa Léia ✨</span>
+            <span>Princesa Léia ✨</span>
           </div>
 
           <h2
