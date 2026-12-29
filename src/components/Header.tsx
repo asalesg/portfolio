@@ -25,6 +25,7 @@ export function Header() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const themeButtonRef = useRef<HTMLButtonElement>(null);
   const navRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const clickLockUntilRef = useRef<number>(0);
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
     left: 0,
     width: 0,
@@ -56,50 +57,45 @@ export function Header() {
 
     if (elements.length === 0) return;
 
-    const visibleSet = new Set<string>();
+    const computeActive = () => {
+      if (Date.now() < clickLockUntilRef.current) return;
 
-    const updateActive = () => {
-      // Pick the lowest-down intersecting section or the one whose top is closest above the header
-      if (visibleSet.size > 0) {
-        const ordered = ids.filter((id) => visibleSet.has(id));
-        // Prefer the last visible section when scrolling near the bottom of the page
-        const nearBottom =
-          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 120;
-        setActiveSection(nearBottom ? ordered[ordered.length - 1] : ordered[0]);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll > 0 && window.scrollY >= maxScroll - 32) {
+        setActiveSection(elements[elements.length - 1].id);
         return;
       }
 
-      const headerOffset = 140;
+      // Browser lands anchor links at html scroll-padding-top (5.5rem = 88px).
+      // Probing at 220px reliably picks the exact section currently in view under the header.
+      const probeY = 220;
       let current = '';
       for (const el of elements) {
-        if (el.getBoundingClientRect().top <= headerOffset) {
+        if (el.getBoundingClientRect().top <= probeY) {
           current = el.id;
         }
       }
       setActiveSection(current);
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visibleSet.add(entry.target.id);
-          } else {
-            visibleSet.delete(entry.target.id);
-          }
-        }
-        updateActive();
-      },
-      { rootMargin: '-18% 0px -52% 0px', threshold: 0 }
-    );
+    const onScroll = () => {
+      computeActive();
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    window.addEventListener('scroll', updateActive, { passive: true });
-    updateActive();
+    const onScrollEnd = () => {
+      clickLockUntilRef.current = 0;
+      computeActive();
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
+    window.addEventListener('resize', computeActive, { passive: true });
+    computeActive();
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scrollend', onScrollEnd);
+      window.removeEventListener('resize', computeActive);
     };
   }, []);
 
@@ -246,7 +242,10 @@ export function Header() {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setActiveSection(item.id)}
+                  onClick={() => {
+                    clickLockUntilRef.current = Date.now() + 700;
+                    setActiveSection(item.id);
+                  }}
                   ref={(el) => {
                     navRefs.current[item.id] = el;
                   }}

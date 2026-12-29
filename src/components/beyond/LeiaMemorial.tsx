@@ -393,8 +393,8 @@ export function LeiaMemorial() {
               </p>
             </div>
 
-            <div className="mt-6">
-              {TATTOO_TRIBUTE.tattooPhoto ? (
+            {TATTOO_TRIBUTE.tattooPhoto && (
+              <div className="mt-6">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-amber-300/35">
                   <img
                     src={TATTOO_TRIBUTE.tattooPhoto}
@@ -404,21 +404,8 @@ export function LeiaMemorial() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-              ) : (
-                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-amber-300/40 bg-black/35 px-5 py-7 text-center">
-                  <div className="flex items-center gap-3 font-cinzel text-base tracking-[0.22em] text-amber-200/90 sm:text-xl">
-                    <span>LUKE</span>
-                    <span className="text-amber-400">·</span>
-                    <span>ANAKIN</span>
-                    <span className="text-amber-400">·</span>
-                    <span>LÉIA</span>
-                  </div>
-                  <p className="mt-2 font-mono text-xs text-amber-200/65">
-                    Espaço reservado para a foto da tatuagem no braço
-                  </p>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col justify-between rounded-3xl border border-amber-300/20 bg-white/[0.03] p-5 sm:p-8 lg:col-span-6">

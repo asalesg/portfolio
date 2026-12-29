@@ -80,9 +80,7 @@ html {
   }
 }
 
-section[id] {
-  scroll-margin-top: 5.5rem;
-}
+/* Anchor offset handled by html scroll-padding-top: 5.5rem (avoids double 88+88=176px stacking) */
 
 body {
   background-color: var(--color-bg);
