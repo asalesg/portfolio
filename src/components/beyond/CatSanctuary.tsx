@@ -522,6 +522,12 @@ export function CatSanctuary() {
         </div>
       </div>
 
+      {/* Section Footer Quick Guide (mentioned once, with humor!) */}
+      <p className="mt-5 text-center text-xs text-[var(--beyond-muted)] sm:text-left sm:text-sm">
+        Pra ninguém mais confundir: o <strong className="font-semibold text-[var(--beyond-text)]">Luke</strong> é o laranja mais escuro e o{' '}
+        <strong className="font-semibold text-[var(--beyond-text)]">Anakin</strong> é o amarelinho mais claro HAHAHHAA
+      </p>
+
       {/* Tactile Lightbox Modal */}
       <AnimatePresence>
         {lightboxPhoto && (
