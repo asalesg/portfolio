@@ -124,10 +124,18 @@ export function StreamingShelf() {
   const tabsId = useId();
   const [activeTab, setActiveTab] = useState<TabId>('crunchyroll');
 
-  // Crunchyroll Filmstrip Rail state
+  // Crunchyroll Filmstrip Rail state & 60fps rAF refs
   const [activeAnimeIdx, setActiveAnimeIdx] = useState(0);
+  const activeIdxRef = useRef(0);
   const railRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const cardInnerRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const rafIdRef = useRef<number | null>(null);
+  const programmaticTargetRef = useRef<{ idx: number; until: number } | null>(null);
+  const isMouseDraggingRef = useRef(false);
+  const didDragRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartScrollLeftRef = useRef(0);
   const [narutoModalOpen, setNarutoModalOpen] = useState(false);
 
   // Netflix 3D Flip Cards state
@@ -137,26 +145,18 @@ export function StreamingShelf() {
   const narutoItem =
     ANIME_LIST.find((a) => Boolean(a.easterEggImage) || a.id.includes('naruto')) ?? ANIME_LIST[0];
 
-  const scrollToAnime = useCallback(
-    (index: number) => {
-      const clamped = ((index % ANIME_LIST.length) + ANIME_LIST.length) % ANIME_LIST.length;
-      setActiveAnimeIdx(clamped);
-      const target = itemRefs.current[clamped];
-      if (target && railRef.current) {
-        target.scrollIntoView({
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
-          block: 'nearest',
-          inline: 'center',
-        });
-      }
-    },
-    [prefersReducedMotion],
-  );
-
-  // Sync active index on manual horizontal scroll
-  const handleRailScroll = useCallback(() => {
+  const getCenteredScrollLeft = useCallback((index: number) => {
     const rail = railRef.current;
-    if (!rail) return;
+    const el = itemRefs.current[index];
+    if (!rail || !el) return 0;
+    const raw = el.offsetLeft + el.offsetWidth / 2 - rail.clientWidth / 2;
+    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    return Math.max(0, Math.min(maxScroll, raw));
+  }, []);
+
+  const findClosestAnimeIdx = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return activeIdxRef.current;
     const railCenter = rail.scrollLeft + rail.clientWidth / 2;
     let closestIdx = 0;
     let closestDist = Number.POSITIVE_INFINITY;
@@ -169,8 +169,202 @@ export function StreamingShelf() {
         closestIdx = idx;
       }
     });
-    setActiveAnimeIdx(closestIdx);
+    return closestIdx;
   }, []);
+
+  const applyRailTransforms = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const railCenter = rail.scrollLeft + rail.clientWidth / 2;
+    let closestIdx = 0;
+    let closestDist = Number.POSITIVE_INFINITY;
+
+    itemRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const elCenter = el.offsetLeft + el.offsetWidth / 2;
+      const rawDist = elCenter - railCenter;
+      const absDist = Math.abs(rawDist);
+      if (absDist < closestDist) {
+        closestDist = absDist;
+        closestIdx = idx;
+      }
+
+      const stride = Math.max(el.offsetWidth + 20, 1);
+      const distNorm = rawDist / stride;
+      const clamped = Math.max(-2.2, Math.min(2.2, distNorm));
+      const abs = Math.abs(clamped);
+
+      el.style.zIndex = String(20 - Math.min(15, Math.round(abs * 6)));
+
+      const inner = cardInnerRefs.current[idx];
+      if (!inner) return;
+
+      if (prefersReducedMotion) {
+        inner.style.transform = 'none';
+        inner.style.opacity = abs < 0.55 ? '1' : '0.82';
+      } else {
+        const rotateY = clamped * -9;
+        const scale = 1.03 - Math.min(abs, 1.4) * 0.085;
+        const translateY = Math.min(abs, 1.5) * 6;
+        const opacity = 1 - Math.min(abs, 1.6) * 0.24;
+        inner.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotateY(${rotateY.toFixed(2)}deg)`;
+        inner.style.opacity = opacity.toFixed(3);
+      }
+    });
+
+    const prog = programmaticTargetRef.current;
+    if (prog) {
+      if (closestIdx === prog.idx || performance.now() > prog.until) {
+        programmaticTargetRef.current = null;
+      } else {
+        return;
+      }
+    }
+
+    if (closestIdx !== activeIdxRef.current) {
+      activeIdxRef.current = closestIdx;
+      setActiveAnimeIdx(closestIdx);
+    }
+  }, [prefersReducedMotion]);
+
+  const scheduleRailUpdate = useCallback(() => {
+    if (rafIdRef.current !== null) return;
+    rafIdRef.current = window.requestAnimationFrame(() => {
+      rafIdRef.current = null;
+      applyRailTransforms();
+    });
+  }, [applyRailTransforms]);
+
+  const scrollToAnime = useCallback(
+    (index: number) => {
+      const clamped = ((index % ANIME_LIST.length) + ANIME_LIST.length) % ANIME_LIST.length;
+      activeIdxRef.current = clamped;
+      setActiveAnimeIdx(clamped);
+      programmaticTargetRef.current = { idx: clamped, until: performance.now() + 560 };
+
+      const rail = railRef.current;
+      if (rail) {
+        const targetLeft = getCenteredScrollLeft(clamped);
+        rail.scrollTo({
+          left: targetLeft,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
+      scheduleRailUpdate();
+    },
+    [getCenteredScrollLeft, prefersReducedMotion, scheduleRailUpdate],
+  );
+
+  // Sync passive scroll + initial centering whenever Crunchyroll panel mounts
+  useEffect(() => {
+    if (activeTab !== 'crunchyroll') return;
+    const rail = railRef.current;
+    if (!rail) return;
+
+    const initFrame = window.requestAnimationFrame(() => {
+      rail.scrollLeft = getCenteredScrollLeft(activeIdxRef.current);
+      applyRailTransforms();
+    });
+
+    const onScroll = () => scheduleRailUpdate();
+    const onResize = () => {
+      rail.scrollLeft = getCenteredScrollLeft(activeIdxRef.current);
+      applyRailTransforms();
+    };
+
+    rail.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(initFrame);
+      if (rafIdRef.current !== null) {
+        window.cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
+      rail.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [activeTab, applyRailTransforms, getCenteredScrollLeft, scheduleRailUpdate]);
+
+  // Smooth mouse drag-to-scroll on desktop (touch keeps native OS momentum)
+  const handleRailPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if ((e.target as HTMLElement).closest('button')) return;
+    const rail = railRef.current;
+    if (!rail) return;
+
+    isMouseDraggingRef.current = true;
+    didDragRef.current = false;
+    dragStartXRef.current = e.clientX;
+    dragStartScrollLeftRef.current = rail.scrollLeft;
+    programmaticTargetRef.current = null;
+  }, []);
+
+  const handleRailPointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (!isMouseDraggingRef.current) return;
+      const rail = railRef.current;
+      if (!rail) return;
+
+      const dx = e.clientX - dragStartXRef.current;
+      if (!didDragRef.current && Math.abs(dx) > 6) {
+        didDragRef.current = true;
+        rail.style.scrollSnapType = 'none';
+        try {
+          rail.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore if capture is unsupported
+        }
+      }
+
+      if (didDragRef.current) {
+        rail.scrollLeft = dragStartScrollLeftRef.current - dx;
+        scheduleRailUpdate();
+      }
+    },
+    [scheduleRailUpdate],
+  );
+
+  const finishMouseDrag = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (!isMouseDraggingRef.current) return;
+      isMouseDraggingRef.current = false;
+
+      const rail = railRef.current;
+      if (rail) {
+        if (rail.hasPointerCapture?.(e.pointerId)) {
+          try {
+            rail.releasePointerCapture(e.pointerId);
+          } catch {
+            // Ignore release errors
+          }
+        }
+        rail.style.scrollSnapType = '';
+      }
+
+      if (didDragRef.current) {
+        const nearestIdx = findClosestAnimeIdx();
+        scrollToAnime(nearestIdx);
+        window.setTimeout(() => {
+          didDragRef.current = false;
+        }, 40);
+      }
+    },
+    [findClosestAnimeIdx, scrollToAnime],
+  );
+
+  const handleRailKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollToAnime(activeIdxRef.current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollToAnime(activeIdxRef.current - 1);
+      }
+    },
+    [scrollToAnime],
+  );
 
   // Close Naruto modal on Escape & lock scroll while open
   useEffect(() => {
@@ -341,7 +535,7 @@ export function StreamingShelf() {
                 </div>
               </div>
 
-              {/* Carousel Effect #4: Magnetic Perspective Filmstrip Rail */}
+              {/* Carousel Effect #4: 60fps Continuous GPU Filmstrip Rail */}
               <div className="relative">
                 {/* Ambient glow synced to active anime accentColor (pure radial-gradient, zero blur-3xl) */}
                 <div
@@ -352,19 +546,35 @@ export function StreamingShelf() {
                   }}
                 />
 
+                {/* Subtle editorial side edge fades on desktop */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 z-30 hidden w-12 bg-gradient-to-r from-[var(--beyond-bg)] to-transparent sm:block"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 z-30 hidden w-12 bg-gradient-to-l from-[var(--beyond-bg)] to-transparent sm:block"
+                />
+
                 <div
                   ref={railRef}
-                  onScroll={handleRailScroll}
-                  className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-2 pt-3 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                  style={{ perspective: '1200px' }}
+                  tabIndex={0}
+                  aria-label="Trilho interativo de animes: arraste ou use as setas do teclado"
+                  onKeyDown={handleRailKeyDown}
+                  onPointerDown={handleRailPointerDown}
+                  onPointerMove={handleRailPointerMove}
+                  onPointerUp={finishMouseDrag}
+                  onPointerCancel={finishMouseDrag}
+                  className="relative flex cursor-grab snap-x snap-proximity gap-5 overflow-x-auto pt-4 pb-7 outline-none select-none active:cursor-grabbing [--card-w:216px] sm:[--card-w:248px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  style={{
+                    paddingInline: 'max(16px, calc(50% - (var(--card-w) / 2)))',
+                    perspective: '1200px',
+                    WebkitOverflowScrolling: 'touch',
+                  }}
                 >
                   {ANIME_LIST.map((anime, idx) => {
-                    const offset = idx - activeAnimeIdx;
-                    const isActive = offset === 0;
+                    const isActive = idx === activeAnimeIdx;
                     const hasEasterEgg = Boolean(anime.easterEggImage) || anime.id.includes('naruto');
-                    const tiltDeg = prefersReducedMotion
-                      ? 0
-                      : Math.max(-10, Math.min(10, offset * -5));
 
                     return (
                       <div
@@ -372,25 +582,23 @@ export function StreamingShelf() {
                         ref={(el) => {
                           itemRefs.current[idx] = el;
                         }}
-                        onClick={() => scrollToAnime(idx)}
-                        style={{
-                          transform: prefersReducedMotion
-                            ? undefined
-                            : `rotateY(${tiltDeg}deg) scale(${isActive ? 1.02 : 0.94})`,
-                          transition:
-                            'transform 340ms var(--ease-out), opacity 300ms ease, box-shadow 340ms ease',
+                        onClick={() => {
+                          if (didDragRef.current) return;
+                          scrollToAnime(idx);
                         }}
-                        className={`group relative w-[230px] shrink-0 cursor-pointer snap-center sm:w-[255px] ${
-                          isActive ? 'z-20 opacity-100' : 'z-10 opacity-75 hover:opacity-95'
-                        }`}
+                        style={{ contain: 'layout style' }}
+                        className="group relative w-[216px] shrink-0 cursor-pointer snap-center sm:w-[248px]"
                       >
                         <div
-                          className="relative overflow-hidden rounded-2xl border bg-[var(--color-surface)]"
+                          ref={(el) => {
+                            cardInnerRefs.current[idx] = el;
+                          }}
+                          className="relative overflow-hidden rounded-2xl border bg-[var(--color-surface)] will-change-transform transition-[border-color] duration-300"
                           style={{
                             borderColor: isActive ? anime.accentColor : 'var(--color-border)',
                             boxShadow: isActive
-                              ? `0 20px 44px -18px ${anime.accentColor}66, 0 0 0 1px ${anime.accentColor}44`
-                              : 'var(--shadow-card)',
+                              ? `0 20px 38px -18px ${anime.accentColor}75, 0 0 0 1px ${anime.accentColor}44`
+                              : '0 10px 24px -16px rgba(0, 0, 0, 0.45)',
                           }}
                         >
                           {/* Poster Aspect 2:3 */}
@@ -401,7 +609,8 @@ export function StreamingShelf() {
                               title={anime.titlePt}
                               subtitle={anime.titleOriginal}
                               accent={anime.accentColor}
-                              className="transition-transform duration-500 ease-out group-hover:scale-105"
+                              eager
+                              className="pointer-events-none transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                             />
 
                             {/* Bottom scrim for legibility */}
@@ -410,10 +619,10 @@ export function StreamingShelf() {
                               className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
                             />
 
-                            {/* Top pills: Score & Year */}
+                            {/* Top pills: Score & Year (solid high-contrast, zero backdrop-blur stall in 3D) */}
                             <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
                               {anime.year ? (
-                                <span className="font-mono-label rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+                                <span className="font-mono-label rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-medium text-white">
                                   {anime.year}
                                 </span>
                               ) : (
@@ -421,8 +630,8 @@ export function StreamingShelf() {
                               )}
                               {anime.score !== null && (
                                 <span
-                                  className="font-mono-label inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#111314] backdrop-blur-md"
-                                  style={{ backgroundColor: `${anime.accentColor}ee` }}
+                                  className="font-mono-label inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#111314]"
+                                  style={{ backgroundColor: anime.accentColor }}
                                 >
                                   <Star className="h-3 w-3 fill-current" aria-hidden="true" />
                                   {anime.score}%
@@ -440,7 +649,7 @@ export function StreamingShelf() {
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    setActiveAnimeIdx(idx);
+                                    scrollToAnime(idx);
                                     setNarutoModalOpen(true);
                                   }}
                                   className="pressable inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-full bg-[#F47521] px-3 py-1.5 text-xs font-semibold text-white shadow-md hover:bg-[#ff8534]"
@@ -458,55 +667,64 @@ export function StreamingShelf() {
                 </div>
               </div>
 
-              {/* Active Anime Editorial Detail Strip */}
+              {/* Active Anime Editorial Detail Strip (height-stabilized for 0px shift) */}
               {activeAnime && (
                 <div
-                  className="relative overflow-hidden rounded-2xl border bg-[var(--beyond-surface)] p-5 shadow-sm sm:p-7"
+                  className="relative min-h-[168px] overflow-hidden rounded-2xl border bg-[var(--beyond-surface)] p-5 shadow-sm transition-colors duration-300 sm:min-h-[148px] sm:p-7"
                   style={{
                     borderColor: `${activeAnime.accentColor}55`,
                   }}
                 >
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-0 left-0 h-1 w-full"
+                    className="pointer-events-none absolute top-0 left-0 h-1 w-full transition-colors duration-300"
                     style={{ backgroundColor: activeAnime.accentColor }}
                   />
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex min-w-0 flex-col gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-xl font-semibold text-[var(--beyond-text)]">
-                          {activeAnime.titlePt}
-                        </span>
-                        <span className="font-mono-label text-xs text-[var(--beyond-muted)]">
-                          · {activeAnime.titleOriginal}
-                        </span>
-                      </div>
-                      <p className="max-w-2xl text-sm leading-6 text-[var(--beyond-muted)]">
-                        {activeAnime.note}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {activeAnime.genres.map((genre) => (
-                          <span
-                            key={genre}
-                            className="font-mono-label rounded-full border border-[var(--beyond-border)] bg-[var(--beyond-bg-elevated)] px-2.5 py-0.5 text-[11px] text-[var(--beyond-muted)]"
-                          >
-                            {genre}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={activeAnime.id}
+                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div className="flex min-w-0 flex-col gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-display text-xl font-semibold text-[var(--beyond-text)]">
+                            {activeAnime.titlePt}
                           </span>
-                        ))}
+                          <span className="font-mono-label text-xs text-[var(--beyond-muted)]">
+                            · {activeAnime.titleOriginal}
+                          </span>
+                        </div>
+                        <p className="max-w-2xl text-sm leading-6 text-[var(--beyond-muted)]">
+                          {activeAnime.note}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {activeAnime.genres.map((genre) => (
+                            <span
+                              key={genre}
+                              className="font-mono-label rounded-full border border-[var(--beyond-border)] bg-[var(--beyond-bg-elevated)] px-2.5 py-0.5 text-[11px] text-[var(--beyond-muted)]"
+                            >
+                              {genre}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
 
-                    {(Boolean(activeAnime.easterEggImage) || activeAnime.id.includes('naruto')) && (
-                      <button
-                        type="button"
-                        onClick={() => setNarutoModalOpen(true)}
-                        className="pressable inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#F47521] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#e56816]"
-                      >
-                        <Sparkles className="h-4 w-4" aria-hidden="true" />
-                        <span>Ver cena favorita</span>
-                      </button>
-                    )}
-                  </div>
+                      {(Boolean(activeAnime.easterEggImage) || activeAnime.id.includes('naruto')) && (
+                        <button
+                          type="button"
+                          onClick={() => setNarutoModalOpen(true)}
+                          className="pressable inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#F47521] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#e56816]"
+                        >
+                          <Sparkles className="h-4 w-4" aria-hidden="true" />
+                          <span>Ver cena favorita</span>
+                        </button>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               )}
             </motion.div>

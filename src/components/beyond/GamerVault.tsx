@@ -795,7 +795,13 @@ export function GamerVault() {
       tabIndex={0}
       className="mx-auto max-w-7xl px-4 py-10 outline-none sm:px-6 sm:py-12 lg:px-20 lg:py-12"
     >
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0F1216] p-4 text-white shadow-2xl focus-within:ring-2 focus-within:ring-sky-400 sm:p-8 lg:p-10">
+      <div
+        style={{
+          borderColor: `${stageAccent}80`,
+          boxShadow: `0 25px 50px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px ${stageAccent}45, 0 0 38px -14px ${stageAccent}55`,
+        }}
+        className="relative overflow-hidden rounded-3xl border bg-[#0F1216] p-4 text-white transition-[border-color,box-shadow] duration-500 sm:p-8 lg:p-10"
+      >
       {/* Dynamic Ambient Aura matching the active game (and active Witcher Sign!) */}
       <div
         style={{
@@ -809,7 +815,11 @@ export function GamerVault() {
       <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <span className="font-mono-label inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white/80">
-            <Gamepad2 className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+            <Gamepad2
+              style={{ color: stageAccent }}
+              className="h-3.5 w-3.5 transition-colors duration-500"
+              aria-hidden="true"
+            />
             Cofre Gamer · Multiplataforma
           </span>
 
@@ -826,9 +836,16 @@ export function GamerVault() {
         </div>
 
         {/* Static Multiplatform Heritage Badge (no fake non-functional buttons) */}
-        <div className="flex flex-col items-start gap-1.5 rounded-2xl border border-white/10 bg-black/40 px-4 py-3 lg:items-end">
-          <div className="inline-flex items-center gap-2 font-mono-label text-xs font-semibold text-sky-300">
-            <Gamepad2 className="h-4 w-4 text-sky-400" aria-hidden="true" />
+        <div
+          style={{ borderColor: `${stageAccent}35` }}
+          className="flex flex-col items-start gap-1.5 rounded-2xl border bg-black/40 px-4 py-3 transition-colors duration-500 lg:items-end"
+        >
+          <div className="inline-flex items-center gap-2 font-mono-label text-xs font-semibold text-white/90">
+            <Gamepad2
+              style={{ color: stageAccent }}
+              className="h-4 w-4 transition-colors duration-500"
+              aria-hidden="true"
+            />
             <span>Vividos no PlayStation</span>
           </div>
           <span className="font-mono-label text-[11px] text-white/60">
@@ -853,10 +870,13 @@ export function GamerVault() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveIndex(index)}
-              style={{
-                borderColor: isSelected ? `${relic.accent}99` : 'rgba(255,255,255,0.1)',
-              }}
-              className={`pressable group relative flex flex-col items-start overflow-hidden rounded-2xl border p-4 text-left transition-colors ${
+              style={
+                {
+                  borderColor: isSelected ? `${relic.accent}99` : 'rgba(255,255,255,0.1)',
+                  '--tw-ring-color': relic.accent,
+                } as React.CSSProperties
+              }
+              className={`pressable group relative flex flex-col items-start overflow-hidden rounded-2xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 ${
                 isSelected
                   ? 'bg-white/[0.08] shadow-[0_14px_34px_-16px_rgba(0,0,0,0.8)]'
                   : 'bg-white/[0.025] hover:bg-white/[0.05]'
@@ -902,7 +922,10 @@ export function GamerVault() {
       </div>
 
       {/* Main Relic Stage — Carousel Effect #3: Diagonal Clip-Path Wipe + Scale Settle */}
-      <div className="relative z-10 mt-6 overflow-hidden rounded-2xl border border-white/15 bg-black/40">
+      <div
+        style={{ borderColor: `${stageAccent}38` }}
+        className="relative z-10 mt-6 overflow-hidden rounded-2xl border bg-black/40 transition-colors duration-500"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeRelic.id}
@@ -954,7 +977,7 @@ export function GamerVault() {
                   {activeRelic.franchise}
                 </span>
 
-                <span className="font-mono-label rounded-md border border-sky-400/35 bg-sky-400/10 px-2.5 py-0.5 text-[10px] font-semibold text-sky-200">
+                <span className="font-mono-label rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-white/80">
                   Jogado no PlayStation
                 </span>
               </div>
