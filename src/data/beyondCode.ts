@@ -125,6 +125,28 @@ export interface GameRelic {
   effectClass: string;
 }
 
+export interface MyGameHero {
+  id: Exclude<CatId, 'all'>;
+  name: string;
+  role: string;
+  strength: string;
+  accent: string;
+  sprite: string;
+  photo: string;
+}
+
+export interface MyGameData {
+  title: string;
+  url: string;
+  accent: string;
+  description: string;
+  heroesNote: string;
+  stats: { value: string; label: string }[];
+  stack: string[];
+  heroes: MyGameHero[];
+  screenshots: { home: string; gameplay: string };
+}
+
 export interface AnimeItem {
   id: string;
   anilistId: number;
@@ -267,6 +289,7 @@ export const HERO_DATA: HeroData = {
     { href: '#santuario', label: 'Santuário Felino' },
     { href: '#viagens', label: 'México & Mesa' },
     { href: '#games', label: 'Relíquias Gamer' },
+    { href: '#meu-jogo', label: 'Meu Jogo' },
     { href: '#estante', label: 'Animes & Telas' },
     { href: '#vitrola', label: 'Vitrola & Festivais' },
   ],
@@ -816,6 +839,55 @@ export const GAME_RELICS: GameRelic[] = [
     effectClass: 'castlevania-bloodmoon',
   },
 ];
+
+export const MY_GAME: MyGameData = {
+  title: 'Jornada dos Gatinhos',
+  url: 'https://jogogatinhos.vercel.app/',
+  accent: '#34D399',
+  description:
+    'Um roguelite de sobrevivência em pixel art 16-bit: hordas chegando de todo lado, poderes que se combinam a cada nível e um chefe diferente no fim de cada fase. Roda no navegador e foi pensado para o celular.',
+  heroesNote:
+    'Luke, Anakin e Léia viraram os heróis lendários do jogo. Para liberar o trio, é preciso vencer a fase 10.',
+  stats: [
+    { value: '7', label: 'gatinhos heróis' },
+    { value: '10', label: 'fases' },
+    { value: '10', label: 'chefes únicos' },
+  ],
+  stack: ['Phaser 3', 'React', 'TypeScript', 'PWA'],
+  heroes: [
+    {
+      id: 'luke',
+      name: 'Luke',
+      role: 'Paladino Solar',
+      strength: 'Mais vida',
+      accent: '#22C55E',
+      sprite: `${IMG}/jogo/hero-luke.webp`,
+      photo: `${IMG}/thumbs/luke-cat-tree.webp`,
+    },
+    {
+      id: 'anakin',
+      name: 'Anakin',
+      role: 'Cavaleiro Estelar',
+      strength: 'Mais ataque',
+      accent: '#38BDF8',
+      sprite: `${IMG}/jogo/hero-anakin.webp`,
+      photo: `${IMG}/thumbs/anakin-lap.webp`,
+    },
+    {
+      id: 'leia',
+      name: 'Léia',
+      role: 'Princesa Astral',
+      strength: 'Mais velocidade',
+      accent: '#7DD3FC',
+      sprite: `${IMG}/jogo/hero-leia.webp`,
+      photo: `${IMG}/thumbs/leia-portrait.webp`,
+    },
+  ],
+  screenshots: {
+    home: `${IMG}/jogo/tela-inicial.webp`,
+    gameplay: `${IMG}/jogo/gameplay-luke.webp`,
+  },
+};
 
 export const ANIME_LIST: AnimeItem[] = [
   {

@@ -17,6 +17,9 @@ const TravelFoodDeck = dynamic(() =>
 const GamerVault = dynamic(() =>
   import('@/components/beyond/GamerVault').then((m) => m.GamerVault)
 );
+const MyGameShowcase = dynamic(() =>
+  import('@/components/beyond/MyGameShowcase').then((m) => m.MyGameShowcase)
+);
 const StreamingShelf = dynamic(() =>
   import('@/components/beyond/StreamingShelf').then((m) => m.StreamingShelf)
 );
@@ -72,6 +75,7 @@ export function BeyondPageClient() {
         <LeiaMemorial />
         <TravelFoodDeck />
         <GamerVault />
+        <MyGameShowcase />
         <StreamingShelf />
         <VinylTurntable />
         <BeyondFooterBridge />
