@@ -96,8 +96,9 @@ export function BeyondHero() {
 
     const ctx = gsap.context(() => {
       gsap.to(mediaParallaxRef.current, {
-        yPercent: 12,
-        scale: 1.07,
+        // O deslocamento cabe na sobra criada pelo zoom, então nunca abre vão na moldura.
+        yPercent: 3,
+        scale: 1.08,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -108,7 +109,6 @@ export function BeyondHero() {
       });
 
       gsap.to(frameRef.current, {
-        clipPath: 'inset(3% 2% 4% 2% round 28px)',
         y: -18,
         ease: 'none',
         scrollTrigger: {
@@ -221,13 +221,11 @@ export function BeyondHero() {
         <div className="lg:col-span-5 flex justify-center lg:justify-end">
           <div
             ref={frameRef}
-            style={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
             className="relative w-full max-w-[310px] overflow-hidden rounded-[24px] border border-[var(--beyond-border-strong,rgba(255,255,255,0.18))] bg-[var(--beyond-surface,rgba(255,255,255,0.04))] p-2 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] sm:max-w-[420px] sm:rounded-[28px] sm:p-2.5"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-black/40 sm:rounded-[20px]">
               {/* Real Photo Revealed Under Scanline */}
               <motion.div
-                ref={mediaParallaxRef}
                 initial={
                   prefersReducedMotion
                     ? { opacity: 1 }
@@ -239,15 +237,18 @@ export function BeyondHero() {
                     : { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }
                 }
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-full w-full will-change-transform"
+                className="relative h-full w-full"
               >
-                <img
-                  src={HERO_DATA.image}
-                  alt="André Sales vestindo sua camiseta CAT DIVISION"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="h-full w-full object-cover object-center"
-                />
+                {/* GSAP e Motion ficam em elementos separados para não disputar o mesmo transform */}
+                <div ref={mediaParallaxRef} className="h-full w-full will-change-transform">
+                  <img
+                    src={HERO_DATA.image}
+                    alt={HERO_DATA.imageAlt}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15"

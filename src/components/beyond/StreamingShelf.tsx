@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -19,11 +19,15 @@ import {
   X,
   Youtube,
 } from 'lucide-react';
+import { useModal } from '@/components/useModal';
 import {
   ANIME_LIST,
   ROMCOM_LIST,
   YOUTUBE_CHANNELS,
 } from '@/data/beyondCode';
+
+// Id fixo: com useId dentro de next/dynamic, servidor e cliente geravam ids diferentes.
+const tabsId = 'estante';
 
 type TabId = 'crunchyroll' | 'netflix' | 'youtube';
 
@@ -121,7 +125,6 @@ function ResilientPoster({
 
 export function StreamingShelf() {
   const prefersReducedMotion = useReducedMotion();
-  const tabsId = useId();
   const [activeTab, setActiveTab] = useState<TabId>('crunchyroll');
 
   // Crunchyroll Filmstrip Rail state & 60fps rAF refs
@@ -137,6 +140,7 @@ export function StreamingShelf() {
   const dragStartXRef = useRef(0);
   const dragStartScrollLeftRef = useRef(0);
   const [narutoModalOpen, setNarutoModalOpen] = useState(false);
+  const narutoModalRef = useRef<HTMLDivElement>(null);
 
   // Netflix 3D Flip Cards state
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
@@ -366,33 +370,19 @@ export function StreamingShelf() {
     [scrollToAnime],
   );
 
-  // Close Naruto modal on Escape & lock scroll while open
-  useEffect(() => {
-    if (!narutoModalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setNarutoModalOpen(false);
-    };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [narutoModalOpen]);
+  useModal(narutoModalOpen, () => setNarutoModalOpen(false), narutoModalRef);
 
   const toggleFlip = useCallback((id: string) => {
     setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   }, []);
 
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      setActiveTab(TABS[(idx + 1) % TABS.length].id);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      setActiveTab(TABS[(idx - 1 + TABS.length) % TABS.length].id);
-    }
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    const next = TABS[(idx + step + TABS.length) % TABS.length];
+    setActiveTab(next.id);
+    document.getElementById(`${tabsId}-tab-${next.id}`)?.focus();
   };
 
   const techChannels = YOUTUBE_CHANNELS.filter((c) => c.category === 'Tech & Hardware');
@@ -770,6 +760,7 @@ export function StreamingShelf() {
                         }`}
                         onClick={() => toggleFlip(movie.id)}
                         onKeyDown={(e) => {
+                          if (e.target !== e.currentTarget) return;
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
                             toggleFlip(movie.id);
@@ -852,6 +843,7 @@ export function StreamingShelf() {
 
                         {/* BACK FACE — André's Commentary */}
                         <div
+                          inert={!isFlipped}
                           style={{
                             backfaceVisibility: 'hidden',
                             WebkitBackfaceVisibility: 'hidden',
@@ -925,7 +917,7 @@ export function StreamingShelf() {
               className="grid gap-6 lg:grid-cols-[1.2fr_1fr]"
             >
               {/* Group 1: Tech & Hardware */}
-              <div className="flex flex-col gap-4 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)]/70 p-5 sm:p-6">
+              <div className="flex flex-col gap-4 rounded-3xl border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-subtle)_70%,transparent)] p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
@@ -1064,6 +1056,7 @@ export function StreamingShelf() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md sm:p-6"
           >
             <motion.div
+              ref={narutoModalRef}
               initial={
                 prefersReducedMotion
                   ? { opacity: 0 }
@@ -1081,7 +1074,7 @@ export function StreamingShelf() {
               }
               transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-[#e4865d]/35 bg-[#141517] text-[#F5F3EE] shadow-2xl"
+              className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#e4865d]/35 bg-[#141517] text-[#F5F3EE] shadow-2xl"
             >
               <button
                 type="button"

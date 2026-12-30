@@ -28,6 +28,11 @@ function formatTime(seconds: number): string {
   return `${mins}:${String(secs).padStart(2, '0')}`;
 }
 
+/** Trocar de disco interrompe o play() anterior; isso não é uma falha de áudio. */
+function isAbortError(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'AbortError';
+}
+
 export function VinylTurntable() {
   const prefersReducedMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
@@ -117,7 +122,8 @@ export function VinylTurntable() {
     if (shouldAutoPlay) {
       const playPromise = audio.play();
       if (playPromise !== undefined) {
-        playPromise.catch(() => {
+        playPromise.catch((error: unknown) => {
+          if (isAbortError(error)) return;
           setIsPlaying(false);
         });
       }
@@ -147,17 +153,12 @@ export function VinylTurntable() {
       if (audio.src !== activeAlbum.previewUrl) {
         audio.src = activeAlbum.previewUrl;
       }
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => setIsPlaying(true))
-          .catch(() => {
-            setIsPlaying(false);
-            setAudioError(true);
-          });
-      } else {
-        setIsPlaying(true);
-      }
+      setIsPlaying(true);
+      audio.play()?.catch((error: unknown) => {
+        if (isAbortError(error)) return;
+        setIsPlaying(false);
+        setAudioError(true);
+      });
     }
   }, [activeAlbum?.previewUrl, isPlaying]);
 

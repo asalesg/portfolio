@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { useModal } from '@/components/useModal';
 import { PROFILE } from '@/data/profile';
 
 const NAV_ITEMS = [
@@ -21,8 +22,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('');
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const themeButtonRef = useRef<HTMLButtonElement>(null);
   const navRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const clickLockUntilRef = useRef<number>(0);
@@ -118,42 +118,34 @@ export function Header() {
     return () => window.removeEventListener('resize', updatePill);
   }, [activeSection]);
 
+  const closeDrawer = () => setDrawerOpen(false);
+
+  useModal(drawerOpen, closeDrawer, drawerRef);
+
+  // O menu some a partir de md; sem isto a página ficaria com o scroll travado.
   useEffect(() => {
-    if (!drawerOpen) return;
-
-    closeButtonRef.current?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setDrawerOpen(false);
-        menuButtonRef.current?.focus();
-      }
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const onChange = () => {
+      if (desktop.matches) setDrawerOpen(false);
     };
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKey);
-    };
-  }, [drawerOpen]);
-
-  const closeDrawer = () => {
-    setDrawerOpen(false);
-    menuButtonRef.current?.focus();
-  };
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  }, []);
 
   const applyTheme = (nextDark: boolean) => {
     setDark(nextDark);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (nextDark) {
       document.documentElement.setAttribute('data-theme', 'dark');
-      localStorage.setItem('portfolio-theme', 'dark');
       metaTheme?.setAttribute('content', '#111314');
     } else {
       document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('portfolio-theme', 'light');
       metaTheme?.setAttribute('content', '#F5F3EE');
+    }
+    try {
+      localStorage.setItem('portfolio-theme', nextDark ? 'dark' : 'light');
+    } catch {
+      // armazenamento bloqueado: o tema vale só para esta visita
     }
   };
 
@@ -190,13 +182,15 @@ export function Header() {
           pseudoElement: '::view-transition-new(root)',
         }
       );
+    }).catch(() => {
+      // transição interrompida: o tema já foi aplicado
     });
   };
 
   return (
     <>
       <header
-        className={`site-header sticky top-0 z-40 w-full border-b bg-[var(--color-bg)]/85 backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-200 ${
+        className={`site-header sticky top-0 z-40 w-full border-b bg-[color-mix(in_srgb,var(--color-bg)_85%,transparent)] backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-200 ${
           scrolled
             ? 'border-[var(--color-border)] shadow-[0_1px_12px_rgba(23,25,26,0.05)]'
             : 'border-transparent'
@@ -224,7 +218,7 @@ export function Header() {
 
           <nav
             aria-label="Navegação principal"
-            className="relative hidden items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/75 p-1 md:flex"
+            className="relative hidden items-center rounded-full border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_75%,transparent)] p-1 md:flex"
           >
             <span
               aria-hidden="true"
@@ -309,7 +303,6 @@ export function Header() {
             </a>
 
             <button
-              ref={menuButtonRef}
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Abrir menu"
@@ -331,6 +324,7 @@ export function Header() {
         className="drawer-scrim fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px] md:hidden"
       />
       <div
+        ref={drawerRef}
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
@@ -343,7 +337,6 @@ export function Header() {
         <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
           <span className="font-display text-lg font-bold">{PROFILE.name}</span>
           <button
-            ref={closeButtonRef}
             type="button"
             onClick={closeDrawer}
             aria-label="Fechar menu"

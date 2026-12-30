@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MoveHorizontal, RotateCw, Sparkles, X, ZoomIn } from 'lucide-react';
+import { useModal } from '@/components/useModal';
 import {
   LEIA_MEMORIAL_SLIDES,
   TATTOO_TRIBUTE,
@@ -43,6 +44,7 @@ function HuicholHelmetCard({
       >
         {/* Front Face */}
         <div
+          inert={flipped}
           className="backface-hidden absolute inset-0 overflow-hidden rounded-2xl border border-amber-300/25 bg-[#120f0b] shadow-xl"
           style={{ backfaceVisibility: 'hidden' }}
         >
@@ -87,6 +89,7 @@ function HuicholHelmetCard({
 
         {/* Back Face */}
         <div
+          inert={!flipped}
           className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-amber-300/35 bg-gradient-to-br from-[#1f170c] via-[#13100d] to-[#0e121b] p-5 text-amber-50 shadow-xl"
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
@@ -133,6 +136,7 @@ function HuicholHelmetCard({
 export function LeiaMemorial() {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const stageRef = useRef<HTMLDivElement>(null);
+  const zoomRef = useRef<HTMLDivElement>(null);
   const [splitPct, setSplitPct] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [zoomedHelmet, setZoomedHelmet] = useState<HuicholPhotoItem | null>(null);
@@ -148,14 +152,7 @@ export function LeiaMemorial() {
     setSplitPct(Math.max(4, Math.min(96, pct)));
   };
 
-  useEffect(() => {
-    if (!zoomedHelmet) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setZoomedHelmet(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [zoomedHelmet]);
+  useModal(Boolean(zoomedHelmet), () => setZoomedHelmet(null), zoomRef);
 
   return (
     <section
@@ -255,7 +252,7 @@ export function LeiaMemorial() {
                 }}
                 onPointerUp={() => setIsDragging(false)}
                 onPointerCancel={() => setIsDragging(false)}
-                className="relative aspect-[4/3] w-full cursor-ew-resize select-none overflow-hidden rounded-2xl border border-amber-300/25 bg-[#07060b] touch-pan-y sm:aspect-[16/9]"
+                className="relative aspect-[4/3] w-full cursor-ew-resize select-none overflow-hidden rounded-2xl border border-amber-300/25 bg-[#07060b] touch-pan-y focus-within:ring-2 focus-within:ring-amber-300 sm:aspect-[16/9]"
               >
                 {/* Base Layer (Right side): Léia & Luke hugging */}
                 <img
@@ -463,11 +460,12 @@ export function LeiaMemorial() {
             className="fixed inset-0 z-[75] flex items-center justify-center bg-black/85 p-4"
           >
             <motion.div
+              ref={zoomRef}
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-amber-300/30 bg-[#12100d] p-4 shadow-2xl"
+              className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-amber-300/30 bg-[#12100d] p-4 shadow-2xl"
             >
               <button
                 type="button"

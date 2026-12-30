@@ -24,7 +24,7 @@ export default function HomePage() {
     <div id="topo" className="min-h-screen">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-on-accent)]"
       >
         Pular para o conteúdo
       </a>
@@ -36,7 +36,7 @@ export default function HomePage() {
         <section className="mx-auto max-w-7xl px-6 pt-12 pb-16 lg:px-20 lg:pt-20 lg:pb-24">
           <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_0.85fr] lg:gap-20">
             <div className="flex min-w-0 flex-col gap-6">
-              <div className="hero-pill inline-flex w-fit items-center gap-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/80 px-3.5 py-1.5 shadow-[var(--shadow-card)]">
+              <div className="hero-pill inline-flex w-fit items-center gap-2.5 rounded-full border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_80%,transparent)] px-3.5 py-1.5 shadow-[var(--shadow-card)]">
                 <span
                   className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent)]"
                   aria-hidden="true"
@@ -62,7 +62,7 @@ export default function HomePage() {
               <div className="hero-cta flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#cases"
-                  className="pressable inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-white hover:bg-[var(--color-accent-hover)]"
+                  className="pressable inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-[var(--color-on-accent)] hover:bg-[var(--color-accent-hover)]"
                 >
                   <span>Ver cases de IA</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -90,7 +90,7 @@ export default function HomePage() {
         <KineticMarquee />
 
         {/* Metrics Rail + Sobre & Fora do Código */}
-        <section id="sobre" className="bg-[var(--color-bg-subtle)]/55">
+        <section id="sobre" className="bg-[color-mix(in_srgb,var(--color-bg-subtle)_55%,transparent)]">
           <div className="mx-auto max-w-7xl px-6 py-16 lg:px-20 lg:py-24">
             <ScrollReveal>
               <div className="editorial-card grid divide-y divide-[var(--color-border)] rounded-2xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -163,7 +163,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     href="/alem-do-codigo"
-                    className="pressable inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-4 py-2 text-xs font-semibold text-[var(--color-accent)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white"
+                    className="pressable inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-accent)_40%,transparent)] bg-[var(--color-accent-soft)] px-4 py-2 text-xs font-semibold text-[var(--color-accent)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)]"
                   >
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Explorar o André fora do terminal</span>
@@ -230,7 +230,7 @@ export default function HomePage() {
         {/* Experiência & Stack — Swiss Sticky Editorial Grid */}
         <section
           id="experiencia"
-          className="border-t border-[var(--color-border)] bg-[var(--color-bg-subtle)]/55"
+          className="border-t border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-subtle)_55%,transparent)]"
         >
           <div className="mx-auto max-w-7xl px-6 py-20 lg:px-20 lg:py-28">
             <div className="grid gap-12 lg:grid-cols-[19rem_1fr] lg:gap-16">
@@ -318,7 +318,7 @@ export default function HomePage() {
                   {STACK_ROWS.map((row, idx) => (
                     <div
                       key={row.area}
-                      className={`grid items-center gap-2 px-6 py-4 transition-colors duration-150 hover:bg-[var(--color-bg-subtle)]/60 md:grid-cols-[15rem_1fr_8rem] md:gap-8 ${
+                      className={`grid items-center gap-2 px-6 py-4 transition-colors duration-150 hover:bg-[color-mix(in_srgb,var(--color-bg-subtle)_60%,transparent)] md:grid-cols-[15rem_1fr_8rem] md:gap-8 ${
                         idx > 0 ? 'border-t border-[var(--color-border)]' : ''
                       }`}
                     >
@@ -359,7 +359,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="pressable inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-medium text-white hover:bg-[var(--color-accent-hover)]"
+                    className="pressable inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-medium text-[var(--color-on-accent)] hover:bg-[var(--color-accent-hover)]"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     <span>Enviar e-mail</span>

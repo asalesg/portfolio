@@ -60,7 +60,9 @@ export function CopyEmailButton({ email, variant = 'default' }: CopyEmailButtonP
       </span>
 
       <span
-        className={`col-start-1 row-start-1 inline-flex items-center gap-2 text-[var(--color-accent)] transition-[opacity,filter,transform] duration-200 ${
+        className={`col-start-1 row-start-1 inline-flex items-center gap-2 transition-[opacity,filter,transform] duration-200 ${
+          variant === 'contrast' ? 'text-emerald-300' : 'text-[var(--color-accent)]'
+        } ${
           copied
             ? 'scale-100 opacity-100 blur-0'
             : 'pointer-events-none scale-95 opacity-0 blur-[2px]'

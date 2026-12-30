@@ -185,7 +185,7 @@ export function BeyondNavbar({ atmosphere, onAtmosphereChange }: BeyondNavbarPro
                           ? { duration: 0.1 }
                           : { type: 'spring', stiffness: 380, damping: 30 }
                       }
-                      className="absolute inset-0 -z-10 rounded-lg bg-[var(--beyond-accent-soft)] border border-[var(--beyond-accent)]"
+                      className="absolute inset-0 rounded-lg bg-[var(--beyond-accent-soft)] border border-[var(--beyond-accent)]"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5">

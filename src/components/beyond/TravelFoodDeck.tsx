@@ -253,6 +253,7 @@ export function TravelFoodDeck() {
   const [exitDirection, setExitDirection] = useState<1 | -1>(1);
 
   const swipeStartXRef = useRef<number | null>(null);
+  const didSwipeRef = useRef(false);
 
   const counts = useMemo(() => {
     const map: Record<CategoryFilter, number> = {
@@ -372,6 +373,7 @@ export function TravelFoodDeck() {
 
   const handleCoverflowPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     swipeStartXRef.current = e.clientX;
+    didSwipeRef.current = false;
   };
 
   const handleCoverflowPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -379,6 +381,7 @@ export function TravelFoodDeck() {
     const deltaX = e.clientX - swipeStartXRef.current;
     swipeStartXRef.current = null;
     if (Math.abs(deltaX) > 48) {
+      didSwipeRef.current = true;
       if (deltaX < 0) goNext();
       else goPrev();
     }
@@ -662,7 +665,7 @@ export function TravelFoodDeck() {
                 onPointerDown={handleCoverflowPointerDown}
                 onPointerUp={handleCoverflowPointerUp}
                 style={{ perspective: '1200px' }}
-                className="relative flex h-[380px] w-full select-none items-center justify-center overflow-hidden sm:h-[440px]"
+                className="relative flex h-[380px] w-full touch-pan-y select-none items-center justify-center overflow-hidden sm:h-[440px]"
               >
                 <div
                   style={{ transformStyle: 'preserve-3d' }}
@@ -703,6 +706,11 @@ export function TravelFoodDeck() {
                         key={item.id}
                         type="button"
                         onClick={() => {
+                          // Um arraste também dispara click no card; não avançar duas vezes.
+                          if (didSwipeRef.current) {
+                            didSwipeRef.current = false;
+                            return;
+                          }
                           if (!isCenter) {
                             setExitDirection(offset > 0 ? 1 : -1);
                             setActiveIndex(targetIndex);

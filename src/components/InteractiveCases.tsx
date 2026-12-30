@@ -78,7 +78,7 @@ function CaseCard({ item, panoramic = false }: { item: CaseStudyItem; panoramic?
                     translate="no"
                     className={`pressable cursor-pointer whitespace-nowrap rounded-lg border px-3 py-1.5 font-mono-label text-xs ${
                       isSelected
-                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] font-medium text-white shadow-sm'
+                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] font-medium text-[var(--color-on-accent)] shadow-sm'
                         : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-accent)]'
                     }`}
                   >
@@ -149,7 +149,7 @@ function CaseCard({ item, panoramic = false }: { item: CaseStudyItem; panoramic?
                     translate="no"
                     className={`pressable cursor-pointer whitespace-nowrap rounded-md border px-2.5 py-1 font-mono-label text-[11px] ${
                       isSelected
-                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] font-medium text-white'
+                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] font-medium text-[var(--color-on-accent)]'
                         : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-accent)]'
                     }`}
                   >

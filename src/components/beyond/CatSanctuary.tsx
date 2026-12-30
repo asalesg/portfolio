@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ChevronLeft,
@@ -10,6 +10,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { useModal } from '@/components/useModal';
 import { CAT_PHOTOS, type CatId, type CatPhoto } from '@/data/beyondCode';
 
 const FILTERS: { id: CatId; label: string }[] = [
@@ -106,6 +107,7 @@ export function CatSanctuary() {
   const [activeId, setActiveId] = useState<string>(CAT_PHOTOS[0]?.id ?? '');
   const [pets, setPets] = useState<Record<string, number>>({});
   const [lightboxId, setLightboxId] = useState<string | null>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -168,19 +170,15 @@ export function CatSanctuary() {
 
   useEffect(() => {
     if (!lightboxPhoto) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxId(null);
-      else if (e.key === 'ArrowLeft') goPrevLightbox();
+      if (e.key === 'ArrowLeft') goPrevLightbox();
       else if (e.key === 'ArrowRight') goNextLightbox();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxPhoto, goPrevLightbox, goNextLightbox]);
+
+  useModal(Boolean(lightboxPhoto), () => setLightboxId(null), lightboxRef);
 
   const totalPets = useMemo(
     () => Object.values(pets).reduce((acc, n) => acc + n, 0),
@@ -265,7 +263,7 @@ export function CatSanctuary() {
             <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--beyond-accent)]">
               <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
               <span>
-                {totalPets} {totalPets === 1 ? 'carinho recebido' : 'carinhos recebidos'} nesta sessão
+                {totalPets} {totalPets === 1 ? 'carinho recebido' : 'carinhos recebidos'} até agora
               </span>
             </p>
           )}
@@ -291,6 +289,7 @@ export function CatSanctuary() {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   if (isExpanded) setLightboxId(photo.id);
@@ -358,6 +357,7 @@ export function CatSanctuary() {
 
               {/* Expanded Editorial Overlay */}
               <div
+                inert={!isExpanded}
                 style={{
                   opacity: isExpanded ? 1 : 0,
                   transform: isExpanded ? 'translateY(0)' : 'translateY(12px)',
@@ -431,6 +431,7 @@ export function CatSanctuary() {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   setLightboxId(activePhoto.id);
@@ -543,6 +544,7 @@ export function CatSanctuary() {
             className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 sm:p-6"
           >
             <motion.div
+              ref={lightboxRef}
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}

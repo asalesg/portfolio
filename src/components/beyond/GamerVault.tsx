@@ -250,7 +250,7 @@ function SonicEasterEgg({ reducedMotion }: { reducedMotion: boolean }) {
                 }}
                 style={{ left: `${ring.x}%`, top: `${ring.y}%` }}
                 aria-label="Coletar anel dourado do Sonic"
-                className="group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="group absolute -ml-[22px] -mt-[22px] cursor-pointer rounded-full p-1 focus-visible:ring-2 focus-visible:ring-amber-300"
               >
                 <span className="block h-9 w-9 rounded-full border-[5px] border-amber-300 bg-transparent shadow-[0_0_18px_rgba(251,191,36,0.85),inset_0_0_8px_rgba(251,191,36,0.75)] transition-transform group-hover:scale-125" />
               </motion.button>
@@ -267,8 +267,8 @@ function SonicEasterEgg({ reducedMotion }: { reducedMotion: boolean }) {
               animate={{ opacity: 0, scale: 1.9, y: -18 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45, ease: 'easeOut' }}
-              style={{ left: `${burst.x}%`, top: `${burst.y}%` }}
-              className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${burst.x}%`, top: `${burst.y}%`, x: '-50%' }}
+              className="pointer-events-none absolute -mt-2.5"
               aria-hidden="true"
             >
               <span className="font-mono-label flex items-center gap-0.5 text-sm font-bold text-amber-200 drop-shadow-[0_0_10px_rgba(251,191,36,0.95)]">
@@ -423,10 +423,12 @@ function DiabloEasterEgg({ reducedMotion }: { reducedMotion: boolean }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             style={{
+              x: '-50%',
+              y: '-50%',
               background:
                 'radial-gradient(circle, rgba(249,115,22,0.42) 0%, rgba(220,38,38,0.18) 55%, transparent 75%)',
             }}
-            className="pointer-events-none absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-orange-400 shadow-[0_0_50px_rgba(239,68,68,0.85)]"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-28 w-28 rounded-full border-2 border-orange-400 shadow-[0_0_50px_rgba(239,68,68,0.85)]"
             aria-hidden="true"
           />
         )}
@@ -525,8 +527,8 @@ function WitcherEasterEgg({
             animate={{ opacity: 0, scale: 2.3 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.55, ease: 'easeOut' }}
-            style={{ color: activeSign.color }}
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            style={{ color: activeSign.color, x: '-50%', y: '-50%' }}
+            className="pointer-events-none absolute left-1/2 top-1/2"
             aria-hidden="true"
           >
             <svg viewBox="0 0 24 24" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.6">

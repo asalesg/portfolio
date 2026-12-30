@@ -37,6 +37,17 @@
   --beyond-glow: oklch(0.72 0.16 62 / 0.28);
   --beyond-scan-dot: oklch(0.62 0.165 55 / 0.22);
 
+  /* Os componentes compartilhados com a home seguem a atmosfera, não o tema do site */
+  --color-bg: var(--beyond-bg);
+  --color-bg-subtle: var(--beyond-bg-elevated);
+  --color-surface: var(--beyond-surface);
+  --color-border: var(--beyond-border);
+  --color-border-strong: var(--beyond-border-strong);
+  --color-text: var(--beyond-text);
+  --color-muted: var(--beyond-muted);
+  --color-accent: var(--beyond-accent);
+  --color-accent-soft: var(--beyond-accent-soft);
+
   background-color: var(--beyond-bg);
   color: var(--beyond-text);
   transition:

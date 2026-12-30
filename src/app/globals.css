@@ -17,6 +17,7 @@
   --color-accent: #1A6B5A;
   --color-accent-hover: #135446;
   --color-accent-soft: #E3EFEA;
+  --color-on-accent: #FFFFFF;
   --color-contrast-bg: #161819;
   --color-contrast-surface: #202325;
   --color-contrast-border: rgba(255, 255, 255, 0.11);
@@ -49,6 +50,7 @@
   --color-accent: #34D399;
   --color-accent-hover: #6EE7B7;
   --color-accent-soft: rgba(52, 211, 153, 0.14);
+  --color-on-accent: #0B1210;
   --color-contrast-bg: #1A1E20;
   --color-contrast-surface: #22272A;
   --color-contrast-border: rgba(255, 255, 255, 0.1);
@@ -338,7 +340,7 @@ h3 {
 .reveal-block {
   opacity: 0;
   transform: translateY(20px);
-  clip-path: inset(0 0 12% 0);
+  clip-path: inset(-60px -60px 12% -60px);
   transition:
     opacity 620ms var(--ease-out),
     transform 680ms var(--ease-out),
@@ -348,7 +350,8 @@ h3 {
 .reveal-block[data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
-  clip-path: inset(0 0 0 0);
+  /* margem negativa: o recorte não pode cortar a sombra dos cards */
+  clip-path: inset(-60px);
 }
 
 @media (prefers-reduced-motion: reduce) {

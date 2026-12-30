@@ -15,7 +15,7 @@ export function KineticMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="marquee-shell overflow-hidden border-y border-[var(--color-border)] bg-[var(--color-surface)]/55 py-3.5"
+      className="marquee-shell overflow-hidden border-y border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_55%,transparent)] py-3.5"
     >
       <div className="marquee-track flex items-center">
         {[0, 1].map((loop) => (
