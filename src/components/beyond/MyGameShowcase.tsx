@@ -139,6 +139,45 @@ export function MyGameShowcase() {
             />
           </div>
         </div>
+
+        {/* Game systems, each with a real in-game screen */}
+        <div className="relative z-10 mt-12 border-t border-white/10 pt-9 sm:mt-14 sm:pt-10">
+          <h3 className="font-syne text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Muito além das 10 fases
+          </h3>
+          <p className="mt-2 max-w-2xl text-sm leading-7 text-white/75 sm:text-[15px]">
+            {MY_GAME.featuresIntro}
+          </p>
+
+          <ul className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
+            {MY_GAME.features.map((feature) => (
+              <li key={feature.id} className="flex min-w-0 flex-col">
+                <img
+                  src={feature.image}
+                  alt={feature.imageAlt}
+                  width={716}
+                  height={790}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[716/790] w-full rounded-2xl border border-white/15 object-cover object-top"
+                />
+                <h4 className="font-syne mt-4 text-lg font-bold text-white">{feature.title}</h4>
+                <p className="mt-1.5 text-sm leading-6 text-white/75">{feature.description}</p>
+              </li>
+            ))}
+          </ul>
+
+          <dl className="mt-10 grid gap-x-8 gap-y-5 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+            {MY_GAME.extras.map((extra) => (
+              <div key={extra.title}>
+                <dt style={{ color: accent }} className="font-syne text-base font-bold">
+                  {extra.title}
+                </dt>
+                <dd className="mt-1 text-sm leading-6 text-white/75">{extra.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

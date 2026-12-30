@@ -135,6 +135,14 @@ export interface MyGameHero {
   photo: string;
 }
 
+export interface MyGameFeature {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+}
+
 export interface MyGameData {
   title: string;
   url: string;
@@ -145,6 +153,11 @@ export interface MyGameData {
   stack: string[];
   heroes: MyGameHero[];
   screenshots: { home: string; gameplay: string };
+  featuresIntro: string;
+  /** Main systems, each illustrated with a real in-game screen. */
+  features: MyGameFeature[];
+  /** Everything else worth mentioning, shown as a compact list. */
+  extras: { title: string; description: string }[];
 }
 
 export interface AnimeItem {
@@ -887,6 +900,74 @@ export const MY_GAME: MyGameData = {
     home: `${IMG}/jogo/tela-inicial.webp`,
     gameplay: `${IMG}/jogo/gameplay-luke.webp`,
   },
+  featuresIntro:
+    'A campanha é só o começo. O jogo tem progressão entre as partidas, um modo mais difícil e motivos para voltar todo dia.',
+  features: [
+    {
+      id: 'hard',
+      title: 'Modo Hard',
+      description:
+        'Vencer a fase 10 abre as dez fases de novo, com hordas maiores, inimigos mais resistentes e mini-chefes em dupla. Dá para somar até 4 maldições: cada uma complica a partida e aumenta o prêmio.',
+      image: `${IMG}/jogo/modo-hard.webp`,
+      imageAlt: 'Tela do Modo Hard, com a fase escolhida e os quatro pactos de maldição',
+    },
+    {
+      id: 'shop',
+      title: 'Lojinha de petiscos',
+      description:
+        'Os petiscos ganhos nas partidas compram 11 melhorias permanentes, baús e bônus para a próxima rodada. A Forja Real só abre depois da fase 5 e tem até Nove Vidas, que revive o gatinho.',
+      image: `${IMG}/jogo/loja.webp`,
+      imageAlt: 'Loja de Petiscos aberta na Forja Real, com melhorias permanentes e preços',
+    },
+    {
+      id: 'gear',
+      title: 'Equipamentos e fusão',
+      description:
+        'São 12 peças entre coleiras, armaduras, anéis e chapéus, em 5 raridades. Juntar três iguais cria uma peça mais rara, até chegar à lendária.',
+      image: `${IMG}/jogo/equipamentos.webp`,
+      imageAlt: 'Inventário com peças equipadas, bônus ativos e o botão de fundir três peças iguais',
+    },
+    {
+      id: 'patrol',
+      title: 'Patrulha Felina',
+      description:
+        'Com o jogo fechado, os gatinhos continuam juntando petiscos por até 12 horas e trazem uma peça de equipamento a cada 3. Quanto mais fases vencidas, mais eles rendem.',
+      image: `${IMG}/jogo/patrulha.webp`,
+      imageAlt: 'Patrulha Felina com o tempo acumulado e os petiscos prontos para recolher',
+    },
+  ],
+  extras: [
+    {
+      title: 'Desafio diário',
+      description:
+        'Uma partida de 3 minutos com fase e regra que mudam com a data, e prêmio uma vez por dia.',
+    },
+    {
+      title: 'Álbum Real',
+      description:
+        '37 cartas de heróis, monstros e armas evoluídas. Cada descoberta conta uma história e vale petiscos.',
+    },
+    {
+      title: 'Modo infinito',
+      description:
+        'Depois de vencer o chefe, dá para continuar na mesma partida enquanto a horda só cresce.',
+    },
+    {
+      title: '15 armas que evoluem',
+      description:
+        'No nível 5 elas mudam de forma: o Peixe-Bumerangue, por exemplo, vira Tubarão Astral.',
+    },
+    {
+      title: '4 guardiões',
+      description:
+        'Trovão, Sombra, Solar e Astral. Combinar poderes do mesmo guardião libera bônus extras.',
+    },
+    {
+      title: 'Dash e caixotes',
+      description:
+        'Uma arrancada para escapar do cerco e caixotes com ímã, cura e um sino que limpa a tela.',
+    },
+  ],
 };
 
 export const ANIME_LIST: AnimeItem[] = [
