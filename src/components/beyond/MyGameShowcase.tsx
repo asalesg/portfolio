@@ -142,6 +142,19 @@ export function MyGameShowcase() {
           </div>
         </div>
 
+        {/* What the trio stands for */}
+        <div className="relative z-10 mt-12 border-t border-white/10 pt-9 sm:mt-14 sm:pt-10">
+          <h3 className="font-syne text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            {MY_GAME.heroesMeaning.title}
+          </h3>
+          <p className="mt-3 max-w-3xl text-base leading-8 text-white/85 sm:text-lg sm:leading-9">
+            {MY_GAME.heroesMeaning.text}
+          </p>
+          <p className="font-syne mt-3 text-lg font-bold leading-8 text-[#7DD3FC] sm:text-xl">
+            {MY_GAME.heroesMeaning.closing}
+          </p>
+        </div>
+
         {/* Game systems, each with a real in-game screen */}
         <div className="relative z-10 mt-12 border-t border-white/10 pt-9 sm:mt-14 sm:pt-10">
           <h3 className="font-syne text-2xl font-bold tracking-tight text-white sm:text-3xl">

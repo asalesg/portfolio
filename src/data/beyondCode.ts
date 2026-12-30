@@ -149,6 +149,8 @@ export interface MyGameData {
   accent: string;
   description: string;
   heroesNote: string;
+  /** Why the legendary trio is so strong, in André's own voice. */
+  heroesMeaning: { title: string; text: string; closing: string };
   highlights: string[];
   stack: string[];
   heroes: MyGameHero[];
@@ -861,6 +863,11 @@ export const MY_GAME: MyGameData = {
     'Fiz um roguelite de sobrevivência em pixel art 16-bit: hordas chegando de todo lado, poderes que se combinam a cada nível e chefes únicos para dar uma gameplay muito louca. Roda no navegador, pensei nele para o celular e ele não para de crescer.',
   heroesNote:
     'Luke, Anakin e Léia viraram os heróis lendários do jogo. Para liberar o trio, só zerando a campanha.',
+  heroesMeaning: {
+    title: 'Por que o trio é tão forte?',
+    text: 'Jogar com o trio lendário deixa qualquer modo ultra fácil, e é de propósito: é uma representação direta da minha vida. Mesmo quando ela está difícil, quem me acalma, me acolhe e me dá forças são Luke, Anakin e Léia.',
+    closing: 'Os três. Até a Léia, que já partiu.',
+  },
   // No counts here on purpose: the game keeps growing.
   highlights: [
     'Diversos heróis, e sempre chegando mais',
