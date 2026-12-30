@@ -794,7 +794,7 @@ export function GamerVault() {
       id="games"
       aria-labelledby="gamer-vault-heading"
       onKeyDown={handleKeyDown}
-      tabIndex={0}
+      tabIndex={-1}
       className="mx-auto max-w-7xl px-4 py-10 outline-none sm:px-6 sm:py-12 lg:px-20 lg:py-12"
     >
       <div

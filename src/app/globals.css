@@ -124,7 +124,8 @@ h3 {
   text-wrap: balance;
 }
 
-:where(a:any-link, button, [tabindex]):focus-visible {
+/* tabindex="-1" areas only get focus from links such as #games, so they show no ring. */
+:where(a:any-link, button, [tabindex]:not([tabindex='-1'])):focus-visible {
   outline: 2.5px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 8px;

@@ -394,10 +394,10 @@ export function TravelFoodDeck() {
       id="viagens"
       aria-labelledby="travel-food-heading"
       onKeyDown={handleKeyDown}
-      tabIndex={0}
+      tabIndex={-1}
       className="mx-auto max-w-7xl px-4 py-10 outline-none sm:px-6 sm:py-12 lg:px-20 lg:py-12"
     >
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#121316] p-4 text-white shadow-2xl focus-within:ring-2 focus-within:ring-[var(--beyond-accent,#f59e0b)] sm:p-8 lg:p-10">
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#121316] p-4 text-white shadow-2xl sm:p-8 lg:p-10">
       {/* Header + Mode Switcher */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
