@@ -149,7 +149,7 @@ export interface MyGameData {
   accent: string;
   description: string;
   heroesNote: string;
-  stats: { value: string; label: string }[];
+  highlights: string[];
   stack: string[];
   heroes: MyGameHero[];
   screenshots: { home: string; gameplay: string };
@@ -858,13 +858,14 @@ export const MY_GAME: MyGameData = {
   url: 'https://jogogatinhos.vercel.app/',
   accent: '#34D399',
   description:
-    'Um roguelite de sobrevivência em pixel art 16-bit: hordas chegando de todo lado, poderes que se combinam a cada nível e um chefe diferente no fim de cada fase. Roda no navegador e foi pensado para o celular.',
+    'Fiz um roguelite de sobrevivência em pixel art 16-bit: hordas chegando de todo lado, poderes que se combinam a cada nível e chefes únicos para dar uma gameplay muito louca. Roda no navegador, pensei nele para o celular e ele não para de crescer.',
   heroesNote:
-    'Luke, Anakin e Léia viraram os heróis lendários do jogo. Para liberar o trio, é preciso vencer a fase 10.',
-  stats: [
-    { value: '7', label: 'gatinhos heróis' },
-    { value: '10', label: 'fases' },
-    { value: '10', label: 'chefes únicos' },
+    'Luke, Anakin e Léia viraram os heróis lendários do jogo. Para liberar o trio, só zerando a campanha.',
+  // No counts here on purpose: the game keeps growing.
+  highlights: [
+    'Diversos heróis, e sempre chegando mais',
+    'Diversas fases viciantes',
+    'Chefes únicos',
   ],
   stack: ['Phaser 3', 'React', 'TypeScript', 'PWA'],
   heroes: [
@@ -901,13 +902,13 @@ export const MY_GAME: MyGameData = {
     gameplay: `${IMG}/jogo/gameplay-luke.webp`,
   },
   featuresIntro:
-    'A campanha é só o começo. O jogo tem progressão entre as partidas, um modo mais difícil e motivos para voltar todo dia.',
+    'A campanha é só o começo. Coloquei um modo mais difícil, uma lojinha e vários motivos para você voltar todo dia.',
   features: [
     {
       id: 'hard',
       title: 'Modo Hard',
       description:
-        'Vencer a fase 10 abre as dez fases de novo, com hordas maiores, inimigos mais resistentes e mini-chefes em dupla. Dá para somar até 4 maldições: cada uma complica a partida e aumenta o prêmio.',
+        'Zerou a campanha? Agora encara tudo de novo, com hordas maiores, inimigos mais resistentes e mini-chefes em dupla. Dá para somar até 4 maldições: cada uma complica a partida e aumenta o prêmio.',
       image: `${IMG}/jogo/modo-hard.webp`,
       imageAlt: 'Tela do Modo Hard, com a fase escolhida e os quatro pactos de maldição',
     },
@@ -915,7 +916,7 @@ export const MY_GAME: MyGameData = {
       id: 'shop',
       title: 'Lojinha de petiscos',
       description:
-        'Os petiscos ganhos nas partidas compram 11 melhorias permanentes, baús e bônus para a próxima rodada. A Forja Real só abre depois da fase 5 e tem até Nove Vidas, que revive o gatinho.',
+        'Os petiscos ganhos nas partidas compram melhorias permanentes, baús e bônus para a próxima rodada. A Forja Real abre no meio da campanha e tem até Nove Vidas, que revive o gatinho.',
       image: `${IMG}/jogo/loja.webp`,
       imageAlt: 'Loja de Petiscos aberta na Forja Real, com melhorias permanentes e preços',
     },
@@ -923,7 +924,7 @@ export const MY_GAME: MyGameData = {
       id: 'gear',
       title: 'Equipamentos e fusão',
       description:
-        'São 12 peças entre coleiras, armaduras, anéis e chapéus, em 5 raridades. Juntar três iguais cria uma peça mais rara, até chegar à lendária.',
+        'Tem coleira, armadura, anel e chapéu, do comum ao lendário. Juntou três peças iguais, elas viram uma mais rara.',
       image: `${IMG}/jogo/equipamentos.webp`,
       imageAlt: 'Inventário com peças equipadas, bônus ativos e o botão de fundir três peças iguais',
     },
@@ -945,7 +946,7 @@ export const MY_GAME: MyGameData = {
     {
       title: 'Álbum Real',
       description:
-        '37 cartas de heróis, monstros e armas evoluídas. Cada descoberta conta uma história e vale petiscos.',
+        'Uma coleção de cartas com heróis, monstros e armas evoluídas. Cada descoberta tem sua história e vale petiscos.',
     },
     {
       title: 'Modo infinito',
@@ -953,12 +954,12 @@ export const MY_GAME: MyGameData = {
         'Depois de vencer o chefe, dá para continuar na mesma partida enquanto a horda só cresce.',
     },
     {
-      title: '15 armas que evoluem',
+      title: 'Armas que evoluem',
       description:
         'No nível 5 elas mudam de forma: o Peixe-Bumerangue, por exemplo, vira Tubarão Astral.',
     },
     {
-      title: '4 guardiões',
+      title: 'Guardiões',
       description:
         'Trovão, Sombra, Solar e Astral. Combinar poderes do mesmo guardião libera bônus extras.',
     },

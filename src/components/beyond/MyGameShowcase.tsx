@@ -1,4 +1,4 @@
-import { ArrowUpRight, Crown, Gamepad2, Play } from 'lucide-react';
+import { ArrowUpRight, Crown, Gamepad2, PawPrint, Play } from 'lucide-react';
 import { MY_GAME } from '@/data/beyondCode';
 
 export function MyGameShowcase() {
@@ -42,19 +42,21 @@ export function MyGameShowcase() {
               {MY_GAME.description}
             </p>
 
-            <dl className="mt-5 grid grid-cols-3 gap-2 sm:flex sm:gap-8">
-              {MY_GAME.stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
-                  <dt className="order-2 text-xs text-white/65">{stat.label}</dt>
-                  <dd
+            <ul className="mt-5 flex flex-col gap-2">
+              {MY_GAME.highlights.map((highlight) => (
+                <li
+                  key={highlight}
+                  className="font-syne flex items-start gap-2.5 text-base font-bold leading-6 text-white"
+                >
+                  <PawPrint
                     style={{ color: accent }}
-                    className="font-syne order-1 text-2xl font-bold tabular-nums"
-                  >
-                    {stat.value}
-                  </dd>
-                </div>
+                    className="mt-1 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{highlight}</span>
+                </li>
               ))}
-            </dl>
+            </ul>
 
             {/* Real cats next to their in-game versions */}
             <p className="mt-6 flex items-start gap-2 text-sm leading-6 text-white/75">
@@ -143,7 +145,7 @@ export function MyGameShowcase() {
         {/* Game systems, each with a real in-game screen */}
         <div className="relative z-10 mt-12 border-t border-white/10 pt-9 sm:mt-14 sm:pt-10">
           <h3 className="font-syne text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Muito além das 10 fases
+            Muito além da campanha
           </h3>
           <p className="mt-2 max-w-2xl text-sm leading-7 text-white/75 sm:text-[15px]">
             {MY_GAME.featuresIntro}
