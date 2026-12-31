@@ -7,7 +7,6 @@ import {
   Clapperboard,
   Cpu,
   Film,
-  Play,
   Sparkles,
   Star,
   TrendingUp,
@@ -23,6 +22,7 @@ import {
   YOUTUBE_CHANNELS,
   type AnimeItem,
   type RomComItem,
+  type YouTubeChannel,
 } from '@/data/beyondCode';
 
 // Id fixo: com useId dentro de next/dynamic, servidor e cliente geravam ids diferentes.
@@ -105,6 +105,35 @@ const PLATFORM_COLORS: Record<NonNullable<AnimeItem['platform']>, string> = {
 
 function hasEasterEgg(anime: AnimeItem): boolean {
   return Boolean(anime.easterEggImage) || anime.id.includes('naruto');
+}
+
+function ChannelAvatar({ channel }: { channel: YouTubeChannel }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <span
+        className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
+        style={{ backgroundColor: channel.accent }}
+      >
+        <Youtube className="h-5 w-5" aria-hidden="true" />
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={channel.avatar}
+      alt={`Foto de perfil do canal ${channel.name}`}
+      width={48}
+      height={48}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className="h-12 w-12 shrink-0 rounded-full object-cover shadow-sm"
+      style={{ boxShadow: `0 0 0 2px ${channel.accent}` }}
+    />
+  );
 }
 
 export function StreamingShelf() {
@@ -424,7 +453,7 @@ export function StreamingShelf() {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="grid gap-6 lg:grid-cols-[1.2fr_1fr]"
+              className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start"
             >
               {/* Group 1: Tech & Hardware */}
               <div className="flex flex-col gap-4 rounded-3xl border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-subtle)_70%,transparent)] p-5 sm:p-6">
@@ -459,12 +488,7 @@ export function StreamingShelf() {
                     >
                       <div className="relative z-10 flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <span
-                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
-                            style={{ backgroundColor: channel.accent }}
-                          >
-                            <Youtube className="h-5 w-5" aria-hidden="true" />
-                          </span>
+                          <ChannelAvatar channel={channel} />
                           <div>
                             <h4 className="font-display text-lg font-semibold text-[var(--color-text)]">
                               {channel.name}
@@ -480,6 +504,12 @@ export function StreamingShelf() {
                       </div>
                       <p className="relative z-10 text-sm leading-6 text-[var(--color-muted)]">
                         {channel.description}
+                      </p>
+                      <p className="relative z-10 border-t border-[var(--color-border)] pt-3 text-xs leading-5 text-[var(--color-muted)]">
+                        <span className="font-mono-label mr-1.5 tracking-wider uppercase text-[var(--color-accent)]">
+                          Por que assisto
+                        </span>
+                        {channel.whyIWatch}
                       </p>
                     </a>
                   ))}
@@ -507,7 +537,7 @@ export function StreamingShelf() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col gap-3.5">
+                <div className="flex flex-col gap-3.5">
                   {financeChannels.map((channel) => (
                     <a
                       key={channel.id}
@@ -515,16 +545,11 @@ export function StreamingShelf() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onPointerMove={handleSpotlightMove}
-                      className="spotlight-card group relative flex flex-1 flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[var(--color-contrast-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
+                      className="spotlight-card group relative flex flex-col gap-3 rounded-2xl border border-white/10 bg-[var(--color-contrast-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
                     >
                       <div className="relative z-10 flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <span
-                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
-                            style={{ backgroundColor: channel.accent }}
-                          >
-                            <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                          </span>
+                          <ChannelAvatar channel={channel} />
                           <div>
                             <h4 className="font-display text-lg font-semibold text-white">
                               {channel.name}
@@ -540,6 +565,12 @@ export function StreamingShelf() {
                       </div>
                       <p className="relative z-10 text-sm leading-6 text-[var(--color-contrast-muted)]">
                         {channel.description}
+                      </p>
+                      <p className="relative z-10 border-t border-white/10 pt-3 text-xs leading-5 text-[var(--color-contrast-muted)]">
+                        <span className="font-mono-label mr-1.5 tracking-wider uppercase text-emerald-300">
+                          Por que assisto
+                        </span>
+                        {channel.whyIWatch}
                       </p>
                     </a>
                   ))}

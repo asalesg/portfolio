@@ -209,6 +209,8 @@ export interface YouTubeChannel {
   handle: string;
   url: string;
   description: string;
+  /** Foto de perfil pública do canal. */
+  avatar: string;
   whyIWatch: string;
   accent: string;
 }
@@ -1590,6 +1592,7 @@ export const ROMCOM_LIST: RomComItem[] = [
 export const YOUTUBE_CHANNELS: YouTubeChannel[] = [
   {
     id: 'adrenaline',
+    avatar: `${IMG}/canais/adrenaline.webp`,
     name: 'Adrenaline',
     category: 'Tech & Hardware',
     handle: '@Adrenaline',
@@ -1600,6 +1603,7 @@ export const YOUTUBE_CHANNELS: YouTubeChannel[] = [
   },
   {
     id: 'mw-informatica',
+    avatar: `${IMG}/canais/mw-informatica.webp`,
     name: 'MW Informática',
     category: 'Tech & Hardware',
     handle: '@MWInformatica',
@@ -1610,6 +1614,7 @@ export const YOUTUBE_CHANNELS: YouTubeChannel[] = [
   },
   {
     id: 'diolinux',
+    avatar: `${IMG}/canais/diolinux.webp`,
     name: 'Diolinux',
     category: 'Tech & Hardware',
     handle: '@Diolinux',
@@ -1620,6 +1625,7 @@ export const YOUTUBE_CHANNELS: YouTubeChannel[] = [
   },
   {
     id: 'jose-kobori',
+    avatar: `${IMG}/canais/jose-kobori.webp`,
     name: 'José Kobori',
     category: 'Economia & Finanças',
     handle: '@JoseKoboriOficial',
@@ -1630,6 +1636,7 @@ export const YOUTUBE_CHANNELS: YouTubeChannel[] = [
   },
   {
     id: 'clube-dos-dividendos',
+    avatar: `${IMG}/canais/clube-dos-dividendos.webp`,
     name: 'Clube dos Dividendos',
     category: 'Economia & Finanças',
     handle: '@ClubedosDividendos',
