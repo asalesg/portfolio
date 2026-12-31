@@ -20,6 +20,7 @@ import {
   LOLLA_HIGHLIGHTS,
   VINYL_ALBUMS,
 } from '@/data/beyondCode';
+import { posterThumb } from '@/components/beyond/PosterDeck';
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -240,7 +241,7 @@ export function VinylTurntable() {
             </h2>
             <p className="text-sm leading-6 text-white/70 sm:text-base sm:leading-7">
               Escolha um disco na caixa de vinis, coloque na vitrola e dê play para ouvir um trecho
-              real de cada álbum.
+              real. Tem os álbuns de sempre e as músicas que mais ouvi no ano.
             </p>
           </div>
 
@@ -254,7 +255,7 @@ export function VinylTurntable() {
 
         {/* Main Stage: Left = Live Turntable, Right = Record-Store Crate Carousel */}
         <div className="relative z-10 mt-8 grid items-stretch gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12">
-          {/* LEFT: Live Interactive Turntable + Audio Deck (strictly locked height across all 7 albums) */}
+          {/* LEFT: Live Interactive Turntable + Audio Deck (strictly locked height across all records) */}
           <div className="flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-white/10 bg-black/35 p-4 sm:rounded-3xl sm:p-7">
             {/* Turntable Platter + Tonearm */}
             <div className="relative mx-auto flex aspect-square w-full max-w-[235px] items-center justify-center sm:max-w-[315px]">
@@ -522,7 +523,7 @@ export function VinylTurntable() {
                 </div>
               </div>
 
-              {/* Fixed 2-line height story note so all 7 albums share identical card height */}
+              {/* Fixed 2-line height story note so all records share identical card height */}
               <p className="line-clamp-2 h-[48px] text-sm leading-6 text-white/75">
                 {activeAlbum?.story}
               </p>
@@ -584,7 +585,7 @@ export function VinylTurntable() {
                     key={album.id}
                     type="button"
                     onClick={() => selectAlbum(idx)}
-                    aria-label={`Selecionar disco ${album.album} de ${album.artist}`}
+                    aria-label={`Selecionar disco ${album.displayTitle} de ${album.artist}`}
                     style={{
                       zIndex: total - forwardDist,
                       opacity,
@@ -614,7 +615,7 @@ export function VinylTurntable() {
                       {album.artwork && !failedArt[album.id] ? (
                         <img
                           src={album.artwork}
-                          alt={`Capa do vinil ${album.album} — ${album.artist}`}
+                          alt={`Capa do vinil ${album.displayTitle} — ${album.artist}`}
                           loading="lazy"
                           onError={() =>
                             setFailedArt((prev) => ({ ...prev, [album.id]: true }))
@@ -629,7 +630,7 @@ export function VinylTurntable() {
                           <Disc3 className="h-6 w-6 text-white/80" aria-hidden="true" />
                           <div>
                             <p className="font-display text-lg font-semibold text-white">
-                              {album.album}
+                              {album.displayTitle}
                             </p>
                             <p className="text-xs text-white/75">{album.artist}</p>
                           </div>
@@ -652,7 +653,7 @@ export function VinylTurntable() {
 
                       <div className="absolute inset-x-0 bottom-0 p-4">
                         <p className="font-display truncate text-lg font-semibold text-white">
-                          {album.album}
+                          {album.displayTitle}
                         </p>
                         <p className="truncate text-xs text-white/75">{album.artist}</p>
                       </div>
@@ -662,8 +663,8 @@ export function VinylTurntable() {
               })}
             </div>
 
-            {/* Quick-Pick Sleeve Strip (all 7 albums accessible in 1 click) */}
-            <div className="grid grid-cols-7 gap-2 pt-2">
+            {/* Quick-Pick Sleeve Strip (every record accessible in 1 click) */}
+            <div className="grid grid-cols-6 gap-2 pt-2 sm:grid-cols-9">
               {VINYL_ALBUMS.map((album, idx) => {
                 const isSelected = idx === activeIdx;
                 return (
@@ -671,8 +672,8 @@ export function VinylTurntable() {
                     key={album.id}
                     type="button"
                     onClick={() => selectAlbum(idx)}
-                    title={`${album.artist} — ${album.album}`}
-                    aria-label={`${album.artist} — ${album.album}`}
+                    title={`${album.artist} — ${album.displayTitle}`}
+                    aria-label={`${album.artist} — ${album.displayTitle}`}
                     aria-pressed={isSelected}
                     className={`pressable relative aspect-square cursor-pointer overflow-hidden rounded-xl border transition-all ${
                       isSelected ? 'scale-105 opacity-100' : 'border-white/15 opacity-60 hover:opacity-100'
@@ -683,11 +684,11 @@ export function VinylTurntable() {
                     }}
                   >
                     <span className="sr-only">
-                      {album.artist} — {album.album}
+                      {album.artist} — {album.displayTitle}
                     </span>
                     {album.artwork && !failedArt[album.id] ? (
                       <img
-                        src={album.artwork}
+                        src={posterThumb(album.artwork)}
                         alt=""
                         loading="lazy"
                         className="h-full w-full object-cover"
