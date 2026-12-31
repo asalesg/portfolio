@@ -711,7 +711,7 @@ export function VinylTurntable() {
         {/* Below the Turntable: Festival & Culture Badges (Lollapalooza + Carnaval & Funk RJ) */}
         <div className="relative z-10 mt-10 grid gap-5 border-t border-white/10 pt-8 md:grid-cols-2">
           {/* Lollapalooza (Indie) */}
-          <article className="flex flex-col justify-between gap-4 rounded-2xl border border-amber-300/20 bg-white/[0.04] p-6 backdrop-blur-sm">
+          <article className="flex flex-col gap-4 rounded-2xl border border-amber-300/20 bg-white/[0.04] p-6 backdrop-blur-sm">
             <div className="flex flex-col gap-1">
               <span className="font-mono-label inline-flex items-center gap-1.5 text-[11px] font-medium tracking-wider uppercase text-amber-300">
                 <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
@@ -723,10 +723,21 @@ export function VinylTurntable() {
               <p className="text-xs font-medium text-white/60">{LOLLA_HIGHLIGHTS.subtitle}</p>
             </div>
             <p className="text-sm leading-6 text-white/75">{LOLLA_HIGHLIGHTS.story}</p>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {LOLLA_HIGHLIGHTS.artists.map((artist) => (
+                <span
+                  key={artist}
+                  className="font-mono-label rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-[11px] font-medium text-amber-200"
+                >
+                  {artist}
+                </span>
+              ))}
+            </div>
           </article>
 
           {/* Carnaval & Shows de Funk no RJ */}
-          <article className="flex flex-col justify-between gap-4 rounded-2xl border border-fuchsia-300/20 bg-white/[0.04] p-6 backdrop-blur-sm">
+          <article className="flex flex-col gap-4 rounded-2xl border border-fuchsia-300/20 bg-white/[0.04] p-6 backdrop-blur-sm">
             <div className="flex flex-col gap-1">
               <span className="font-mono-label inline-flex items-center gap-1.5 text-[11px] font-medium tracking-wider uppercase text-fuchsia-300">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
