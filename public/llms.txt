@@ -1,0 +1,37 @@
+# André Sales
+
+> Portfólio de André Sales, Software Engineer Full Stack e especialista em agentes de IA, MCP e arquitetura de software, em São Paulo (SP), Brasil. Hoje atua na WeVets; antes, em Tech Architecture na XP Inc. Site em português do Brasil.
+
+André começou a carreira na Psicologia (Mackenzie) e na Análise do Comportamento (USP) antes de migrar para Engenharia de Software (FIAP e pós-graduação em Front-End). Trabalha com engenharia full-stack, plataformas de dados e agentes de IA em produção.
+
+## Páginas
+
+- [Início](https://asalesg.vercel.app/): apresentação, cases de IA e arquitetura, experiência profissional, stack técnica e contato.
+- [Além do código](https://asalesg.vercel.app/alem-do-codigo): o lado pessoal, com os gatos Luke, Anakin e Léia, viagens, games, o jogo autoral "Jornada dos Gatinhos", animes, filmes e música.
+- [Currículo (PDF)](https://asalesg.vercel.app/download/andre-sales-curriculo.pdf): currículo completo para download.
+
+## Experiência
+
+- WeVets (06/2026 – atual), Software Engineer Full Stack: referência em IA na empresa, na plataforma interna de dados e analytics (Microsoft Fabric, FastAPI, React), levando agentes e servidores MCP aos projetos.
+- XP Inc. (11/2025 – 06/2026), Tech Architecture: criação e governança do catálogo corporativo de agentes de IA e evolução do Developer Portal.
+- idwall (05/2025 – 11/2025), Technical Support Analyst PL: aplicações internas em TypeScript, Node.js e React, e integrações mobile.
+- Softtek (06/2023 – 05/2025), Software Engineer: C#, .NET, React, SQL Server e automações com Power Automate.
+
+## Cases
+
+- Servidores MCP e acesso inteligente a dados (WeVets): 22 rotas em produção com OAuth, SQL de menor privilégio e cache Redis versionado por ETL; redução de 83% no espaço de tabelas de histórico (27,6 para 4,8 GiB).
+- Agentes em paralelo e produtividade em escala (WeVets): agentes especializados no Claude Code integrados ao Azure Boards; cobertura de testes front-end de 64% para 80,8%, com gate de CI em 80%.
+- Catálogo corporativo de agentes e governança (XP Inc.): padronização arquitetural entre squads e catálogo de agentes de IA no Developer Portal interno.
+
+## Stack
+
+- Full-stack e APIs: Python, FastAPI, React, TypeScript, Next.js, Node.js, C# .NET e Express.
+- Dados e cloud: Microsoft Fabric (PySpark, Delta Lake), SQL Server, Redis, PostgreSQL, Azure e Docker.
+- GenAI, MCP e automação: servidores MCP (OAuth), agentes de IA, Claude Code, n8n, Power Automate e CI/CD.
+- Observabilidade e fluxo: Datadog, Azure Data Explorer (KQL), GCP, Azure Boards, Jira e Scrum.
+
+## Contato
+
+- [LinkedIn](https://www.linkedin.com/in/asalesg/)
+- [GitHub](https://github.com/asalesg)
+- E-mail: asalesg@gmail.com
