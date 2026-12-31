@@ -16,7 +16,7 @@ import {
   Youtube,
 } from 'lucide-react';
 import { useModal } from '@/components/useModal';
-import { PosterDeck, type PosterDeckItem } from '@/components/beyond/PosterDeck';
+import { PosterDeck, RevealText, type PosterDeckItem } from '@/components/beyond/PosterDeck';
 import {
   ANIME_LIST,
   ROMCOM_LIST,
@@ -270,7 +270,7 @@ export function StreamingShelf() {
 
                       <div>
                         <h3 className="font-display text-xl leading-tight font-semibold text-[var(--beyond-text)] sm:text-2xl">
-                          {anime.titlePt}
+                          <RevealText text={anime.titlePt} />
                         </h3>
                         {anime.titleOriginal !== anime.titlePt && (
                           <p className="font-mono-label mt-1 text-xs text-[var(--beyond-muted)]">
@@ -384,7 +384,7 @@ export function StreamingShelf() {
 
                     <div>
                       <h3 className="font-display text-xl leading-tight font-semibold text-[var(--beyond-text)] sm:text-2xl">
-                        {movie.titlePt}
+                        <RevealText text={movie.titlePt} />
                       </h3>
                       {movie.titleOriginal !== movie.titlePt && (
                         <p className="font-mono-label mt-1 text-xs text-[var(--beyond-muted)]">

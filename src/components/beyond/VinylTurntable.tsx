@@ -664,7 +664,7 @@ export function VinylTurntable() {
             </div>
 
             {/* Quick-Pick Sleeve Strip (every record accessible in 1 click) */}
-            <div className="grid grid-cols-6 gap-2 pt-2 sm:grid-cols-9">
+            <div className="grid grid-cols-8 gap-1.5 pt-2 sm:grid-cols-10 sm:gap-2">
               {VINYL_ALBUMS.map((album, idx) => {
                 const isSelected = idx === activeIdx;
                 return (
@@ -675,7 +675,7 @@ export function VinylTurntable() {
                     title={`${album.artist} — ${album.displayTitle}`}
                     aria-label={`${album.artist} — ${album.displayTitle}`}
                     aria-pressed={isSelected}
-                    className={`pressable relative aspect-square cursor-pointer overflow-hidden rounded-xl border transition-all ${
+                    className={`pressable relative aspect-square cursor-pointer overflow-hidden rounded-lg border transition-all ${
                       isSelected ? 'scale-105 opacity-100' : 'border-white/15 opacity-60 hover:opacity-100'
                     }`}
                     style={{

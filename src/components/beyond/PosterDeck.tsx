@@ -1,12 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   AnimatePresence,
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
-  useTransform,
   type PanInfo,
 } from 'motion/react';
 import { ChevronLeft, ChevronRight, Film, Shuffle } from 'lucide-react';
@@ -82,105 +82,121 @@ export function ResilientPoster({
   );
 }
 
-interface DeckCardProps {
-  item: PosterDeckItem;
-  isTop: boolean;
-  depth: number;
-  direction: 1 | -1;
-  reducedMotion: boolean;
-  onThrow: (direction: 1 | -1) => void;
+/**
+ * Título que sobe palavra por palavra de trás de uma máscara. Use dentro de um
+ * bloco que remonta a cada item (o painel do PosterDeck já faz isso).
+ */
+export function RevealText({ text }: { text: string }) {
+  const reducedMotion = Boolean(useReducedMotion());
+  if (reducedMotion) return <>{text}</>;
+  const words = text.split(' ');
+  return (
+    <>
+      {words.map((word, idx) => (
+        <span
+          key={`${word}-${idx}`}
+          className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom"
+        >
+          <motion.span
+            className="inline-block will-change-transform"
+            initial={{ y: '112%', rotate: 4 }}
+            animate={{ y: 0, rotate: 0 }}
+            transition={{ duration: 0.55, delay: 0.05 + idx * 0.045, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {word}
+            {idx < words.length - 1 ? '\u00A0' : ''}
+          </motion.span>
+        </span>
+      ))}
+    </>
+  );
 }
 
-function DeckCard({ item, isTop, depth, direction, reducedMotion, onThrow }: DeckCardProps) {
-  const x = useMotionValue(0);
-  const dragRotate = useTransform(x, [-220, 0, 220], [-12, 0, 12]);
-  const dragOpacity = useTransform(x, [-280, -170, 0, 170, 280], [0.5, 0.96, 1, 0.96, 0.5]);
+/** Quantas cartas ficam montadas de cada lado da central (a última é invisível). */
+const SIDE_CARDS = 3;
 
-  useEffect(() => {
-    if (!isTop) x.set(0);
-  }, [isTop, x]);
+interface ArcCardProps {
+  item: PosterDeckItem;
+  offset: number;
+  step: number;
+  reducedMotion: boolean;
+  onSelect: () => void;
+}
 
-  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (info.offset.x < -62 || info.velocity.x < -320) onThrow(1);
-    else if (info.offset.x > 62 || info.velocity.x > 320) onThrow(-1);
+function ArcCard({ item, offset, step, reducedMotion, onSelect }: ArcCardProps) {
+  const tiltRef = useRef<HTMLDivElement | null>(null);
+  const abs = Math.abs(offset);
+  const isCenter = offset === 0;
+
+  // Inclinação e brilho seguem o mouse direto no estilo, sem renderizar de novo.
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const el = tiltRef.current;
+    if (!el || !isCenter || reducedMotion || e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    el.style.transform = `rotateX(${((0.5 - py) * 12).toFixed(2)}deg) rotateY(${((px - 0.5) * 14).toFixed(2)}deg)`;
+    el.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+    el.style.setProperty('--glare-o', '1');
   };
 
-  // As cartas de trás aparecem à direita, como uma pilha de pôsteres.
-  const restX = depth * 16;
-  const restY = depth * 9;
-  const restScale = 1 - depth * 0.05;
-  const restRotate = reducedMotion ? 0 : depth * 2.2;
+  const resetTilt = () => {
+    const el = tiltRef.current;
+    if (!el) return;
+    el.style.transform = '';
+    el.style.setProperty('--glare-o', '0');
+  };
 
-  const variants = {
-    enter: (dir: 1 | -1) => {
-      if (reducedMotion) return { opacity: 0, x: restX, y: restY, scale: restScale };
-      if (isTop && dir === -1) {
-        return { x: -280, y: 10, rotate: -12, scale: 0.96, opacity: 0 };
-      }
-      return { x: restX + 14, y: restY + 8, rotate: restRotate, scale: restScale - 0.04, opacity: 0 };
-    },
-    center: {
-      x: restX,
-      y: restY,
-      rotate: restRotate,
-      scale: restScale,
-      opacity: isTop ? 1 : Math.max(0.5, 1 - depth * 0.22),
-    },
-    exit: (dir: 1 | -1) => {
-      if (reducedMotion) return { opacity: 0, transition: { duration: 0.14 } };
-      if (dir === 1) {
-        return {
-          x: -300,
-          y: 14,
-          rotate: -14,
-          scale: 0.94,
-          opacity: 0,
-          transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] as const },
-        };
-      }
-      return {
-        x: restX + 14,
-        y: restY + 8,
-        scale: restScale - 0.04,
-        opacity: 0,
-        transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] as const },
-      };
-    },
+  useEffect(() => {
+    if (!isCenter) resetTilt();
+  }, [isCenter]);
+
+  // Arco: as cartas laterais giram para dentro e recuam, como num carrossel curvo.
+  const target = {
+    x: offset * step * (1 - abs * 0.06),
+    z: reducedMotion ? 0 : -abs * 150,
+    rotateY: reducedMotion ? 0 : -offset * 26,
+    scale: 1 - abs * 0.09,
+    opacity: abs === 0 ? 1 : abs === 1 ? 0.9 : abs === 2 ? 0.45 : 0,
   };
 
   return (
-    <motion.article
-      custom={direction}
-      variants={variants}
-      initial="enter"
-      animate="center"
-      exit="exit"
-      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-      style={{ zIndex: 30 - depth }}
-      className="absolute inset-0 will-change-transform"
-      aria-hidden={!isTop}
+    <motion.button
+      type="button"
+      data-center={isCenter ? 'true' : undefined}
+      tabIndex={abs > 2 ? -1 : 0}
+      aria-hidden={abs > 2 ? true : undefined}
+      aria-label={isCenter ? `${item.title} (em destaque)` : `Ver ${item.title}`}
+      aria-current={isCenter ? 'true' : undefined}
+      onClick={onSelect}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
+      initial={{ ...target, opacity: 0, scale: target.scale * 0.86 }}
+      animate={target}
+      transition={
+        reducedMotion
+          ? { duration: 0.14 }
+          : { type: 'spring', stiffness: 210, damping: 27, mass: 0.9 }
+      }
+      style={{ zIndex: 10 - abs, transformStyle: 'preserve-3d', pointerEvents: abs > 2 ? 'none' : undefined }}
+      className={`absolute top-1/2 left-1/2 -mt-[150px] -ml-[100px] h-[300px] w-[200px] rounded-2xl text-left will-change-transform focus-visible:outline-none sm:-mt-[195px] sm:-ml-[130px] sm:h-[390px] sm:w-[260px] ${
+        isCenter ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+      }`}
     >
-      <motion.div
-        drag={isTop ? 'x' : false}
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.8}
-        onDragEnd={isTop ? handleDragEnd : undefined}
-        style={
-          isTop && !reducedMotion
-            ? { x, rotate: dragRotate, opacity: dragOpacity, borderColor: item.accent }
-            : isTop
-              ? { x, borderColor: item.accent }
-              : undefined
-        }
-        className={`relative h-full w-full overflow-hidden rounded-2xl border bg-[#161819] shadow-[0_18px_36px_-18px_rgba(10,12,14,0.6)] will-change-transform ${
-          isTop
-            ? 'cursor-grab touch-pan-y select-none active:cursor-grabbing'
-            : 'pointer-events-none border-white/10 select-none'
-        }`}
+      <div
+        ref={tiltRef}
+        className="relative h-full w-full overflow-hidden rounded-2xl border bg-[#161819] transition-[transform,box-shadow,border-color] duration-300 ease-out"
+        style={{
+          borderColor: isCenter ? item.accent : 'rgba(255,255,255,0.12)',
+          boxShadow: isCenter
+            ? `0 30px 60px -28px ${item.accent}, 0 18px 36px -18px rgba(10,12,14,0.7)`
+            : '0 14px 28px -18px rgba(10,12,14,0.6)',
+        }}
       >
         <ResilientPoster
           src={item.poster}
-          alt={isTop ? `Pôster de ${item.title}` : ''}
+          alt=""
           accent={item.accent}
           eager
           className="pointer-events-none select-none"
@@ -188,6 +204,16 @@ function DeckCard({ item, isTop, depth, direction, reducedMotion, onThrow }: Dec
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
+        />
+        {/* Brilho que acompanha o mouse na carta central */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 mix-blend-soft-light transition-opacity duration-300"
+          style={{
+            opacity: 'var(--glare-o, 0)',
+            background:
+              'radial-gradient(260px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,0.85), transparent 65%)',
+          }}
         />
         {item.cornerLabel && (
           <span className="font-mono-label pointer-events-none absolute top-3 left-3 rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-medium text-white">
@@ -200,8 +226,8 @@ function DeckCard({ item, isTop, depth, direction, reducedMotion, onThrow }: Dec
           </p>
           {item.caption && <p className="mt-1 truncate text-[11px] text-white/80">{item.caption}</p>}
         </div>
-      </motion.div>
-    </motion.article>
+      </div>
+    </motion.button>
   );
 }
 
@@ -214,14 +240,14 @@ interface PosterDeckProps<T extends PosterDeckItem> {
   nextLabel: string;
   /** Nome do grupo para leitores de tela, por exemplo "animes". */
   groupLabel: string;
-  /** Conteúdo do painel ao lado da pilha, para o item em destaque. */
+  /** Conteúdo do painel abaixo do carrossel, para o item em destaque. */
   children: (item: T) => ReactNode;
 }
 
 /**
- * Pilha de pôsteres no mesmo estilo do carrossel de viagens: só três cartas
- * ficam montadas por vez, a troca é por arraste, setas, botões ou miniaturas,
- * e nada depende de rolagem ou de cálculo a cada quadro.
+ * Carrossel em arco 3D. Só sete cartas ficam montadas, a troca é por estado
+ * (arraste, setas, botões, clique ou miniaturas) e cada movimento anima apenas
+ * transform e opacity com mola, sem depender de rolagem.
  */
 export function PosterDeck<T extends PosterDeckItem>({
   items,
@@ -233,11 +259,20 @@ export function PosterDeck<T extends PosterDeckItem>({
 }: PosterDeckProps<T>) {
   const reducedMotion = Boolean(useReducedMotion());
   const [deck, setDeck] = useState<T[]>(items);
-  // Posição sem limite: a volta completa entra na chave da carta, para que uma
-  // carta que ainda está saindo nunca seja reaproveitada ao reaparecer.
+  // Posição sem limite: a volta completa entra na chave da carta, para que a
+  // mesma carta possa sair por um lado e voltar pelo outro sem atravessar o palco.
   const [activeIndex, setActiveIndex] = useState(0);
-  const [generation, setGeneration] = useState(0);
-  const [direction, setDirection] = useState<1 | -1>(1);
+  const [step, setStep] = useState(190);
+  const trackX = useMotionValue(0);
+  const didPanRef = useRef(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 640px)');
+    const sync = () => setStep(query.matches ? 190 : 138);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
 
   const total = deck.length;
   const safeIndex = total > 0 ? ((activeIndex % total) + total) % total : 0;
@@ -245,30 +280,18 @@ export function PosterDeck<T extends PosterDeckItem>({
 
   const goNext = useCallback(() => {
     if (total <= 1) return;
-    setDirection(1);
     setActiveIndex((prev) => prev + 1);
   }, [total]);
 
   const goPrev = useCallback(() => {
     if (total <= 1) return;
-    setDirection(-1);
     setActiveIndex((prev) => prev - 1);
   }, [total]);
 
-  const handleThrow = useCallback(
-    (dir: 1 | -1) => {
-      if (dir === 1) goNext();
-      else goPrev();
-    },
-    [goNext, goPrev],
-  );
-
   const handleShuffle = useCallback(() => {
     if (total <= 1) return;
-    setDirection(1);
     setDeck((prev) => shuffleArray(prev));
     setActiveIndex(0);
-    setGeneration((prev) => prev + 1);
   }, [total]);
 
   const handleKeyDown = useCallback(
@@ -284,16 +307,32 @@ export function PosterDeck<T extends PosterDeckItem>({
     [goNext, goPrev],
   );
 
-  const visibleStack = useMemo(() => {
-    const count = Math.min(3, total);
-    const slice: { item: T; depth: number; key: string }[] = [];
-    for (let depth = 0; depth < count; depth += 1) {
-      const position = activeIndex + depth;
+  const handlePan = (_event: PointerEvent, info: PanInfo) => {
+    if (Math.abs(info.offset.x) > 6) didPanRef.current = true;
+    if (!reducedMotion) trackX.set(info.offset.x * 0.4);
+  };
+
+  const handlePanEnd = (_event: PointerEvent, info: PanInfo) => {
+    animate(trackX, 0, { type: 'spring', stiffness: 260, damping: 30 });
+    if (info.offset.x < -56 || info.velocity.x < -380) goNext();
+    else if (info.offset.x > 56 || info.velocity.x > 380) goPrev();
+    // O clique que vem logo depois do arraste não deve selecionar outra carta.
+    window.setTimeout(() => {
+      didPanRef.current = false;
+    }, 60);
+  };
+
+  const visibleCards = useMemo(() => {
+    if (total === 0) return [];
+    const side = Math.min(SIDE_CARDS, Math.floor((total - 1) / 2));
+    const cards: { item: T; offset: number; key: string }[] = [];
+    for (let offset = -side; offset <= side; offset += 1) {
+      const position = activeIndex + offset;
       const item = deck[((position % total) + total) % total];
-      slice.push({ item, depth, key: `${item.id}:${generation}:${Math.floor(position / total)}` });
+      cards.push({ item, offset, key: `${item.id}:${Math.floor(position / total)}` });
     }
-    return slice;
-  }, [activeIndex, deck, generation, total]);
+    return cards;
+  }, [activeIndex, deck, total]);
 
   if (!activeItem) return null;
 
@@ -303,82 +342,100 @@ export function PosterDeck<T extends PosterDeckItem>({
   return (
     <div
       role="group"
-      aria-label={`Carrossel de ${groupLabel}: arraste o pôster ou use as setas do teclado`}
+      aria-label={`Carrossel de ${groupLabel}: arraste os pôsteres ou use as setas do teclado`}
       onKeyDown={handleKeyDown}
-      className="grid w-full min-w-0 grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-12"
+      className="flex w-full min-w-0 flex-col gap-6"
     >
-      {/* Pilha de pôsteres */}
-      <div className="flex w-full min-w-0 flex-col items-center">
-        <div className="relative h-[315px] w-[210px] -translate-x-4 sm:h-[405px] sm:w-[270px]">
-          <AnimatePresence initial={false} custom={direction}>
-            {visibleStack
-              .slice()
-              .reverse()
-              .map(({ item, depth, key }) => (
-                <DeckCard
-                  key={key}
-                  item={item}
-                  isTop={depth === 0}
-                  depth={depth}
-                  direction={direction}
-                  reducedMotion={reducedMotion}
-                  onThrow={handleThrow}
-                />
-              ))}
-          </AnimatePresence>
-        </div>
-
-        <div className="mt-9 flex w-full flex-wrap items-center justify-center gap-2">
-          <button type="button" onClick={goPrev} aria-label={prevLabel} className={controlClass}>
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            Anterior
-          </button>
-          <button
-            type="button"
-            onClick={handleShuffle}
-            aria-label={`Embaralhar ${groupLabel}`}
-            className="pressable inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-2 text-xs font-semibold text-[var(--beyond-text)] sm:gap-1.5 sm:px-4"
-            style={{
-              borderColor: `${accent}73`,
-              backgroundColor: `color-mix(in srgb, ${accent} 14%, transparent)`,
-            }}
+      {/* Palco em arco */}
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-6 bottom-6 rounded-[2rem] opacity-30 transition-[background] duration-700"
+          style={{
+            background: `radial-gradient(ellipse 46% 60% at 50% 50%, ${activeItem.accent}, transparent 72%)`,
+          }}
+        />
+        <motion.div
+          onPan={handlePan}
+          onPanEnd={handlePanEnd}
+          style={{ perspective: '1300px' }}
+          className="relative h-[350px] w-full touch-pan-y overflow-hidden select-none sm:h-[450px]"
+        >
+          <motion.div
+            style={{ x: trackX, transformStyle: 'preserve-3d' }}
+            className="absolute inset-0"
           >
-            <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
-            Embaralhar
-          </button>
-          <button type="button" onClick={goNext} aria-label={nextLabel} className={controlClass}>
-            Próxima
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+            {visibleCards.map(({ item, offset, key }) => (
+              <ArcCard
+                key={key}
+                item={item}
+                offset={offset}
+                step={step}
+                reducedMotion={reducedMotion}
+                onSelect={() => {
+                  if (didPanRef.current) return;
+                  if (offset !== 0) setActiveIndex((prev) => prev + offset);
+                }}
+              />
+            ))}
+          </motion.div>
+        </motion.div>
+      </div>
+
+      <div className="flex w-full flex-wrap items-center justify-center gap-2">
+        <button type="button" onClick={goPrev} aria-label={prevLabel} className={controlClass}>
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          Anterior
+        </button>
+        <button
+          type="button"
+          onClick={handleShuffle}
+          aria-label={`Embaralhar ${groupLabel}`}
+          className="pressable inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-2 text-xs font-semibold text-[var(--beyond-text)] sm:gap-1.5 sm:px-4"
+          style={{
+            borderColor: `${accent}73`,
+            backgroundColor: `color-mix(in srgb, ${accent} 14%, transparent)`,
+          }}
+        >
+          <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+          Embaralhar
+        </button>
+        <button type="button" onClick={goNext} aria-label={nextLabel} className={controlClass}>
+          Próxima
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
 
       {/* Painel do item em destaque */}
       <div
-        className="relative flex w-full min-w-0 flex-col gap-5 overflow-hidden rounded-2xl border bg-[var(--beyond-surface)] p-5 shadow-sm transition-colors duration-300 sm:p-7"
+        className="relative grid w-full min-w-0 gap-6 overflow-hidden rounded-2xl border bg-[var(--beyond-surface)] p-5 shadow-sm transition-colors duration-500 sm:p-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10"
         style={{ borderColor: `${activeItem.accent}66` }}
       >
-        <div
+        <motion.div
+          key={activeItem.id}
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 h-1 w-full transition-colors duration-300"
+          initial={reducedMotion ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute top-0 left-0 h-1 w-full origin-left"
           style={{ backgroundColor: activeItem.accent }}
         />
 
-        <div aria-live="polite" className="min-h-[236px] sm:min-h-[212px]">
+        <div aria-live="polite" className="min-h-[236px] sm:min-h-[200px]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeItem.id}
-              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, transition: { duration: 0.1 } }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
               {children(activeItem)}
             </motion.div>
           </AnimatePresence>
         </div>
 
-        <div className="border-t border-[var(--beyond-border)] pt-4">
+        <div className="border-t border-[var(--beyond-border)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
           <div className="mb-2.5 flex items-center justify-between gap-2 text-[11px] text-[var(--beyond-muted)]">
             <span className="font-mono-label tracking-wider uppercase">Acesso rápido</span>
             <span className="font-mono-label">
@@ -394,17 +451,19 @@ export function PosterDeck<T extends PosterDeckItem>({
                   type="button"
                   onClick={() => {
                     if (isCurrent) return;
-                    setDirection(idx >= safeIndex ? 1 : -1);
-                    setActiveIndex(idx);
-                    setGeneration((prev) => prev + 1);
+                    // Vai pelo caminho mais curto, para a esquerda ou para a direita.
+                    let delta = idx - safeIndex;
+                    if (delta > total / 2) delta -= total;
+                    if (delta < -total / 2) delta += total;
+                    setActiveIndex((prev) => prev + delta);
                   }}
                   title={item.title}
-                  aria-label={`Ver ${item.title}`}
+                  aria-label={`Ir para ${item.title}`}
                   aria-current={isCurrent ? 'true' : undefined}
                   className={`relative h-[60px] w-10 shrink-0 cursor-pointer overflow-hidden rounded-md border transition-[opacity,transform] duration-200 ${
                     isCurrent
                       ? 'scale-105 opacity-100'
-                      : 'border-[var(--beyond-border)] opacity-55 hover:opacity-100'
+                      : 'border-[var(--beyond-border)] opacity-55 hover:-translate-y-0.5 hover:opacity-100'
                   }`}
                   style={
                     isCurrent
