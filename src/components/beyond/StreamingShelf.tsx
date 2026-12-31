@@ -453,7 +453,7 @@ export function StreamingShelf() {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start"
+              className="grid gap-6 lg:grid-cols-2"
             >
               {/* Group 1: Tech & Hardware */}
               <div className="flex flex-col gap-4 rounded-3xl border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-subtle)_70%,transparent)] p-5 sm:p-6">
@@ -476,7 +476,7 @@ export function StreamingShelf() {
                   </span>
                 </div>
 
-                <div className="grid gap-3.5 sm:grid-cols-1">
+                <div className="flex flex-1 flex-col gap-3.5">
                   {techChannels.map((channel) => (
                     <a
                       key={channel.id}
@@ -484,7 +484,7 @@ export function StreamingShelf() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onPointerMove={handleSpotlightMove}
-                      className="editorial-card editorial-card-interactive spotlight-card group relative flex flex-col justify-between gap-3 rounded-2xl p-5"
+                      className="editorial-card editorial-card-interactive spotlight-card group relative flex flex-1 flex-col gap-3 rounded-2xl p-5"
                     >
                       <div className="relative z-10 flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
@@ -505,7 +505,7 @@ export function StreamingShelf() {
                       <p className="relative z-10 text-sm leading-6 text-[var(--color-muted)]">
                         {channel.description}
                       </p>
-                      <p className="relative z-10 border-t border-[var(--color-border)] pt-3 text-xs leading-5 text-[var(--color-muted)]">
+                      <p className="relative z-10 mt-auto border-t border-[var(--color-border)] pt-3 text-xs leading-5 text-[var(--color-muted)]">
                         <span className="font-mono-label mr-1.5 tracking-wider uppercase text-[var(--color-accent)]">
                           Por que assisto
                         </span>
@@ -537,7 +537,7 @@ export function StreamingShelf() {
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-3.5">
+                <div className="flex flex-1 flex-col gap-3.5">
                   {financeChannels.map((channel) => (
                     <a
                       key={channel.id}
@@ -545,7 +545,7 @@ export function StreamingShelf() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onPointerMove={handleSpotlightMove}
-                      className="spotlight-card group relative flex flex-col gap-3 rounded-2xl border border-white/10 bg-[var(--color-contrast-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
+                      className="spotlight-card group relative flex flex-1 flex-col gap-3 rounded-2xl border border-white/10 bg-[var(--color-contrast-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
                     >
                       <div className="relative z-10 flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
@@ -566,7 +566,7 @@ export function StreamingShelf() {
                       <p className="relative z-10 text-sm leading-6 text-[var(--color-contrast-muted)]">
                         {channel.description}
                       </p>
-                      <p className="relative z-10 border-t border-white/10 pt-3 text-xs leading-5 text-[var(--color-contrast-muted)]">
+                      <p className="relative z-10 mt-auto border-t border-white/10 pt-3 text-xs leading-5 text-[var(--color-contrast-muted)]">
                         <span className="font-mono-label mr-1.5 tracking-wider uppercase text-emerald-300">
                           Por que assisto
                         </span>

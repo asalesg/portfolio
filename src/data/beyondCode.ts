@@ -1645,6 +1645,17 @@ export const YOUTUBE_CHANNELS: YouTubeChannel[] = [
     whyIWatch: 'Acompanhamento constante de mercado com pé no chão e visão prática.',
     accent: '#14B8A6',
   },
+  {
+    id: 'investidor-sardinha',
+    avatar: `${IMG}/canais/investidor-sardinha.webp`,
+    name: 'Investidor Sardinha',
+    category: 'Economia & Finanças',
+    handle: '@investidorsardinha',
+    url: 'https://www.youtube.com/@investidorsardinha',
+    description: 'Raul Sena explicando ações, fundos imobiliários e carteira de longo prazo sem economês.',
+    whyIWatch: 'Didática direta para quem investe aos poucos, todo mês, pensando no longo prazo.',
+    accent: '#0EA5E9',
+  },
 ];
 
 export const VINYL_ALBUMS: VinylAlbum[] = [
