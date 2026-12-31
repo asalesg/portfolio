@@ -427,7 +427,10 @@ export function LeiaMemorial() {
               <h3 className="mt-2 font-syne text-xl font-bold text-white sm:text-2xl">
                 Capacetes Huichol de Star Wars
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-amber-100/70 sm:text-sm">
+              <p className="mt-4 text-sm leading-relaxed text-amber-50/80 sm:text-base">
+                {TATTOO_TRIBUTE.huicholStory}
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-amber-100/70 sm:text-sm">
                 Toque em <strong>Virar</strong> para ler a história ou na lupa para ver as miçangas mexicanas de perto.
               </p>
             </div>

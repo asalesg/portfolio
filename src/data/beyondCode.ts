@@ -89,6 +89,7 @@ export interface TattooTribute {
   subtitle: string;
   story: string;
   names: string[];
+  huicholStory: string;
   huicholPhotos: HuicholPhoto[];
 }
 
@@ -471,10 +472,12 @@ export const LEIA_MEMORIAL_SLIDES: LeiaSlide[] = [
 export const TATTOO_TRIBUTE: TattooTribute = {
   tattooPhoto: `${IMG}/tattoo-three-cats.webp`,
   title: 'Os Três no Meu Braço',
-  subtitle: 'Luke, Anakin e Léia (e os capacetes Huichol do México)',
+  subtitle: 'Minha tatuagem',
   story:
-    'Meus três gatos ganharam nomes de Star Wars. Fiz a tatuagem com os três no meu braço para carregar essa homenagem comigo para sempre. E no México encontrei essas esculturas em arte Huichol do Darth Vader e do Boba Fett, juntando a saga com o artesanato mexicano.',
+    'Meus três gatos ganharam nomes de Star Wars. Fiz a tatuagem com os três no meu braço para carregar essa homenagem comigo para sempre.',
   names: ['Luke', 'Anakin', 'Léia'],
+  huicholStory:
+    'No México encontrei essas esculturas em arte Huichol do Darth Vader e do Boba Fett, juntando a saga com o artesanato mexicano.',
   huicholPhotos: [
     {
       id: 'huichol-vader',
