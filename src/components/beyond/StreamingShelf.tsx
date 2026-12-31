@@ -633,6 +633,8 @@ export function StreamingShelf() {
                     '/imagens/alem-do-codigo/anime-naruto-itachi.webp'
                   }
                   alt="Itachi e Sasuke em Naruto Shippuden — cena favorita do André"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
                 <div

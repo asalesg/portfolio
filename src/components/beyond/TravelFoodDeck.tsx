@@ -189,7 +189,7 @@ function DraggablePolaroid({
         <img
           src={item.src || item.image}
           alt={item.alt || `${item.title} · ${item.location}`}
-          loading="eager"
+          loading="lazy"
           decoding="async"
           draggable={false}
           className="pointer-events-none h-full w-full select-none object-cover"
@@ -748,7 +748,7 @@ export function TravelFoodDeck() {
                           <img
                             src={item.src || item.image}
                             alt={item.alt || `${item.title} · ${item.location}`}
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             draggable={false}
                             className={`pointer-events-none h-full w-full select-none object-cover transition-transform duration-500 ${

@@ -315,7 +315,7 @@ export function CatSanctuary() {
               <img
                 src={photo.image}
                 alt={`${photo.name}: ${photo.caption}`}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 style={{
                   objectPosition: photo.focalPoint ?? '50% 40%',
@@ -442,6 +442,7 @@ export function CatSanctuary() {
               <img
                 src={activePhoto.image}
                 alt={`${activePhoto.name}: ${activePhoto.caption}`}
+                loading="lazy"
                 decoding="async"
                 style={{ objectPosition: activePhoto.focalPoint ?? '50% 40%' }}
                 className="h-full w-full object-cover"
@@ -481,7 +482,7 @@ export function CatSanctuary() {
                 <button
                   type="button"
                   onClick={() => setLightboxId(activePhoto.id)}
-                  className="font-mono text-[11px] font-medium text-[var(--beyond-accent)] underline underline-offset-2"
+                  className="-my-1 py-1 font-mono text-[11px] font-medium text-[var(--beyond-accent)] underline underline-offset-2"
                 >
                   Ampliar
                 </button>

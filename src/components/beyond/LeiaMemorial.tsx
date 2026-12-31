@@ -258,6 +258,7 @@ export function LeiaMemorial() {
                 <img
                   src={hugSlide.image}
                   alt={hugSlide.alt}
+                  loading="lazy"
                   decoding="async"
                   draggable={false}
                   style={{ objectPosition: hugSlide.objectPosition ?? '50% 45%' }}
@@ -275,6 +276,7 @@ export function LeiaMemorial() {
                   <img
                     src={portraitSlide.image}
                     alt={portraitSlide.alt}
+                    loading="lazy"
                     decoding="async"
                     draggable={false}
                     style={{ objectPosition: portraitSlide.objectPosition ?? '50% 32%' }}

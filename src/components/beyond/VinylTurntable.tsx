@@ -297,6 +297,8 @@ export function VinylTurntable() {
                       <img
                         src={activeAlbum.artwork}
                         alt={`Capa do álbum ${activeAlbum.album}`}
+                        loading="lazy"
+                        decoding="async"
                         onError={() =>
                           setFailedArt((prev) => ({ ...prev, [activeAlbum.id]: true }))
                         }
@@ -514,7 +516,7 @@ export function VinylTurntable() {
                       href={activeAlbum.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1 font-medium text-white/85 transition-colors hover:text-white"
+                      className="-my-1.5 inline-flex shrink-0 items-center gap-1 py-1.5 font-medium text-white/85 transition-colors hover:text-white"
                     >
                       <span>Abrir no Apple Music</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

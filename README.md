@@ -39,6 +39,8 @@ Todo push na branch `main` publica o site automaticamente na Vercel.
 | Para mudar | Arquivo |
 | :--- | :--- |
 | Textos, experiência, cases e contatos da home | `src/data/profile.ts` |
+| Endereço do site e imagem de prévia ao compartilhar (SEO) | `src/data/profile.ts` (`SITE_URL`, `SHARE_IMAGE`) |
+| Sitemap e robots.txt | `src/app/sitemap.ts` e `src/app/robots.ts` |
 | Textos, fotos e listas de "Além do código" | `src/data/beyondCode.ts` |
 | Cores do tema claro e escuro | `src/app/globals.css` |
 | Cores das três atmosferas | `src/app/alem-do-codigo/beyond.css` |

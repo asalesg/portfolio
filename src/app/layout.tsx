@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Cinzel, IBM_Plex_Mono, Inter, Space_Grotesk, Syne } from 'next/font/google';
+import { SHARE_IMAGE, SITE_URL } from '@/data/profile';
 import './globals.css';
 
 const inter = Inter({
@@ -28,10 +29,35 @@ const cinzel = Cinzel({
   variable: '--font-cinzel',
 });
 
+const SITE_TITLE = 'André Sales | Software Engineer Full Stack e IA';
+const SITE_DESCRIPTION =
+  'Portfólio de André Sales, Software Engineer Full Stack e Especialista em Agentes de IA, MCP e Arquitetura (WeVets e XP Inc.).';
+
 export const metadata: Metadata = {
-  title: 'André Sales | Software Engineer Full Stack & Especialista em IA',
-  description:
-    'Portfólio de André Sales, Software Engineer Full Stack e Especialista em Agentes de IA, MCP e Arquitetura (WeVets e XP Inc.).',
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  authors: [{ name: 'André Sales', url: SITE_URL }],
+  creator: 'André Sales',
+  // Comprova ao Google Search Console que o site é do André. Precisa ficar aqui para sempre.
+  verification: { google: '-bkMVSsDSfsZ3LZAhhOjRqIMrHt4ulsL3rfcazBS53w' },
+  openGraph: {
+    type: 'profile',
+    url: '/',
+    siteName: 'André Sales',
+    locale: 'pt_BR',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    firstName: 'André',
+    lastName: 'Sales',
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
 };
 
 export const viewport: Viewport = {

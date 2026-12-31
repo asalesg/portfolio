@@ -198,7 +198,6 @@ function ArcCard({ item, offset, step, reducedMotion, onSelect }: ArcCardProps) 
           src={item.poster}
           alt=""
           accent={item.accent}
-          eager
           className="pointer-events-none select-none"
         />
         <div

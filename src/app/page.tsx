@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Download, Mail, Sparkles } from 'lucide-react';
 import { CopyEmailButton } from '@/components/CopyEmailButton';
@@ -13,8 +14,42 @@ import {
   LIFE_HIGHLIGHTS,
   METRICS,
   PROFILE,
+  SITE_URL,
   STACK_ROWS,
 } from '@/data/profile';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
+
+// Dados estruturados (schema.org): apresentam a página aos buscadores como o perfil de uma pessoa.
+const PROFILE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${SITE_URL}/#perfil`,
+  url: SITE_URL,
+  name: `${PROFILE.name} | ${PROFILE.role}`,
+  inLanguage: 'pt-BR',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#andre-sales`,
+    name: PROFILE.name,
+    url: SITE_URL,
+    image: `${SITE_URL}${PROFILE.portrait}`,
+    jobTitle: PROFILE.role,
+    description:
+      'Software Engineer Full Stack e especialista em agentes de IA, MCP e arquitetura de software.',
+    worksFor: { '@type': 'Organization', name: PROFILE.company },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'São Paulo',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+    knowsAbout: STACK_ROWS.map((row) => row.area),
+    sameAs: [PROFILE.linkedin, PROFILE.github],
+  },
+};
 
 export default function HomePage() {
   const featuredCase = CASE_STUDIES.find((c) => c.featured) ?? CASE_STUDIES[0];
@@ -22,6 +57,12 @@ export default function HomePage() {
 
   return (
     <div id="topo" className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(PROFILE_JSON_LD).replace(/</g, '\\u003c'),
+        }}
+      />
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-on-accent)]"
@@ -247,7 +288,7 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   translate="no"
-                  className="inline-flex w-fit items-center gap-1.5 font-mono-label text-xs text-[var(--color-accent)] underline underline-offset-4 transition-opacity hover:opacity-80"
+                  className="-my-1.5 inline-flex w-fit items-center gap-1.5 py-1.5 font-mono-label text-xs text-[var(--color-accent)] underline underline-offset-4 transition-opacity hover:opacity-80"
                 >
                   <span>linkedin.com/in/asalesg</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -407,7 +448,7 @@ export default function HomePage() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
+              className="-my-1.5 py-1.5 text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
             >
               LinkedIn
             </a>
@@ -415,20 +456,20 @@ export default function HomePage() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
+              className="-my-1.5 py-1.5 text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
             >
               GitHub
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
+              className="-my-1.5 py-1.5 text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
             >
               E-mail
             </a>
             <a
               href={PROFILE.resumePdf}
               download="Andre-Sales-Curriculo.pdf"
-              className="text-[var(--color-accent)] transition-opacity hover:opacity-80"
+              className="-my-1.5 py-1.5 text-[var(--color-accent)] transition-opacity hover:opacity-80"
             >
               Currículo
             </a>

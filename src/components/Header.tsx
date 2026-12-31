@@ -379,7 +379,7 @@ export function Header() {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-opacity hover:opacity-80"
+            className="-my-1.5 py-1.5 transition-opacity hover:opacity-80"
           >
             LinkedIn
           </a>
@@ -387,13 +387,13 @@ export function Header() {
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-opacity hover:opacity-80"
+            className="-my-1.5 py-1.5 transition-opacity hover:opacity-80"
           >
             GitHub
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="transition-opacity hover:opacity-80"
+            className="-my-1.5 py-1.5 transition-opacity hover:opacity-80"
           >
             E-mail
           </a>

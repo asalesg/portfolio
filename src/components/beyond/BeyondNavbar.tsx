@@ -219,7 +219,7 @@ export function BeyondNavbar({ atmosphere, onAtmosphereChange }: BeyondNavbarPro
                     aria-checked={isSelected}
                     title={`${item.label} — ${item.subtitle}`}
                     onClick={(e) => handleAtmosphereClick(item.id, e)}
-                    className={`relative flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors duration-200 active:scale-[0.97] sm:px-2.5 ${
+                    className={`relative flex min-h-6 items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors duration-200 active:scale-[0.97] sm:px-2.5 ${
                       isSelected
                         ? 'text-[var(--beyond-text)]'
                         : 'text-[var(--beyond-muted)] hover:text-[var(--beyond-text)]'

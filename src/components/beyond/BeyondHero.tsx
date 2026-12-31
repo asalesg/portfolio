@@ -156,7 +156,7 @@ export function BeyondHero() {
           {/* 18-texts-reveal Staggered Word Rise (GPU transform+opacity only, zero blur stutter) */}
           <h1 className="font-syne text-3xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[var(--beyond-text,#faf7f2)] sm:text-6xl lg:text-[4.25rem]">
             {titleWords.map((word, idx) => (
-              <span key={`${word}-${idx}`} className="inline-block mr-[0.26em] overflow-visible">
+              <span key={`${word}-${idx}`} className="inline-block overflow-visible">
                 <motion.span
                   className="inline-block"
                   initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
@@ -169,6 +169,8 @@ export function BeyondHero() {
                 >
                   {word}
                 </motion.span>
+                {/* Espaço real entre as palavras, para buscadores e leitores de tela lerem o título certo */}
+                {idx < titleWords.length - 1 && <span className="inline-block w-[0.26em]"> </span>}
               </span>
             ))}
           </h1>
@@ -207,7 +209,7 @@ export function BeyondHero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: prefersReducedMotion ? 0 : 0.7, duration: 0.45 }}
-            className="mt-7 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--beyond-muted)] transition-colors hover:text-[var(--beyond-accent)]"
+            className="-mb-1.5 mt-[22px] inline-flex items-center gap-2 py-1.5 text-xs font-mono uppercase tracking-[0.18em] text-[var(--beyond-muted)] transition-colors hover:text-[var(--beyond-accent)]"
           >
             <ArrowDown
               className={`h-3.5 w-3.5 ${prefersReducedMotion ? '' : 'animate-bounce'}`}
